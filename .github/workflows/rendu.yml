@@ -57,6 +57,7 @@ jobs:
           cache-dependency-path: .github/workflows/rendu.yml
       - name: Installation
         run: |
+          sudo apt-get update -q >/dev/null
           sudo apt-get install -y -q libegl1 libgl1 libxi6 libxxf86vm1 libxfixes3 libxrender1 libsm6 >/dev/null
           pip install -q bpy==5.3.1 numpy requests
           sudo mkdir -p /home/user && sudo chown "$USER" /home/user
