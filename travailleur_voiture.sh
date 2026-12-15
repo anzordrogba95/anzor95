@@ -13,7 +13,7 @@ for d in outils assets; do [ -e /home/user/$d ] || ln -s "$REPO/$d" /home/user/$
 if [ ! -x /tmp/bpyenv/bin/python ]; then
   python3 -m venv /tmp/bpyenv && /tmp/bpyenv/bin/pip install -q bpy==5.3.1 numpy requests
 fi
-cd "$REPO"; git checkout -B "$BR"; mkdir -p "$OUT"
+cd "$REPO"; git fetch -q origin main; git checkout -B "$BR" origin/main; mkdir -p "$OUT"
 REALISTE=1 ACCEL=1 ECHANTILLONS=24 /tmp/bpyenv/bin/python -I voiture/scene_voiture.py --range $A:$B --out "$OUT" > /tmp/rendu_voit_$A.log 2>&1 &
 PID=$!
 pousser() {
