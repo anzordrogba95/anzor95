@@ -13,13 +13,13 @@ for d in outils assets; do [ -e /home/user/$d ] || ln -s "$REPO/$d" /home/user/$
 if [ ! -x /tmp/bpyenv/bin/python ]; then
   python3 -m venv /tmp/bpyenv && /tmp/bpyenv/bin/pip install -q bpy==5.3.1 numpy requests
 fi
-cd "$REPO"; git fetch -q origin main; git checkout -B "$BR" origin/main; mkdir -p "$OUT"
+cd "$REPO"; git fetch -q origin main; git checkout -B "$BR" origin/main; rm -rf "$OUT"; mkdir -p "$OUT"
 REALISTE=1 ACCEL=1 ECHANTILLONS=24 /tmp/bpyenv/bin/python -I voiture/scene_voiture.py --range $A:$B --out "$OUT" > /tmp/rendu_voit_$A.log 2>&1 &
 PID=$!
 pousser() {
   git add rendus/voiture45/*.png 2>/dev/null
   git -c user.name=Claude -c user.email=noreply@anthropic.com commit -qm "Rendu voiture45 images $A-$B (partiel)" || return 0
-  for i in 1 2 3 4; do git -c push.negotiate=true push -q -u origin "$BR" && return 0; sleep $((i*10)); done
+  for i in 1 2 3 4; do git -c push.negotiate=true push -q -f -u origin "$BR" && return 0; sleep $((i*10)); done
 }
 while kill -0 $PID 2>/dev/null; do sleep 300; pousser; done
 pousser
