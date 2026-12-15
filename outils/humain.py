@@ -64,16 +64,17 @@ class Humain:
 
     def repos_os(self):
         for pb in self.arm.pose.bones:
-            pb.rotation_quaternion = (1, 0, 0, 0); pb.location = (0, 0, 0)
+            pb.rotation_quaternion = (1, 0, 0, 0); pb.location = (0, 0, 0); pb.scale = (1, 1, 1)
 
     def viser(self, nom, d):
         bpy.context.view_layer.update()
         pb = self.P[nom]; cur = pb.matrix.copy()
         y = cur.to_3x3().col[1].normalized()
         q = y.rotation_difference(self.vec(d))
-        rot = q.to_matrix() @ cur.to_3x3()
+        rot = q.to_matrix() @ cur.to_3x3().normalized()
         m = rot.to_4x4(); m.translation = cur.translation
         pb.matrix = m
+        pb.scale = (1, 1, 1)   # pas de derive d'echelle (sinon les mains explosent)
 
     def poser(self, pose, abaisse=0.0):
         """pose = {os: (avant, gauche, haut)} ; les os absents restent au repos (bras le long du corps par defaut)."""
