@@ -1,0 +1,727 @@
+[
+{
+"mot": "How",
+"debut": 0.0,
+"fin": 0.26
+},
+{
+"mot": "do",
+"debut": 0.26,
+"fin": 0.36
+},
+{
+"mot": "you",
+"debut": 0.36,
+"fin": 0.44
+},
+{
+"mot": "build",
+"debut": 0.44,
+"fin": 0.68
+},
+{
+"mot": "a",
+"debut": 0.68,
+"fin": 0.82
+},
+{
+"mot": "boat…",
+"debut": 0.82,
+"fin": 1.14
+},
+{
+"mot": "starting",
+"debut": 1.46,
+"fin": 1.86
+},
+{
+"mot": "from",
+"debut": 1.86,
+"fin": 2.08
+},
+{
+"mot": "nothing?",
+"debut": 2.08,
+"fin": 2.4
+},
+{
+"mot": "First",
+"debut": 2.88,
+"fin": 3.06
+},
+{
+"mot": "problem:",
+"debut": 3.06,
+"fin": 3.38
+},
+{
+"mot": "crossing",
+"debut": 3.68,
+"fin": 3.96
+},
+{
+"mot": "the",
+"debut": 3.96,
+"fin": 4.16
+},
+{
+"mot": "water.",
+"debut": 4.16,
+"fin": 4.38
+},
+{
+"mot": "So",
+"debut": 4.82,
+"fin": 4.94
+},
+{
+"mot": "you",
+"debut": 4.94,
+"fin": 5.18
+},
+{
+"mot": "hold",
+"debut": 5.18,
+"fin": 5.4
+},
+{
+"mot": "on",
+"debut": 5.4,
+"fin": 5.66
+},
+{
+"mot": "to",
+"debut": 5.66,
+"fin": 5.71
+},
+{
+"mot": "a",
+"debut": 5.66,
+"fin": 5.9
+},
+{
+"mot": "floating",
+"debut": 5.9,
+"fin": 6.1
+},
+{
+"mot": "log.",
+"debut": 6.1,
+"fin": 6.42
+},
+{
+"mot": "It",
+"debut": 6.86,
+"fin": 6.98
+},
+{
+"mot": "floats…",
+"debut": 6.98,
+"fin": 7.24
+},
+{
+"mot": "but",
+"debut": 7.66,
+"fin": 7.88
+},
+{
+"mot": "it",
+"debut": 7.88,
+"fin": 8.12
+},
+{
+"mot": "keeps",
+"debut": 8.12,
+"fin": 8.32
+},
+{
+"mot": "rolling",
+"debut": 8.32,
+"fin": 8.54
+},
+{
+"mot": "over.",
+"debut": 8.54,
+"fin": 8.86
+},
+{
+"mot": "So",
+"debut": 9.28,
+"fin": 9.46
+},
+{
+"mot": "you",
+"debut": 9.46,
+"fin": 9.68
+},
+{
+"mot": "tie",
+"debut": 9.68,
+"fin": 9.86
+},
+{
+"mot": "several",
+"debut": 9.86,
+"fin": 10.22
+},
+{
+"mot": "logs",
+"debut": 10.22,
+"fin": 10.5
+},
+{
+"mot": "together.",
+"debut": 10.5,
+"fin": 10.78
+},
+{
+"mot": "A",
+"debut": 11.1,
+"fin": 11.22
+},
+{
+"mot": "raft!",
+"debut": 11.22,
+"fin": 11.48
+},
+{
+"mot": "Stable…",
+"debut": 11.8,
+"fin": 12.18
+},
+{
+"mot": "but",
+"debut": 12.52,
+"fin": 12.66
+},
+{
+"mot": "you",
+"debut": 12.66,
+"fin": 12.88
+},
+{
+"mot": "get",
+"debut": 12.88,
+"fin": 13.02
+},
+{
+"mot": "soaked.",
+"debut": 13.02,
+"fin": 13.3
+},
+{
+"mot": "Then,",
+"debut": 13.7,
+"fin": 14.0
+},
+{
+"mot": "the",
+"debut": 14.0,
+"fin": 14.26
+},
+{
+"mot": "big",
+"debut": 14.26,
+"fin": 14.54
+},
+{
+"mot": "idea:",
+"debut": 14.54,
+"fin": 14.9
+},
+{
+"mot": "hollow",
+"debut": 15.18,
+"fin": 15.44
+},
+{
+"mot": "out",
+"debut": 15.44,
+"fin": 15.68
+},
+{
+"mot": "a",
+"debut": 15.68,
+"fin": 15.8
+},
+{
+"mot": "big",
+"debut": 15.8,
+"fin": 16.04
+},
+{
+"mot": "trunk!",
+"debut": 16.04,
+"fin": 16.38
+},
+{
+"mot": "A",
+"debut": 16.8,
+"fin": 16.86
+},
+{
+"mot": "canoe.",
+"debut": 16.86,
+"fin": 17.02
+},
+{
+"mot": "You",
+"debut": 17.5,
+"fin": 17.54
+},
+{
+"mot": "sit",
+"debut": 17.54,
+"fin": 17.76
+},
+{
+"mot": "inside",
+"debut": 17.76,
+"fin": 18.08
+},
+{
+"mot": "and",
+"debut": 18.08,
+"fin": 18.34
+},
+{
+"mot": "stay",
+"debut": 18.34,
+"fin": 18.6
+},
+{
+"mot": "dry.",
+"debut": 18.6,
+"fin": 18.9
+},
+{
+"mot": "But",
+"debut": 19.26,
+"fin": 19.36
+},
+{
+"mot": "paddling",
+"debut": 19.36,
+"fin": 19.74
+},
+{
+"mot": "for",
+"debut": 19.74,
+"fin": 19.92
+},
+{
+"mot": "hours",
+"debut": 19.92,
+"fin": 20.28
+},
+{
+"mot": "is",
+"debut": 20.28,
+"fin": 20.56
+},
+{
+"mot": "exhausting.",
+"debut": 20.56,
+"fin": 21.1
+},
+{
+"mot": "So",
+"debut": 21.46,
+"fin": 21.7
+},
+{
+"mot": "you",
+"debut": 21.7,
+"fin": 21.94
+},
+{
+"mot": "raise",
+"debut": 21.94,
+"fin": 22.16
+},
+{
+"mot": "a",
+"debut": 22.16,
+"fin": 22.32
+},
+{
+"mot": "mast",
+"debut": 22.32,
+"fin": 22.54
+},
+{
+"mot": "and",
+"debut": 22.54,
+"fin": 22.74
+},
+{
+"mot": "a",
+"debut": 22.74,
+"fin": 22.88
+},
+{
+"mot": "sail.",
+"debut": 22.88,
+"fin": 23.02
+},
+{
+"mot": "The",
+"debut": 23.38,
+"fin": 23.48
+},
+{
+"mot": "wind",
+"debut": 23.48,
+"fin": 23.74
+},
+{
+"mot": "pushes",
+"debut": 23.74,
+"fin": 24.1
+},
+{
+"mot": "you!",
+"debut": 24.1,
+"fin": 24.36
+},
+{
+"mot": "But",
+"debut": 24.58,
+"fin": 24.76
+},
+{
+"mot": "you",
+"debut": 24.76,
+"fin": 24.98
+},
+{
+"mot": "can't",
+"debut": 24.98,
+"fin": 25.26
+},
+{
+"mot": "steer.",
+"debut": 25.26,
+"fin": 25.5
+},
+{
+"mot": "So",
+"debut": 25.82,
+"fin": 26.04
+},
+{
+"mot": "you",
+"debut": 26.04,
+"fin": 26.28
+},
+{
+"mot": "add",
+"debut": 26.28,
+"fin": 26.5
+},
+{
+"mot": "a",
+"debut": 26.5,
+"fin": 26.58
+},
+{
+"mot": "rudder",
+"debut": 26.58,
+"fin": 26.84
+},
+{
+"mot": "at",
+"debut": 26.84,
+"fin": 26.96
+},
+{
+"mot": "the",
+"debut": 26.96,
+"fin": 27.02
+},
+{
+"mot": "back.",
+"debut": 27.02,
+"fin": 27.24
+},
+{
+"mot": "Now",
+"debut": 27.6,
+"fin": 27.88
+},
+{
+"mot": "you",
+"debut": 27.88,
+"fin": 28.02
+},
+{
+"mot": "can",
+"debut": 28.02,
+"fin": 28.16
+},
+{
+"mot": "sail",
+"debut": 28.16,
+"fin": 28.44
+},
+{
+"mot": "far…",
+"debut": 28.44,
+"fin": 28.8
+},
+{
+"mot": "but",
+"debut": 28.8,
+"fin": 29.14
+},
+{
+"mot": "the",
+"debut": 29.14,
+"fin": 29.28
+},
+{
+"mot": "small",
+"debut": 29.28,
+"fin": 29.54
+},
+{
+"mot": "hull",
+"debut": 29.54,
+"fin": 29.82
+},
+{
+"mot": "fills",
+"debut": 29.82,
+"fin": 30.14
+},
+{
+"mot": "with",
+"debut": 30.14,
+"fin": 30.36
+},
+{
+"mot": "waves.",
+"debut": 30.36,
+"fin": 30.7
+},
+{
+"mot": "So",
+"debut": 31.04,
+"fin": 31.24
+},
+{
+"mot": "you",
+"debut": 31.24,
+"fin": 31.44
+},
+{
+"mot": "build",
+"debut": 31.44,
+"fin": 31.62
+},
+{
+"mot": "a",
+"debut": 31.62,
+"fin": 31.72
+},
+{
+"mot": "bigger",
+"debut": 31.72,
+"fin": 31.94
+},
+{
+"mot": "hull,",
+"debut": 31.94,
+"fin": 32.24
+},
+{
+"mot": "plank",
+"debut": 32.46,
+"fin": 32.62
+},
+{
+"mot": "by",
+"debut": 32.62,
+"fin": 32.94
+},
+{
+"mot": "plank.",
+"debut": 32.94,
+"fin": 33.24
+},
+{
+"mot": "But",
+"debut": 33.68,
+"fin": 33.8
+},
+{
+"mot": "wood",
+"debut": 33.8,
+"fin": 34.06
+},
+{
+"mot": "rots",
+"debut": 34.06,
+"fin": 34.52
+},
+{
+"mot": "and",
+"debut": 34.52,
+"fin": 34.7
+},
+{
+"mot": "leaks.",
+"debut": 34.7,
+"fin": 34.94
+},
+{
+"mot": "So",
+"debut": 35.38,
+"fin": 35.6
+},
+{
+"mot": "you",
+"debut": 35.6,
+"fin": 35.82
+},
+{
+"mot": "build",
+"debut": 35.82,
+"fin": 36.08
+},
+{
+"mot": "it",
+"debut": 36.08,
+"fin": 36.18
+},
+{
+"mot": "with",
+"debut": 36.18,
+"fin": 36.28
+},
+{
+"mot": "steel",
+"debut": 36.28,
+"fin": 36.62
+},
+{
+"mot": "plates,",
+"debut": 36.62,
+"fin": 37.02
+},
+{
+"mot": "riveted",
+"debut": 37.2,
+"fin": 37.52
+},
+{
+"mot": "together,",
+"debut": 37.52,
+"fin": 37.86
+},
+{
+"mot": "and",
+"debut": 38.16,
+"fin": 38.24
+},
+{
+"mot": "add",
+"debut": 38.24,
+"fin": 38.46
+},
+{
+"mot": "an",
+"debut": 38.46,
+"fin": 38.56
+},
+{
+"mot": "engine",
+"debut": 38.56,
+"fin": 38.9
+},
+{
+"mot": "and",
+"debut": 38.9,
+"fin": 39.2
+},
+{
+"mot": "a",
+"debut": 39.2,
+"fin": 39.26
+},
+{
+"mot": "propeller.",
+"debut": 39.26,
+"fin": 39.62
+},
+{
+"mot": "A",
+"debut": 39.96,
+"fin": 40.06
+},
+{
+"mot": "cabin,",
+"debut": 40.06,
+"fin": 40.34
+},
+{
+"mot": "a",
+"debut": 40.62,
+"fin": 40.66
+},
+{
+"mot": "deck,",
+"debut": 40.66,
+"fin": 40.92
+},
+{
+"mot": "and",
+"debut": 41.22,
+"fin": 41.28
+},
+{
+"mot": "lights",
+"debut": 41.28,
+"fin": 41.54
+},
+{
+"mot": "for",
+"debut": 41.54,
+"fin": 41.74
+},
+{
+"mot": "the",
+"debut": 41.74,
+"fin": 41.8
+},
+{
+"mot": "night.",
+"debut": 41.8,
+"fin": 42.04
+},
+{
+"mot": "Congratulations!",
+"debut": 42.34,
+"fin": 42.78
+},
+{
+"mot": "You've",
+"debut": 43.36,
+"fin": 43.64
+},
+{
+"mot": "built",
+"debut": 43.64,
+"fin": 43.88
+},
+{
+"mot": "a",
+"debut": 43.88,
+"fin": 44.04
+},
+{
+"mot": "boat.",
+"debut": 44.04,
+"fin": 44.28
+}
+]
