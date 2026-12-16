@@ -12,846 +12,881 @@
 {
 "mot": "can",
 "debut": 0.54,
-"fin": 0.68
+"fin": 0.7
 },
 {
-"mot": "push",
-"debut": 0.68,
-"fin": 0.86
+"mot": "drive",
+"debut": 0.7,
+"fin": 0.92
 },
 {
 "mot": "a",
-"debut": 0.86,
-"fin": 0.98
+"debut": 0.92,
+"fin": 1.08
 },
 {
-"mot": "forty-ton",
-"debut": 0.98,
-"fin": 1.44
-},
-{
-"mot": "truck",
-"debut": 1.44,
-"fin": 1.78
+"mot": "car",
+"debut": 1.08,
+"fin": 1.24
 },
 {
 "mot": "for",
-"debut": 1.78,
-"fin": 1.94
+"debut": 1.24,
+"fin": 1.38
+},
+{
+"mot": "half",
+"debut": 1.38,
+"fin": 1.68
 },
 {
 "mot": "a",
-"debut": 1.94,
-"fin": 2.12
+"debut": 1.68,
+"fin": 1.8
 },
 {
 "mot": "million",
-"debut": 2.12,
-"fin": 2.38
+"debut": 1.8,
+"fin": 2.1
 },
 {
 "mot": "kilometers.",
-"debut": 2.38,
-"fin": 2.92
+"debut": 2.1,
+"fin": 2.66
 },
 {
 "mot": "But",
-"debut": 2.96,
-"fin": 3.58
+"debut": 2.94,
+"fin": 3.24
 },
 {
 "mot": "how",
-"debut": 3.58,
-"fin": 3.92
+"debut": 3.24,
+"fin": 3.62
 },
 {
 "mot": "do",
-"debut": 3.92,
-"fin": 4.0
+"debut": 3.62,
+"fin": 3.7
 },
 {
 "mot": "you",
-"debut": 4.0,
-"fin": 4.1
+"debut": 3.7,
+"fin": 3.8
 },
 {
 "mot": "build",
-"debut": 4.1,
-"fin": 4.36
+"debut": 3.8,
+"fin": 4.06
 },
 {
 "mot": "one…",
-"debut": 4.36,
-"fin": 4.6
+"debut": 4.06,
+"fin": 4.3
 },
 {
 "mot": "from",
-"debut": 4.6,
-"fin": 4.98
+"debut": 4.3,
+"fin": 4.66
 },
 {
 "mot": "nothing?",
-"debut": 4.98,
-"fin": 5.26
+"debut": 4.66,
+"fin": 4.94
 },
 {
 "mot": "First",
-"debut": 5.78,
-"fin": 5.9
+"debut": 5.46,
+"fin": 5.6
 },
 {
 "mot": "problem:",
-"debut": 5.9,
-"fin": 6.22
+"debut": 5.6,
+"fin": 5.94
 },
 {
 "mot": "fire",
-"debut": 6.54,
-"fin": 6.78
+"debut": 6.3,
+"fin": 6.5
 },
 {
 "mot": "makes",
-"debut": 6.78,
-"fin": 7.08
+"debut": 6.5,
+"fin": 6.76
 },
 {
 "mot": "heat…",
-"debut": 7.08,
-"fin": 7.32
+"debut": 6.76,
+"fin": 7.04
 },
 {
 "mot": "but",
-"debut": 7.58,
-"fin": 7.8
+"debut": 7.3,
+"fin": 7.5
 },
 {
 "mot": "heat",
+"debut": 7.5,
+"fin": 7.8
+},
+{
+"mot": "doesn't",
 "debut": 7.8,
 "fin": 8.1
 },
 {
-"mot": "doesn't",
-"debut": 8.1,
-"fin": 8.44
-},
-{
 "mot": "move",
-"debut": 8.44,
-"fin": 8.64
+"debut": 8.1,
+"fin": 8.32
 },
 {
 "mot": "anything.",
-"debut": 8.64,
-"fin": 8.94
+"debut": 8.32,
+"fin": 8.62
 },
 {
 "mot": "So",
-"debut": 9.22,
-"fin": 9.4
+"debut": 8.92,
+"fin": 9.08
 },
 {
 "mot": "you",
-"debut": 9.4,
-"fin": 9.5
+"debut": 9.08,
+"fin": 9.18
 },
 {
 "mot": "trap",
-"debut": 9.5,
-"fin": 9.74
+"debut": 9.18,
+"fin": 9.44
 },
 {
 "mot": "the",
-"debut": 9.74,
-"fin": 9.9
+"debut": 9.44,
+"fin": 9.6
 },
 {
 "mot": "fire",
-"debut": 9.9,
-"fin": 10.12
+"debut": 9.6,
+"fin": 9.78
 },
 {
 "mot": "in",
-"debut": 10.12,
-"fin": 10.3
+"debut": 9.78,
+"fin": 9.96
 },
 {
 "mot": "a",
-"debut": 10.3,
-"fin": 10.38
+"debut": 9.96,
+"fin": 10.06
 },
 {
 "mot": "metal",
-"debut": 10.38,
-"fin": 10.6
+"debut": 10.06,
+"fin": 10.24
 },
 {
 "mot": "cylinder,",
-"debut": 10.6,
-"fin": 10.98
+"debut": 10.24,
+"fin": 10.64
 },
 {
 "mot": "above",
-"debut": 10.98,
-"fin": 11.28
+"debut": 10.64,
+"fin": 10.98
 },
 {
 "mot": "a",
-"debut": 11.28,
-"fin": 11.44
+"debut": 10.98,
+"fin": 11.16
 },
 {
 "mot": "piston.",
-"debut": 11.44,
-"fin": 11.66
+"debut": 11.16,
+"fin": 11.36
 },
 {
 "mot": "Boom!",
-"debut": 12.02,
-"fin": 12.26
+"debut": 11.78,
+"fin": 12.0
 },
 {
 "mot": "The",
-"debut": 12.6,
-"fin": 12.66
+"debut": 12.34,
+"fin": 12.38
 },
 {
 "mot": "blast",
-"debut": 12.66,
-"fin": 12.92
+"debut": 12.38,
+"fin": 12.66
 },
 {
 "mot": "slams",
-"debut": 12.92,
-"fin": 13.4
+"debut": 12.66,
+"fin": 13.12
 },
 {
 "mot": "the",
-"debut": 13.4,
-"fin": 13.56
+"debut": 13.12,
+"fin": 13.26
 },
 {
 "mot": "piston",
-"debut": 13.56,
-"fin": 13.76
+"debut": 13.26,
+"fin": 13.48
 },
 {
 "mot": "down.",
-"debut": 13.76,
-"fin": 14.04
+"debut": 13.48,
+"fin": 13.8
 },
 {
 "mot": "But",
-"debut": 14.38,
-"fin": 14.56
+"debut": 14.12,
+"fin": 14.4
 },
 {
 "mot": "it",
-"debut": 14.56,
-"fin": 14.78
+"debut": 14.4,
+"fin": 14.62
 },
 {
 "mot": "only",
-"debut": 14.78,
-"fin": 14.94
+"debut": 14.62,
+"fin": 14.78
 },
 {
 "mot": "goes",
-"debut": 14.94,
-"fin": 15.14
+"debut": 14.78,
+"fin": 14.96
 },
 {
 "mot": "up",
-"debut": 15.14,
-"fin": 15.4
+"debut": 14.96,
+"fin": 15.22
 },
 {
 "mot": "and",
-"debut": 15.4,
-"fin": 15.5
+"debut": 15.22,
+"fin": 15.32
 },
 {
 "mot": "down…",
-"debut": 15.5,
-"fin": 15.78
+"debut": 15.32,
+"fin": 15.6
 },
 {
 "mot": "and",
-"debut": 16.04,
-"fin": 16.2
+"debut": 15.84,
+"fin": 15.98
 },
 {
 "mot": "wheels",
-"debut": 16.2,
-"fin": 16.48
+"debut": 15.98,
+"fin": 16.24
 },
 {
 "mot": "need",
-"debut": 16.48,
-"fin": 16.76
+"debut": 16.24,
+"fin": 16.5
 },
 {
 "mot": "to",
-"debut": 16.76,
-"fin": 16.9
+"debut": 16.5,
+"fin": 16.64
 },
 {
 "mot": "spin.",
-"debut": 16.9,
-"fin": 17.14
+"debut": 16.64,
+"fin": 16.88
 },
 {
 "mot": "So",
-"debut": 17.46,
-"fin": 17.6
+"debut": 17.2,
+"fin": 17.34
 },
 {
 "mot": "you",
-"debut": 17.6,
-"fin": 17.7
+"debut": 17.34,
+"fin": 17.44
 },
 {
 "mot": "add",
-"debut": 17.7,
-"fin": 17.9
+"debut": 17.44,
+"fin": 17.64
 },
 {
 "mot": "a",
-"debut": 17.9,
-"fin": 17.98
+"debut": 17.64,
+"fin": 17.74
 },
 {
 "mot": "rod",
-"debut": 17.98,
-"fin": 18.2
+"debut": 17.74,
+"fin": 17.94
 },
 {
 "mot": "and",
-"debut": 18.2,
-"fin": 18.38
+"debut": 17.94,
+"fin": 18.12
 },
 {
 "mot": "a",
-"debut": 18.38,
-"fin": 18.48
+"debut": 18.12,
+"fin": 18.22
 },
 {
 "mot": "crankshaft.",
-"debut": 18.48,
-"fin": 18.92
+"debut": 18.22,
+"fin": 18.7
 },
 {
 "mot": "Up",
-"debut": 19.22,
-"fin": 19.36
+"debut": 19.0,
+"fin": 19.14
 },
 {
 "mot": "and",
-"debut": 19.36,
-"fin": 19.46
+"debut": 19.14,
+"fin": 19.26
 },
 {
 "mot": "down",
-"debut": 19.46,
-"fin": 19.7
+"debut": 19.26,
+"fin": 19.52
 },
 {
 "mot": "becomes",
-"debut": 19.7,
-"fin": 19.98
+"debut": 19.52,
+"fin": 19.82
 },
 {
 "mot": "round",
-"debut": 19.98,
-"fin": 20.36
+"debut": 19.82,
+"fin": 20.16
 },
 {
 "mot": "and",
-"debut": 20.36,
-"fin": 20.5
+"debut": 20.16,
+"fin": 20.3
 },
 {
 "mot": "round!",
-"debut": 20.5,
-"fin": 20.76
+"debut": 20.3,
+"fin": 20.52
 },
 {
 "mot": "One",
-"debut": 21.16,
-"fin": 21.36
+"debut": 20.98,
+"fin": 21.18
 },
 {
 "mot": "cylinder",
-"debut": 21.36,
-"fin": 21.64
+"debut": 21.18,
+"fin": 21.46
 },
 {
 "mot": "shakes",
-"debut": 21.64,
-"fin": 21.98
+"debut": 21.46,
+"fin": 21.82
 },
 {
 "mot": "too",
-"debut": 21.98,
-"fin": 22.2
+"debut": 21.82,
+"fin": 22.02
 },
 {
 "mot": "much.",
-"debut": 22.2,
-"fin": 22.44
+"debut": 22.02,
+"fin": 22.26
 },
 {
 "mot": "So",
-"debut": 22.62,
-"fin": 22.84
+"debut": 22.42,
+"fin": 22.62
 },
 {
 "mot": "you",
-"debut": 22.84,
-"fin": 22.94
+"debut": 22.62,
+"fin": 22.72
 },
 {
 "mot": "line",
-"debut": 22.94,
-"fin": 23.14
+"debut": 22.72,
+"fin": 22.88
 },
 {
 "mot": "up",
-"debut": 23.14,
-"fin": 23.24
+"debut": 22.88,
+"fin": 23.02
 },
 {
 "mot": "four,",
-"debut": 23.24,
-"fin": 23.54
+"debut": 23.02,
+"fin": 23.3
 },
 {
 "mot": "firing",
-"debut": 23.72,
-"fin": 24.0
+"debut": 23.5,
+"fin": 23.74
 },
 {
 "mot": "one",
-"debut": 24.0,
-"fin": 24.3
+"debut": 23.74,
+"fin": 24.04
 },
 {
 "mot": "after",
-"debut": 24.3,
-"fin": 24.64
+"debut": 24.04,
+"fin": 24.38
 },
 {
 "mot": "another.",
-"debut": 24.64,
-"fin": 24.92
+"debut": 24.38,
+"fin": 24.66
 },
 {
 "mot": "Smooth!",
-"debut": 25.26,
-"fin": 25.56
+"debut": 25.0,
+"fin": 25.3
 },
 {
 "mot": "But",
-"debut": 26.02,
-"fin": 26.28
+"debut": 25.78,
+"fin": 26.02
 },
 {
 "mot": "how",
-"debut": 26.28,
-"fin": 26.62
+"debut": 26.02,
+"fin": 26.38
 },
 {
 "mot": "do",
-"debut": 26.62,
-"fin": 26.7
+"debut": 26.38,
+"fin": 26.46
 },
 {
 "mot": "you",
-"debut": 26.7,
-"fin": 26.78
+"debut": 26.46,
+"fin": 26.54
 },
 {
 "mot": "light",
-"debut": 26.78,
-"fin": 26.94
+"debut": 26.54,
+"fin": 26.74
 },
 {
 "mot": "the",
-"debut": 26.94,
-"fin": 27.06
+"debut": 26.74,
+"fin": 26.9
 },
 {
 "mot": "fuel?",
-"debut": 27.06,
-"fin": 27.32
+"debut": 26.9,
+"fin": 27.16
 },
 {
 "mot": "Diesel's",
-"debut": 27.32,
-"fin": 28.18
+"debut": 27.5,
+"fin": 27.94
 },
 {
 "mot": "big",
-"debut": 28.18,
-"fin": 28.34
+"debut": 27.94,
+"fin": 28.06
 },
 {
 "mot": "idea:",
-"debut": 28.34,
-"fin": 28.66
+"debut": 28.06,
+"fin": 28.36
 },
 {
 "mot": "squeeze",
-"debut": 29.06,
-"fin": 29.22
+"debut": 28.36,
+"fin": 28.9
 },
 {
 "mot": "the",
-"debut": 29.22,
-"fin": 29.46
+"debut": 28.9,
+"fin": 29.16
 },
 {
 "mot": "air",
-"debut": 29.46,
-"fin": 29.62
+"debut": 29.16,
+"fin": 29.32
 },
 {
 "mot": "so",
-"debut": 29.62,
-"fin": 29.94
+"debut": 29.32,
+"fin": 29.62
 },
 {
 "mot": "hard",
-"debut": 29.94,
-"fin": 30.28
+"debut": 29.62,
+"fin": 29.98
 },
 {
 "mot": "it",
-"debut": 30.28,
-"fin": 30.42
+"debut": 29.98,
+"fin": 30.14
 },
 {
 "mot": "heats",
-"debut": 30.42,
-"fin": 30.64
+"debut": 30.14,
+"fin": 30.36
 },
 {
 "mot": "up",
-"debut": 30.64,
-"fin": 30.78
+"debut": 30.36,
+"fin": 30.5
 },
 {
 "mot": "to",
-"debut": 30.78,
-"fin": 30.88
+"debut": 30.5,
+"fin": 30.62
 },
 {
 "mot": "five",
-"debut": 30.88,
-"fin": 31.3
+"debut": 30.62,
+"fin": 31.0
 },
 {
 "mot": "hundred",
-"debut": 31.3,
-"fin": 31.35
+"debut": 31.0,
+"fin": 31.05
 },
 {
 "mot": "degrees…",
-"debut": 31.3,
-"fin": 31.66
+"debut": 31.0,
+"fin": 31.38
 },
 {
 "mot": "then",
-"debut": 32.08,
-"fin": 32.36
+"debut": 31.82,
+"fin": 32.08
 },
 {
 "mot": "spray",
-"debut": 32.36,
-"fin": 32.66
+"debut": 32.08,
+"fin": 32.4
 },
 {
 "mot": "in",
-"debut": 32.66,
-"fin": 32.8
+"debut": 32.4,
+"fin": 32.56
 },
 {
 "mot": "the",
-"debut": 32.8,
-"fin": 32.88
+"debut": 32.56,
+"fin": 32.64
 },
 {
 "mot": "fuel.",
-"debut": 32.88,
-"fin": 33.08
+"debut": 32.64,
+"fin": 32.86
 },
 {
 "mot": "It",
-"debut": 33.36,
-"fin": 33.46
+"debut": 33.16,
+"fin": 33.26
 },
 {
 "mot": "ignites",
-"debut": 33.46,
-"fin": 33.78
+"debut": 33.26,
+"fin": 33.6
 },
 {
 "mot": "by",
-"debut": 33.78,
-"fin": 33.94
+"debut": 33.6,
+"fin": 33.74
 },
 {
 "mot": "itself!",
-"debut": 33.94,
-"fin": 34.22
+"debut": 33.74,
+"fin": 34.04
 },
 {
 "mot": "To",
-"debut": 34.72,
-"fin": 34.82
+"debut": 34.52,
+"fin": 34.64
 },
 {
 "mot": "breathe,",
-"debut": 34.82,
-"fin": 35.08
+"debut": 34.64,
+"fin": 34.92
 },
 {
 "mot": "you",
-"debut": 35.3,
-"fin": 35.36
+"debut": 35.14,
+"fin": 35.24
 },
 {
 "mot": "add",
-"debut": 35.36,
-"fin": 35.6
+"debut": 35.24,
+"fin": 35.46
 },
 {
 "mot": "valves,",
-"debut": 35.6,
-"fin": 35.94
+"debut": 35.46,
+"fin": 35.78
 },
 {
 "mot": "pushed",
-"debut": 36.08,
-"fin": 36.32
+"debut": 35.96,
+"fin": 36.16
 },
 {
 "mot": "by",
-"debut": 36.32,
-"fin": 36.56
+"debut": 36.16,
+"fin": 36.38
 },
 {
 "mot": "a",
-"debut": 36.56,
-"fin": 36.68
+"debut": 36.38,
+"fin": 36.48
 },
 {
 "mot": "camshaft.",
-"debut": 36.68,
-"fin": 37.12
+"debut": 36.48,
+"fin": 36.94
 },
 {
 "mot": "But",
-"debut": 37.4,
-"fin": 37.54
+"debut": 37.26,
+"fin": 37.34
 },
 {
 "mot": "the",
-"debut": 37.54,
-"fin": 37.64
+"debut": 37.34,
+"fin": 37.44
 },
 {
 "mot": "explosions",
-"debut": 37.64,
-"fin": 38.08
+"debut": 37.44,
+"fin": 37.88
 },
 {
 "mot": "make",
-"debut": 38.08,
-"fin": 38.36
+"debut": 37.88,
+"fin": 38.18
 },
 {
 "mot": "the",
-"debut": 38.36,
-"fin": 38.48
+"debut": 38.18,
+"fin": 38.28
 },
 {
 "mot": "metal",
-"debut": 38.48,
-"fin": 38.7
+"debut": 38.28,
+"fin": 38.5
 },
 {
 "mot": "glow",
-"debut": 38.7,
-"fin": 38.92
+"debut": 38.5,
+"fin": 38.72
 },
 {
 "mot": "red-hot.",
-"debut": 38.92,
-"fin": 39.78
+"debut": 38.72,
+"fin": 39.58
 },
 {
 "mot": "So",
-"debut": 39.78,
-"fin": 39.92
+"debut": 39.58,
+"fin": 39.68
 },
 {
 "mot": "you",
-"debut": 39.92,
-"fin": 40.02
+"debut": 39.68,
+"fin": 39.78
 },
 {
 "mot": "run",
-"debut": 40.02,
-"fin": 40.2
+"debut": 39.78,
+"fin": 39.96
 },
 {
 "mot": "cold",
-"debut": 40.2,
-"fin": 40.46
+"debut": 39.96,
+"fin": 40.2
 },
 {
 "mot": "water",
-"debut": 40.46,
-"fin": 40.76
+"debut": 40.2,
+"fin": 40.52
 },
 {
 "mot": "around",
-"debut": 40.76,
-"fin": 41.08
+"debut": 40.52,
+"fin": 40.78
 },
 {
 "mot": "the",
-"debut": 41.08,
-"fin": 41.22
+"debut": 40.78,
+"fin": 40.9
 },
 {
 "mot": "cylinders.",
-"debut": 41.22,
-"fin": 41.46
+"debut": 40.9,
+"fin": 41.2
 },
 {
 "mot": "And",
-"debut": 41.98,
-"fin": 42.06
+"debut": 41.66,
+"fin": 41.76
 },
 {
 "mot": "a",
-"debut": 42.06,
-"fin": 42.14
+"debut": 41.76,
+"fin": 41.84
 },
 {
 "mot": "turbo",
-"debut": 42.14,
-"fin": 42.42
+"debut": 41.84,
+"fin": 42.1
 },
 {
 "mot": "uses",
-"debut": 42.42,
-"fin": 42.76
+"debut": 42.1,
+"fin": 42.44
 },
 {
 "mot": "the",
-"debut": 42.76,
-"fin": 42.94
+"debut": 42.44,
+"fin": 42.62
 },
 {
 "mot": "exhaust",
-"debut": 42.94,
-"fin": 43.22
+"debut": 42.62,
+"fin": 42.9
 },
 {
 "mot": "to",
-"debut": 43.22,
-"fin": 43.48
+"debut": 42.9,
+"fin": 43.16
 },
 {
 "mot": "blow",
-"debut": 43.48,
-"fin": 43.66
+"debut": 43.16,
+"fin": 43.32
 },
 {
 "mot": "in",
-"debut": 43.66,
-"fin": 43.84
+"debut": 43.32,
+"fin": 43.48
 },
 {
 "mot": "even",
-"debut": 43.84,
-"fin": 44.16
+"debut": 43.48,
+"fin": 43.78
 },
 {
 "mot": "more",
-"debut": 44.16,
-"fin": 44.44
+"debut": 43.78,
+"fin": 44.08
 },
 {
 "mot": "air.",
-"debut": 44.44,
-"fin": 44.72
+"debut": 44.08,
+"fin": 44.36
 },
 {
 "mot": "A",
-"debut": 45.06,
-"fin": 45.12
+"debut": 44.66,
+"fin": 44.72
 },
 {
 "mot": "flywheel,",
-"debut": 45.12,
-"fin": 45.54
+"debut": 44.72,
+"fin": 45.16
 },
 {
 "mot": "oil,",
-"debut": 45.78,
-"fin": 45.94
+"debut": 45.38,
+"fin": 45.58
 },
 {
 "mot": "a",
-"debut": 46.24,
-"fin": 46.32
+"debut": 45.82,
+"fin": 45.88
 },
 {
 "mot": "coat",
-"debut": 46.32,
-"fin": 46.42
+"debut": 45.88,
+"fin": 46.02
 },
 {
 "mot": "of",
-"debut": 46.42,
-"fin": 46.52
+"debut": 46.02,
+"fin": 46.1
 },
 {
 "mot": "paint…",
-"debut": 46.52,
-"fin": 46.72
+"debut": 46.1,
+"fin": 46.32
+},
+{
+"mot": "and",
+"debut": 46.58,
+"fin": 46.68
+},
+{
+"mot": "you",
+"debut": 46.68,
+"fin": 46.76
+},
+{
+"mot": "drop",
+"debut": 46.76,
+"fin": 47.0
+},
+{
+"mot": "it",
+"debut": 47.0,
+"fin": 47.12
+},
+{
+"mot": "into",
+"debut": 47.12,
+"fin": 47.26
+},
+{
+"mot": "the",
+"debut": 47.26,
+"fin": 47.36
+},
+{
+"mot": "car.",
+"debut": 47.36,
+"fin": 47.56
 },
 {
 "mot": "Congratulations!",
-"debut": 47.06,
-"fin": 47.48
+"debut": 47.8,
+"fin": 48.22
 },
 {
 "mot": "You've",
-"debut": 48.12,
-"fin": 48.32
+"debut": 48.84,
+"fin": 49.04
 },
 {
 "mot": "built",
-"debut": 48.32,
-"fin": 48.52
+"debut": 49.04,
+"fin": 49.22
 },
 {
 "mot": "a",
-"debut": 48.52,
-"fin": 48.68
+"debut": 49.22,
+"fin": 49.4
 },
 {
-"mot": "diesel",
-"debut": 48.68,
-"fin": 49.0
+"mot": "car",
+"debut": 49.4,
+"fin": 49.64
 },
 {
 "mot": "engine.",
-"debut": 49.0,
-"fin": 49.26
+"debut": 49.64,
+"fin": 49.88
 }
 ]

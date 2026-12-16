@@ -21,7 +21,7 @@ def T(mot, n=1):
                 return w["debut"]
     raise KeyError(mot)
 
-DUREE = 49.6
+DUREE = 50.2
 s = init(DUREE, graine=17)
 REAL = os.environ.get("REALISTE") == "1"
 if REAL:
@@ -41,7 +41,7 @@ t_four = T("four"); t_smooth = T("Smooth"); t_light = T("light"); t_squeeze = T(
 t_five = T("five"); t_spray = T("spray"); t_ignites = T("ignites"); t_breathe = T("breathe")
 t_valves = T("valves"); t_cam = T("camshaft"); t_glow = T("glow"); t_water = T("water")
 t_turbo = T("turbo"); t_exhaust = T("exhaust"); t_flywheel = T("flywheel"); t_oil = T("oil")
-t_paint = T("paint"); t_bravo = T("Congratulations")
+t_paint = T("paint"); t_car = T("drop"); t_bravo = T("Congratulations")
 
 # ------------------------------------------------------------------ materiaux
 def principled(m):
@@ -264,6 +264,65 @@ def construire(nom, final=False):
 E = construire("Moteur")
 EF = construire("MoteurFinal", final=True)
 
+# ------------------------------------------------------------------ la voiture (moteur transversal, capot ouvert)
+MC = dict(caisse=mat("CarrosserieAuto", (0.62, 0.03, 0.03), 0.18, metal=0.5), vitre=mat("VitreAuto", (0.03, 0.04, 0.05), 0.05, alpha=0.55),
+          noir=mat("PlastiqueNoir", (0.02, 0.02, 0.02), 0.5), pneu=mat("Pneu", (0.03, 0.03, 0.03), 0.8),
+          jante=mat("Jante", (0.75, 0.76, 0.78), 0.2, metal=1.0), phare=mat_emission("PhareAuto", (1.0, 0.97, 0.9), 6.0),
+          feu=mat_emission("FeuArriere", (1.0, 0.05, 0.02), 4.0), baie=mat("BaieMoteur", (0.08, 0.08, 0.09), 0.5, metal=0.4))
+CAR = vide("Voiture", (3.7, 1.3, 0)); CAR.rotation_euler = (0, 0, R(35))
+def arrondi(ob, l=0.04, seg=3):
+    b = ob.modifiers.new("arrondi", "BEVEL"); b.width = l; b.segments = seg; b.limit_method = "ANGLE"
+    b.harden_normals = True; lisse(ob)
+    return ob
+def tore(nom, Rg, r, m, parent=None, n=40, k=12):
+    me = bpy.data.meshes.new(nom); bm = bmesh.new(); rows = []
+    for i in range(n):
+        a = TAU * i / n; row = []
+        for j in range(k):
+            b = TAU * j / k; rr = Rg + r * math.cos(b); h = r * math.sin(b)
+            row.append(bm.verts.new((rr * math.cos(a), h, rr * math.sin(a))))
+        rows.append(row)
+    for i in range(n):
+        for j in range(k):
+            bm.faces.new([rows[i][j], rows[(i + 1) % n][j], rows[(i + 1) % n][(j + 1) % k], rows[i][(j + 1) % k]])
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    bm.to_mesh(me); bm.free()
+    return lisse(nouveau(nom, me, m, parent))
+def car_prisme(nom, poly, y0, y1, m, l=0.03):
+    o = prisme(nom, poly, y0, y1, m, parent=CAR)
+    if l:
+        arrondi(o, l)
+    return o
+car_prisme("CaisseArriere", [(-0.75, 0.3), (-0.75, 0.86), (1.9, 0.9), (2.05, 0.8), (2.05, 0.38), (1.75, 0.3)], -0.89, 0.89, MC["caisse"])
+for (a, b) in ((0.69, 0.89), (-0.89, -0.69)):
+    car_prisme("Aile", [(-2.05, 0.35), (-2.08, 0.55), (-2.0, 0.78), (-0.75, 0.86), (-0.75, 0.3)], a, b, MC["caisse"])
+car_prisme("Nez", [(-2.05, 0.35), (-2.08, 0.55), (-2.0, 0.78), (-1.85, 0.8), (-1.85, 0.3)], -0.69, 0.69, MC["caisse"])
+boite("FondBaie", -1.85, -0.75, -0.69, 0.69, 0.22, 0.27, MC["baie"], parent=CAR)
+boite("Tablier", -0.8, -0.75, -0.69, 0.69, 0.27, 0.86, MC["baie"], parent=CAR)
+car_prisme("Habitacle", [(-0.75, 0.86), (0.15, 1.38), (1.45, 1.42), (1.95, 0.92), (1.95, 0.88)], -0.8, 0.8, MC["vitre"], 0.02)
+car_prisme("Toit", [(0.12, 1.37), (1.47, 1.41), (1.47, 1.46), (0.18, 1.43)], -0.82, 0.82, MC["caisse"], 0.01)
+for y in (-0.8, 0.8):
+    for (x0, z0, x1, z1) in ((-0.75, 0.86, 0.15, 1.38), (1.45, 1.42, 1.95, 0.92)):
+        courbe("Montant", [(x0, y, z0), (x1, y, z1)], 0.035, MC["caisse"], parent=CAR)
+capot = vide("Capot", (-0.75, 0, 0.87), CAR); capot.rotation_euler = (0, R(62), 0)
+o = boite("CapotTole", -1.27, 0, -0.86, 0.86, -0.015, 0.015, MC["caisse"], parent=capot); arrondi(o, 0.01)
+courbe("Bequille", [(-1.7, 0.6, 0.8), (-1.25, 0.6, 1.95)], 0.008, MC["jante"], parent=CAR)
+for x in (-1.35, 1.35):
+    for y in (-0.8, 0.8):
+        w = vide("Roue", (x, y, 0.33), CAR)
+        tore("Pneu", 0.24, 0.09, MC["pneu"], parent=w)
+        cylindre("JanteAuto", (0, 0, 0), 0.22, 0.12, MC["jante"], 32, axe="Y", parent=w)
+for y in (-0.6, 0.6):
+    boite("PhareAuto", -2.09, -2.0, y - 0.17, y + 0.17, 0.62, 0.72, MC["phare"], parent=CAR)
+    boite("FeuArriere", 2.03, 2.08, y - 0.15, y + 0.15, 0.68, 0.78, MC["feu"], parent=CAR)
+boite("Calandre", -2.1, -2.03, -0.38, 0.38, 0.42, 0.6, MC["noir"], parent=CAR)
+boite("Retro", -0.55, -0.4, -1.02, -0.89, 0.98, 1.08, MC["caisse"], parent=CAR); boite("Retro", -0.55, -0.4, 0.89, 1.02, 0.98, 1.08, MC["caisse"], parent=CAR)
+EF["root"].parent = CAR; EF["root"].location = (-1.3, 0, -0.12); EF["root"].rotation_euler = (0, 0, R(90))
+EF["root"].scale = (0.5, 0.5, 0.5)
+EF_BASE = Vector(EF["root"].location)
+bpy.context.view_layer.update()
+BAIE = CAR.matrix_world @ Vector((-1.3, 0, 0.62))
+
 # ------------------------------------------------------------------ ouvriers
 import humain as HU
 ouvriers = []
@@ -290,8 +349,22 @@ def cle_input(inp, t, v):
     inp.default_value = v; inp.keyframe_insert("default_value", frame=f(t))
 
 # ------------------------------------------------------------------ accroche : moteur fini, puis hologramme
-visible(EF["root"], 0, t_but)
+def vis2(ob, intervalles):
+    for o in [ob] + list(ob.children_recursive):
+        o.hide_render = True; o.keyframe_insert("hide_render", frame=1)
+        for (a, b) in intervalles:
+            o.hide_render = False; o.keyframe_insert("hide_render", frame=max(1, f(a)))
+            if b is not None:
+                o.hide_render = True; o.keyframe_insert("hide_render", frame=f(b))
+        for fc in _fcurves(o):
+            if fc.data_path == "hide_render":
+                for k in fc.keyframe_points:
+                    k.interpolation = "CONSTANT"
+vis2(EF["root"], [(0, t_but), (t_car - 0.1, None)])
+vis2(E["root"], [(0, t_car + 0.3)])
+vis2(E["bloc"], [(t_four - 0.2, t_car + 0.3)]); vis2(E["culasse"], [(t_breathe - 0.05, t_car + 0.3)])
 bpy.context.view_layer.update()
+INV_EF = EF["root"].matrix_world.inverted()
 fant_root = vide("FantomeRacine", (0, 0, 0))
 for o in EF["root"].children_recursive:
     if o.type not in ("MESH", "CURVE"):
@@ -301,7 +374,7 @@ for o in EF["root"].children_recursive:
         o.to_mesh_clear()
     g = bpy.data.objects.new("Fantome", me); col().objects.link(g)
     g.data.materials.clear(); g.data.materials.append(M["fantome"])
-    g.matrix_world = o.matrix_world.copy()
+    g.matrix_world = INV_EF @ o.matrix_world
     g.parent = fant_root; g.matrix_parent_inverse = fant_root.matrix_world.inverted()
     w = g.modifiers.new("fil", "WIREFRAME"); w.thickness = 0.006
 cle(fant_root, "rotation_euler", t_but, (0, 0, R(-20)))
@@ -512,23 +585,23 @@ for fr in range(1, f(DUREE) + 1):
             s_ = 0.8 + 0.35 * math.sin(t * 17 + k * 2.1) * math.sin(t * 7.3 + k)
             fl_.scale = (1, 1, s_); fl_.keyframe_insert("scale", frame=fr)
     # moteur final (accroche) : tourne et vibre
-    if t <= t_but + 0.1:
+    if t <= t_but + 0.1 or t >= t_car - 0.2:
         EF["volant"].rotation_euler = (-t * TAU * 2.5, 0, 0); EF["volant"].keyframe_insert("rotation_euler", frame=fr)
         EF["ventilo"].rotation_euler = (-t * TAU * 3.0, 0, 0); EF["ventilo"].keyframe_insert("rotation_euler", frame=fr)
         EF["turbine"].rotation_euler = (0, t * TAU * 12, 0); EF["turbine"].keyframe_insert("rotation_euler", frame=fr)
-        EF["root"].location = (0, 0.003 * math.sin(t * 90), 0.002 * math.sin(t * 77)); EF["root"].keyframe_insert("location", frame=fr)
+        EF["root"].location = EF_BASE + Vector((0.002 * math.sin(t * 90), 0, 0.0015 * math.sin(t * 77))); EF["root"].keyframe_insert("location", frame=fr)
 
 # ouvriers : admirent a la fin et pendant l'accroche
 for h in ouvriers:
-    for t, pose in ((0, HU.POSES["admire"]), (t_but, HU.POSES["debout"]), (t_bravo - 0.1, HU.POSES["debout"]), (t_bravo + 0.5, HU.POSES["admire"])):
+    for t, pose in ((0, HU.POSES["admire"]), (t_but, HU.POSES["debout"]), (t_car - 0.1, HU.POSES["debout"]), (t_car + 0.5, HU.POSES["admire"])):
         h.poser(pose); h.cle(f(t))
 
 # ------------------------------------------------------------------ camera
 C = Vector((0.1, 0, Z0 + 0.2))
 def cam_at(t):
     if t < t_but:
-        a = R(-55) + 0.12 * t
-        return C + Vector((3.0 * math.cos(a), 3.0 * math.sin(a), 0.9)), C + Vector((0, 0, 0.05)), 30
+        a = R(-160) + 0.1 * t
+        return BAIE + Vector((3.0 * math.cos(a), 3.0 * math.sin(a), 1.9)), BAIE + Vector((0.1, 0.1, 0)), 30
     if t < t_pb:
         return Vector((1.9, -2.6, Z0 + 0.8)), C + Vector((0, 0, 0.1)), 30
     c1 = Vector((X1, 0, 0))
@@ -552,13 +625,13 @@ def cam_at(t):
         return Vector((1.9 + 0.2 * u, -1.9, Z0 + 0.6)), Vector((0.25, 0, Z0 + 0.2)), 30
     if t < t_flywheel - 0.2:
         return Vector((1.25, -1.55, Z0 + 0.85)), Vector((0.45, -0.3, Z0 + 0.45)), 32
-    if t < t_bravo - 0.2:
-        u = (t - t_flywheel) / (t_bravo - t_flywheel)
+    if t < t_car - 0.2:
+        u = (t - t_flywheel) / (t_car - t_flywheel)
         return Vector((-1.9 + 0.3 * u, -1.9, Z0 + 0.6)), Vector((-0.1, 0, Z0 + 0.15)), 30
-    u = (t - t_bravo + 0.2) / (DUREE - t_bravo + 0.2)
-    a = R(-130) + R(70) * lisse01(u)
-    r = 2.6 + 1.0 * u
-    return C + Vector((r * math.cos(a), r * math.sin(a), 0.7 + 0.5 * u)), C, 28
+    u = (t - t_car + 0.2) / (DUREE - t_car + 0.2)
+    a = R(-135) + R(25) * lisse01(u)
+    r = 2.7 + 1.6 * u
+    return BAIE + Vector((r * math.cos(a), r * math.sin(a), 1.8 - 0.4 * u)), BAIE + Vector((0.3 * u, 0.4 * u, 0.1 * u)), 28
 
 rendu(s, samples=12)
 for fr in range(1, f(DUREE) + 1):
