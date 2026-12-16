@@ -1,0 +1,1357 @@
+[
+{
+"mot": "This",
+"debut": 0.0,
+"fin": 0.32
+},
+{
+"mot": "is",
+"debut": 0.32,
+"fin": 0.48
+},
+{
+"mot": "the",
+"debut": 0.48,
+"fin": 0.6
+},
+{
+"mot": "engine",
+"debut": 0.6,
+"fin": 0.92
+},
+{
+"mot": "inside",
+"debut": 0.92,
+"fin": 1.26
+},
+{
+"mot": "millions",
+"debut": 1.26,
+"fin": 1.76
+},
+{
+"mot": "of",
+"debut": 1.76,
+"fin": 2.06
+},
+{
+"mot": "modern",
+"debut": 2.06,
+"fin": 2.3
+},
+{
+"mot": "cars.",
+"debut": 2.3,
+"fin": 2.74
+},
+{
+"mot": "But",
+"debut": 3.08,
+"fin": 3.4
+},
+{
+"mot": "how",
+"debut": 3.4,
+"fin": 3.76
+},
+{
+"mot": "do",
+"debut": 3.76,
+"fin": 3.86
+},
+{
+"mot": "you",
+"debut": 3.86,
+"fin": 3.92
+},
+{
+"mot": "build",
+"debut": 3.92,
+"fin": 4.28
+},
+{
+"mot": "one…",
+"debut": 4.28,
+"fin": 4.56
+},
+{
+"mot": "from",
+"debut": 4.56,
+"fin": 4.98
+},
+{
+"mot": "nothing?",
+"debut": 4.98,
+"fin": 5.32
+},
+{
+"mot": "First",
+"debut": 5.94,
+"fin": 6.1
+},
+{
+"mot": "problem:",
+"debut": 6.1,
+"fin": 6.5
+},
+{
+"mot": "an",
+"debut": 6.84,
+"fin": 6.96
+},
+{
+"mot": "engine",
+"debut": 6.96,
+"fin": 7.24
+},
+{
+"mot": "has",
+"debut": 7.24,
+"fin": 7.48
+},
+{
+"mot": "to",
+"debut": 7.48,
+"fin": 7.62
+},
+{
+"mot": "be",
+"debut": 7.62,
+"fin": 7.74
+},
+{
+"mot": "strong,",
+"debut": 7.74,
+"fin": 8.2
+},
+{
+"mot": "but",
+"debut": 8.2,
+"fin": 8.52
+},
+{
+"mot": "light.",
+"debut": 8.52,
+"fin": 8.88
+},
+{
+"mot": "So",
+"debut": 9.2,
+"fin": 9.36
+},
+{
+"mot": "you",
+"debut": 9.36,
+"fin": 9.5
+},
+{
+"mot": "pour",
+"debut": 9.5,
+"fin": 9.74
+},
+{
+"mot": "molten",
+"debut": 9.74,
+"fin": 10.14
+},
+{
+"mot": "aluminium",
+"debut": 10.14,
+"fin": 10.66
+},
+{
+"mot": "into",
+"debut": 10.66,
+"fin": 11.06
+},
+{
+"mot": "a",
+"debut": 11.06,
+"fin": 11.26
+},
+{
+"mot": "sand",
+"debut": 11.26,
+"fin": 11.52
+},
+{
+"mot": "mold.",
+"debut": 11.52,
+"fin": 11.8
+},
+{
+"mot": "One",
+"debut": 12.14,
+"fin": 12.44
+},
+{
+"mot": "single",
+"debut": 12.44,
+"fin": 12.68
+},
+{
+"mot": "piece:",
+"debut": 12.68,
+"fin": 13.0
+},
+{
+"mot": "the",
+"debut": 13.42,
+"fin": 13.52
+},
+{
+"mot": "block.",
+"debut": 13.52,
+"fin": 13.82
+},
+{
+"mot": "But",
+"debut": 14.32,
+"fin": 14.48
+},
+{
+"mot": "aluminium",
+"debut": 14.48,
+"fin": 14.9
+},
+{
+"mot": "is",
+"debut": 14.9,
+"fin": 15.28
+},
+{
+"mot": "soft…",
+"debut": 15.28,
+"fin": 15.68
+},
+{
+"mot": "and",
+"debut": 16.06,
+"fin": 16.14
+},
+{
+"mot": "the",
+"debut": 16.14,
+"fin": 16.24
+},
+{
+"mot": "pistons",
+"debut": 16.24,
+"fin": 16.68
+},
+{
+"mot": "will",
+"debut": 16.68,
+"fin": 16.84
+},
+{
+"mot": "rub",
+"debut": 16.84,
+"fin": 17.1
+},
+{
+"mot": "inside",
+"debut": 17.1,
+"fin": 17.46
+},
+{
+"mot": "it",
+"debut": 17.46,
+"fin": 17.62
+},
+{
+"mot": "hundreds",
+"debut": 17.62,
+"fin": 18.0
+},
+{
+"mot": "of",
+"debut": 18.0,
+"fin": 18.22
+},
+{
+"mot": "millions",
+"debut": 18.22,
+"fin": 18.62
+},
+{
+"mot": "of",
+"debut": 18.62,
+"fin": 18.88
+},
+{
+"mot": "times.",
+"debut": 18.88,
+"fin": 19.24
+},
+{
+"mot": "So",
+"debut": 19.5,
+"fin": 19.76
+},
+{
+"mot": "you",
+"debut": 19.76,
+"fin": 19.88
+},
+{
+"mot": "press",
+"debut": 19.88,
+"fin": 20.14
+},
+{
+"mot": "in",
+"debut": 20.14,
+"fin": 20.34
+},
+{
+"mot": "hard",
+"debut": 20.34,
+"fin": 20.7
+},
+{
+"mot": "iron",
+"debut": 20.7,
+"fin": 21.04
+},
+{
+"mot": "sleeves.",
+"debut": 21.04,
+"fin": 21.42
+},
+{
+"mot": "Next:",
+"debut": 22.0,
+"fin": 22.32
+},
+{
+"mot": "pistons",
+"debut": 22.7,
+"fin": 23.04
+},
+{
+"mot": "move",
+"debut": 23.04,
+"fin": 23.24
+},
+{
+"mot": "up",
+"debut": 23.24,
+"fin": 23.54
+},
+{
+"mot": "and",
+"debut": 23.54,
+"fin": 23.74
+},
+{
+"mot": "down,",
+"debut": 23.74,
+"fin": 24.0
+},
+{
+"mot": "but",
+"debut": 24.24,
+"fin": 24.4
+},
+{
+"mot": "wheels",
+"debut": 24.4,
+"fin": 24.74
+},
+{
+"mot": "need",
+"debut": 24.74,
+"fin": 25.04
+},
+{
+"mot": "to",
+"debut": 25.04,
+"fin": 25.24
+},
+{
+"mot": "spin.",
+"debut": 25.24,
+"fin": 25.46
+},
+{
+"mot": "So",
+"debut": 25.8,
+"fin": 25.96
+},
+{
+"mot": "you",
+"debut": 25.96,
+"fin": 26.1
+},
+{
+"mot": "lay",
+"debut": 26.1,
+"fin": 26.28
+},
+{
+"mot": "a",
+"debut": 26.28,
+"fin": 26.44
+},
+{
+"mot": "forged",
+"debut": 26.44,
+"fin": 26.76
+},
+{
+"mot": "steel",
+"debut": 26.76,
+"fin": 27.1
+},
+{
+"mot": "crankshaft",
+"debut": 27.1,
+"fin": 27.78
+},
+{
+"mot": "on",
+"debut": 27.78,
+"fin": 27.98
+},
+{
+"mot": "oiled",
+"debut": 27.98,
+"fin": 28.44
+},
+{
+"mot": "bearings,",
+"debut": 28.44,
+"fin": 28.64
+},
+{
+"mot": "and",
+"debut": 28.64,
+"fin": 29.12
+},
+{
+"mot": "bolt",
+"debut": 29.12,
+"fin": 29.38
+},
+{
+"mot": "it",
+"debut": 29.38,
+"fin": 29.54
+},
+{
+"mot": "down",
+"debut": 29.54,
+"fin": 29.76
+},
+{
+"mot": "tight.",
+"debut": 29.76,
+"fin": 30.08
+},
+{
+"mot": "Then",
+"debut": 30.54,
+"fin": 30.78
+},
+{
+"mot": "the",
+"debut": 30.78,
+"fin": 30.92
+},
+{
+"mot": "pistons.",
+"debut": 30.92,
+"fin": 31.4
+},
+{
+"mot": "Three",
+"debut": 31.76,
+"fin": 32.04
+},
+{
+"mot": "thin",
+"debut": 32.04,
+"fin": 32.34
+},
+{
+"mot": "rings",
+"debut": 32.34,
+"fin": 32.74
+},
+{
+"mot": "seal",
+"debut": 32.74,
+"fin": 33.06
+},
+{
+"mot": "the",
+"debut": 33.06,
+"fin": 33.2
+},
+{
+"mot": "pressure,",
+"debut": 33.2,
+"fin": 33.52
+},
+{
+"mot": "and",
+"debut": 33.78,
+"fin": 33.92
+},
+{
+"mot": "a",
+"debut": 33.92,
+"fin": 34.04
+},
+{
+"mot": "rod",
+"debut": 34.04,
+"fin": 34.32
+},
+{
+"mot": "links",
+"debut": 34.32,
+"fin": 34.62
+},
+{
+"mot": "each",
+"debut": 34.62,
+"fin": 34.96
+},
+{
+"mot": "one",
+"debut": 34.96,
+"fin": 35.22
+},
+{
+"mot": "to",
+"debut": 35.22,
+"fin": 35.4
+},
+{
+"mot": "the",
+"debut": 35.4,
+"fin": 35.48
+},
+{
+"mot": "crank.",
+"debut": 35.48,
+"fin": 35.72
+},
+{
+"mot": "Slide",
+"debut": 36.1,
+"fin": 36.4
+},
+{
+"mot": "all",
+"debut": 36.4,
+"fin": 36.74
+},
+{
+"mot": "four",
+"debut": 36.74,
+"fin": 37.0
+},
+{
+"mot": "in.",
+"debut": 37.0,
+"fin": 37.26
+},
+{
+"mot": "Now",
+"debut": 37.64,
+"fin": 37.88
+},
+{
+"mot": "the",
+"debut": 37.88,
+"fin": 38.02
+},
+{
+"mot": "top",
+"debut": 38.02,
+"fin": 38.26
+},
+{
+"mot": "is",
+"debut": 38.26,
+"fin": 38.48
+},
+{
+"mot": "wide",
+"debut": 38.48,
+"fin": 38.84
+},
+{
+"mot": "open.",
+"debut": 38.84,
+"fin": 39.12
+},
+{
+"mot": "So",
+"debut": 39.46,
+"fin": 39.58
+},
+{
+"mot": "you",
+"debut": 39.58,
+"fin": 39.7
+},
+{
+"mot": "bolt",
+"debut": 39.7,
+"fin": 39.92
+},
+{
+"mot": "on",
+"debut": 39.92,
+"fin": 40.1
+},
+{
+"mot": "the",
+"debut": 40.1,
+"fin": 40.24
+},
+{
+"mot": "cylinder",
+"debut": 40.24,
+"fin": 40.52
+},
+{
+"mot": "head,",
+"debut": 40.52,
+"fin": 40.86
+},
+{
+"mot": "with",
+"debut": 40.86,
+"fin": 41.12
+},
+{
+"mot": "sixteen",
+"debut": 41.12,
+"fin": 41.6
+},
+{
+"mot": "valves",
+"debut": 41.6,
+"fin": 41.98
+},
+{
+"mot": "and",
+"debut": 41.98,
+"fin": 42.28
+},
+{
+"mot": "two",
+"debut": 42.28,
+"fin": 42.54
+},
+{
+"mot": "camshafts.",
+"debut": 42.54,
+"fin": 43.4
+},
+{
+"mot": "But",
+"debut": 43.52,
+"fin": 43.68
+},
+{
+"mot": "every",
+"debut": 43.68,
+"fin": 44.04
+},
+{
+"mot": "valve",
+"debut": 44.04,
+"fin": 44.36
+},
+{
+"mot": "must",
+"debut": 44.36,
+"fin": 44.62
+},
+{
+"mot": "open",
+"debut": 44.62,
+"fin": 45.06
+},
+{
+"mot": "at",
+"debut": 45.06,
+"fin": 45.24
+},
+{
+"mot": "the",
+"debut": 45.24,
+"fin": 45.36
+},
+{
+"mot": "exact",
+"debut": 45.36,
+"fin": 45.78
+},
+{
+"mot": "right",
+"debut": 45.78,
+"fin": 46.06
+},
+{
+"mot": "moment.",
+"debut": 46.06,
+"fin": 46.44
+},
+{
+"mot": "So",
+"debut": 46.66,
+"fin": 46.88
+},
+{
+"mot": "a",
+"debut": 46.88,
+"fin": 47.04
+},
+{
+"mot": "timing",
+"debut": 47.04,
+"fin": 47.26
+},
+{
+"mot": "chain",
+"debut": 47.26,
+"fin": 47.58
+},
+{
+"mot": "ties",
+"debut": 47.58,
+"fin": 47.9
+},
+{
+"mot": "the",
+"debut": 47.9,
+"fin": 48.1
+},
+{
+"mot": "camshafts",
+"debut": 48.1,
+"fin": 48.8
+},
+{
+"mot": "to",
+"debut": 48.8,
+"fin": 48.86
+},
+{
+"mot": "the",
+"debut": 48.86,
+"fin": 48.96
+},
+{
+"mot": "crankshaft.",
+"debut": 48.96,
+"fin": 49.56
+},
+{
+"mot": "Now,",
+"debut": 49.92,
+"fin": 50.24
+},
+{
+"mot": "fuel.",
+"debut": 50.58,
+"fin": 50.74
+},
+{
+"mot": "A",
+"debut": 51.12,
+"fin": 51.26
+},
+{
+"mot": "common",
+"debut": 51.26,
+"fin": 51.52
+},
+{
+"mot": "rail",
+"debut": 51.52,
+"fin": 51.8
+},
+{
+"mot": "holds",
+"debut": 51.8,
+"fin": 52.14
+},
+{
+"mot": "diesel",
+"debut": 52.14,
+"fin": 52.48
+},
+{
+"mot": "at",
+"debut": 52.48,
+"fin": 52.74
+},
+{
+"mot": "two",
+"debut": 52.74,
+"fin": 53.44
+},
+{
+"mot": "thousand",
+"debut": 53.44,
+"fin": 53.49
+},
+{
+"mot": "bar,",
+"debut": 53.44,
+"fin": 53.72
+},
+{
+"mot": "and",
+"debut": 53.72,
+"fin": 54.08
+},
+{
+"mot": "the",
+"debut": 54.08,
+"fin": 54.22
+},
+{
+"mot": "injectors",
+"debut": 54.22,
+"fin": 54.74
+},
+{
+"mot": "spray",
+"debut": 54.74,
+"fin": 55.12
+},
+{
+"mot": "it",
+"debut": 55.12,
+"fin": 55.3
+},
+{
+"mot": "as",
+"debut": 55.3,
+"fin": 55.46
+},
+{
+"mot": "a",
+"debut": 55.46,
+"fin": 55.6
+},
+{
+"mot": "fine",
+"debut": 55.6,
+"fin": 55.84
+},
+{
+"mot": "mist.",
+"debut": 55.84,
+"fin": 56.18
+},
+{
+"mot": "The",
+"debut": 56.52,
+"fin": 56.66
+},
+{
+"mot": "air",
+"debut": 56.66,
+"fin": 56.92
+},
+{
+"mot": "is",
+"debut": 56.92,
+"fin": 57.08
+},
+{
+"mot": "squeezed",
+"debut": 57.08,
+"fin": 57.28
+},
+{
+"mot": "so",
+"debut": 57.28,
+"fin": 57.7
+},
+{
+"mot": "hard",
+"debut": 57.7,
+"fin": 58.02
+},
+{
+"mot": "it",
+"debut": 58.02,
+"fin": 58.22
+},
+{
+"mot": "gets",
+"debut": 58.22,
+"fin": 58.4
+},
+{
+"mot": "hot",
+"debut": 58.4,
+"fin": 58.68
+},
+{
+"mot": "enough",
+"debut": 58.68,
+"fin": 58.88
+},
+{
+"mot": "to",
+"debut": 58.88,
+"fin": 59.04
+},
+{
+"mot": "ignite",
+"debut": 59.04,
+"fin": 59.36
+},
+{
+"mot": "it.",
+"debut": 59.36,
+"fin": 59.62
+},
+{
+"mot": "Boom!",
+"debut": 59.8,
+"fin": 60.08
+},
+{
+"mot": "But",
+"debut": 60.54,
+"fin": 60.68
+},
+{
+"mot": "that",
+"debut": 60.68,
+"fin": 60.88
+},
+{
+"mot": "heat",
+"debut": 60.88,
+"fin": 61.18
+},
+{
+"mot": "would",
+"debut": 61.18,
+"fin": 61.36
+},
+{
+"mot": "melt",
+"debut": 61.36,
+"fin": 61.6
+},
+{
+"mot": "the",
+"debut": 61.6,
+"fin": 61.8
+},
+{
+"mot": "engine.",
+"debut": 61.8,
+"fin": 62.04
+},
+{
+"mot": "So",
+"debut": 62.34,
+"fin": 62.52
+},
+{
+"mot": "a",
+"debut": 62.52,
+"fin": 62.66
+},
+{
+"mot": "water",
+"debut": 62.66,
+"fin": 62.88
+},
+{
+"mot": "pump",
+"debut": 62.88,
+"fin": 63.16
+},
+{
+"mot": "pushes",
+"debut": 63.16,
+"fin": 63.46
+},
+{
+"mot": "coolant",
+"debut": 63.46,
+"fin": 63.94
+},
+{
+"mot": "around",
+"debut": 63.94,
+"fin": 64.2
+},
+{
+"mot": "the",
+"debut": 64.2,
+"fin": 64.38
+},
+{
+"mot": "cylinders,",
+"debut": 64.38,
+"fin": 64.74
+},
+{
+"mot": "and",
+"debut": 65.04,
+"fin": 65.24
+},
+{
+"mot": "an",
+"debut": 65.24,
+"fin": 65.34
+},
+{
+"mot": "oil",
+"debut": 65.34,
+"fin": 65.58
+},
+{
+"mot": "pump",
+"debut": 65.58,
+"fin": 65.88
+},
+{
+"mot": "keeps",
+"debut": 65.88,
+"fin": 66.16
+},
+{
+"mot": "every",
+"debut": 66.16,
+"fin": 66.5
+},
+{
+"mot": "part",
+"debut": 66.5,
+"fin": 66.76
+},
+{
+"mot": "slippery.",
+"debut": 66.76,
+"fin": 67.1
+},
+{
+"mot": "Want",
+"debut": 67.58,
+"fin": 67.8
+},
+{
+"mot": "more",
+"debut": 67.8,
+"fin": 68.02
+},
+{
+"mot": "power",
+"debut": 68.02,
+"fin": 68.34
+},
+{
+"mot": "from",
+"debut": 68.34,
+"fin": 68.52
+},
+{
+"mot": "a",
+"debut": 68.52,
+"fin": 68.64
+},
+{
+"mot": "small",
+"debut": 68.64,
+"fin": 68.78
+},
+{
+"mot": "engine?",
+"debut": 68.78,
+"fin": 69.06
+},
+{
+"mot": "Add",
+"debut": 69.4,
+"fin": 69.62
+},
+{
+"mot": "a",
+"debut": 69.62,
+"fin": 69.74
+},
+{
+"mot": "turbocharger.",
+"debut": 69.74,
+"fin": 70.72
+},
+{
+"mot": "It",
+"debut": 70.72,
+"fin": 70.84
+},
+{
+"mot": "spins",
+"debut": 70.84,
+"fin": 71.12
+},
+{
+"mot": "at",
+"debut": 71.12,
+"fin": 71.36
+},
+{
+"mot": "two",
+"debut": 71.36,
+"fin": 73.5
+},
+{
+"mot": "hundred",
+"debut": 73.5,
+"fin": 73.55
+},
+{
+"mot": "thousand",
+"debut": 73.55,
+"fin": 73.6
+},
+{
+"mot": "rpm",
+"debut": 73.6,
+"fin": 73.65
+},
+{
+"mot": "and",
+"debut": 73.5,
+"fin": 73.76
+},
+{
+"mot": "forces",
+"debut": 73.76,
+"fin": 74.14
+},
+{
+"mot": "in",
+"debut": 74.14,
+"fin": 74.4
+},
+{
+"mot": "extra",
+"debut": 74.4,
+"fin": 74.8
+},
+{
+"mot": "air,",
+"debut": 74.8,
+"fin": 75.12
+},
+{
+"mot": "and",
+"debut": 75.22,
+"fin": 75.46
+},
+{
+"mot": "an",
+"debut": 75.46,
+"fin": 75.58
+},
+{
+"mot": "intercooler",
+"debut": 75.58,
+"fin": 76.22
+},
+{
+"mot": "cools",
+"debut": 76.22,
+"fin": 76.48
+},
+{
+"mot": "it",
+"debut": 76.48,
+"fin": 76.64
+},
+{
+"mot": "down.",
+"debut": 76.64,
+"fin": 76.86
+},
+{
+"mot": "A",
+"debut": 77.24,
+"fin": 77.38
+},
+{
+"mot": "belt",
+"debut": 77.38,
+"fin": 77.64
+},
+{
+"mot": "drives",
+"debut": 77.64,
+"fin": 78.02
+},
+{
+"mot": "the",
+"debut": 78.02,
+"fin": 78.24
+},
+{
+"mot": "alternator",
+"debut": 78.24,
+"fin": 78.72
+},
+{
+"mot": "and",
+"debut": 78.72,
+"fin": 79.0
+},
+{
+"mot": "the",
+"debut": 79.0,
+"fin": 79.16
+},
+{
+"mot": "air",
+"debut": 79.16,
+"fin": 79.28
+},
+{
+"mot": "conditioning,",
+"debut": 79.28,
+"fin": 79.68
+},
+{
+"mot": "and",
+"debut": 79.68,
+"fin": 80.06
+},
+{
+"mot": "a",
+"debut": 80.06,
+"fin": 80.14
+},
+{
+"mot": "cover",
+"debut": 80.14,
+"fin": 80.42
+},
+{
+"mot": "goes",
+"debut": 80.42,
+"fin": 80.76
+},
+{
+"mot": "on",
+"debut": 80.76,
+"fin": 80.94
+},
+{
+"mot": "top.",
+"debut": 80.94,
+"fin": 81.18
+},
+{
+"mot": "Now",
+"debut": 81.54,
+"fin": 81.66
+},
+{
+"mot": "lower",
+"debut": 81.66,
+"fin": 82.0
+},
+{
+"mot": "it",
+"debut": 82.0,
+"fin": 82.18
+},
+{
+"mot": "into",
+"debut": 82.18,
+"fin": 82.32
+},
+{
+"mot": "the",
+"debut": 82.32,
+"fin": 82.44
+},
+{
+"mot": "car,",
+"debut": 82.44,
+"fin": 82.66
+},
+{
+"mot": "connect",
+"debut": 82.88,
+"fin": 83.1
+},
+{
+"mot": "everything,",
+"debut": 83.1,
+"fin": 83.46
+},
+{
+"mot": "and",
+"debut": 83.84,
+"fin": 83.92
+},
+{
+"mot": "turn",
+"debut": 83.92,
+"fin": 84.16
+},
+{
+"mot": "the",
+"debut": 84.16,
+"fin": 84.32
+},
+{
+"mot": "key.",
+"debut": 84.32,
+"fin": 84.54
+},
+{
+"mot": "Congratulations!",
+"debut": 84.88,
+"fin": 85.36
+},
+{
+"mot": "You've",
+"debut": 86.1,
+"fin": 86.44
+},
+{
+"mot": "built",
+"debut": 86.44,
+"fin": 86.66
+},
+{
+"mot": "a",
+"debut": 86.66,
+"fin": 86.86
+},
+{
+"mot": "modern",
+"debut": 86.86,
+"fin": 87.22
+},
+{
+"mot": "car",
+"debut": 87.22,
+"fin": 87.5
+},
+{
+"mot": "engine.",
+"debut": 87.5,
+"fin": 87.8
+}
+]
