@@ -1,0 +1,752 @@
+[
+{
+"mot": "How",
+"debut": 0.0,
+"fin": 0.26
+},
+{
+"mot": "do",
+"debut": 0.26,
+"fin": 0.36
+},
+{
+"mot": "you",
+"debut": 0.36,
+"fin": 0.44
+},
+{
+"mot": "build",
+"debut": 0.44,
+"fin": 0.64
+},
+{
+"mot": "a",
+"debut": 0.64,
+"fin": 0.74
+},
+{
+"mot": "rocket",
+"debut": 0.74,
+"fin": 1.04
+},
+{
+"mot": "to",
+"debut": 1.04,
+"fin": 1.22
+},
+{
+"mot": "the",
+"debut": 1.22,
+"fin": 1.3
+},
+{
+"mot": "Moon…",
+"debut": 1.3,
+"fin": 1.62
+},
+{
+"mot": "starting",
+"debut": 1.86,
+"fin": 2.3
+},
+{
+"mot": "from",
+"debut": 2.3,
+"fin": 2.5
+},
+{
+"mot": "nothing?",
+"debut": 2.5,
+"fin": 2.82
+},
+{
+"mot": "First",
+"debut": 3.32,
+"fin": 3.48
+},
+{
+"mot": "problem:",
+"debut": 3.48,
+"fin": 3.82
+},
+{
+"mot": "gravity.",
+"debut": 4.06,
+"fin": 4.44
+},
+{
+"mot": "Throw",
+"debut": 4.82,
+"fin": 4.98
+},
+{
+"mot": "something",
+"debut": 4.98,
+"fin": 5.2
+},
+{
+"mot": "up…",
+"debut": 5.2,
+"fin": 5.46
+},
+{
+"mot": "it",
+"debut": 5.72,
+"fin": 5.84
+},
+{
+"mot": "falls",
+"debut": 5.84,
+"fin": 6.02
+},
+{
+"mot": "back",
+"debut": 6.02,
+"fin": 6.22
+},
+{
+"mot": "down.",
+"debut": 6.22,
+"fin": 6.46
+},
+{
+"mot": "So",
+"debut": 6.8,
+"fin": 6.94
+},
+{
+"mot": "you",
+"debut": 6.94,
+"fin": 7.06
+},
+{
+"mot": "burn",
+"debut": 7.06,
+"fin": 7.32
+},
+{
+"mot": "fuel",
+"debut": 7.32,
+"fin": 7.62
+},
+{
+"mot": "and",
+"debut": 7.62,
+"fin": 7.82
+},
+{
+"mot": "push",
+"debut": 7.82,
+"fin": 8.04
+},
+{
+"mot": "gas",
+"debut": 8.04,
+"fin": 8.34
+},
+{
+"mot": "out",
+"debut": 8.34,
+"fin": 8.56
+},
+{
+"mot": "the",
+"debut": 8.56,
+"fin": 8.66
+},
+{
+"mot": "bottom.",
+"debut": 8.66,
+"fin": 8.92
+},
+{
+"mot": "The",
+"debut": 9.2,
+"fin": 9.3
+},
+{
+"mot": "rocket",
+"debut": 9.3,
+"fin": 9.62
+},
+{
+"mot": "shoots",
+"debut": 9.62,
+"fin": 9.92
+},
+{
+"mot": "up!",
+"debut": 9.92,
+"fin": 10.26
+},
+{
+"mot": "But",
+"debut": 10.46,
+"fin": 10.78
+},
+{
+"mot": "it",
+"debut": 10.78,
+"fin": 11.04
+},
+{
+"mot": "runs",
+"debut": 11.04,
+"fin": 11.24
+},
+{
+"mot": "out",
+"debut": 11.24,
+"fin": 11.42
+},
+{
+"mot": "of",
+"debut": 11.42,
+"fin": 11.52
+},
+{
+"mot": "fuel",
+"debut": 11.52,
+"fin": 11.76
+},
+{
+"mot": "and",
+"debut": 11.76,
+"fin": 12.0
+},
+{
+"mot": "falls.",
+"debut": 12.0,
+"fin": 12.28
+},
+{
+"mot": "So",
+"debut": 12.76,
+"fin": 12.98
+},
+{
+"mot": "you",
+"debut": 12.98,
+"fin": 13.2
+},
+{
+"mot": "add",
+"debut": 13.2,
+"fin": 13.4
+},
+{
+"mot": "more",
+"debut": 13.4,
+"fin": 13.58
+},
+{
+"mot": "fuel…",
+"debut": 13.58,
+"fin": 13.88
+},
+{
+"mot": "but",
+"debut": 14.06,
+"fin": 14.26
+},
+{
+"mot": "now",
+"debut": 14.26,
+"fin": 14.52
+},
+{
+"mot": "it's",
+"debut": 14.52,
+"fin": 14.7
+},
+{
+"mot": "too",
+"debut": 14.7,
+"fin": 14.82
+},
+{
+"mot": "heavy",
+"debut": 14.82,
+"fin": 15.06
+},
+{
+"mot": "to",
+"debut": 15.06,
+"fin": 15.2
+},
+{
+"mot": "lift",
+"debut": 15.2,
+"fin": 15.34
+},
+{
+"mot": "off.",
+"debut": 15.34,
+"fin": 15.64
+},
+{
+"mot": "Then,",
+"debut": 15.98,
+"fin": 16.26
+},
+{
+"mot": "the",
+"debut": 16.26,
+"fin": 16.56
+},
+{
+"mot": "big",
+"debut": 16.56,
+"fin": 16.88
+},
+{
+"mot": "idea:",
+"debut": 16.88,
+"fin": 17.2
+},
+{
+"mot": "stages!",
+"debut": 17.5,
+"fin": 17.9
+},
+{
+"mot": "Stack",
+"debut": 18.3,
+"fin": 18.62
+},
+{
+"mot": "several",
+"debut": 18.62,
+"fin": 19.02
+},
+{
+"mot": "rockets,",
+"debut": 19.02,
+"fin": 19.36
+},
+{
+"mot": "and",
+"debut": 19.36,
+"fin": 19.64
+},
+{
+"mot": "drop",
+"debut": 19.64,
+"fin": 19.84
+},
+{
+"mot": "each",
+"debut": 19.84,
+"fin": 20.14
+},
+{
+"mot": "one",
+"debut": 20.14,
+"fin": 20.4
+},
+{
+"mot": "when",
+"debut": 20.4,
+"fin": 20.54
+},
+{
+"mot": "it's",
+"debut": 20.54,
+"fin": 20.68
+},
+{
+"mot": "empty.",
+"debut": 20.68,
+"fin": 20.84
+},
+{
+"mot": "Lighter",
+"debut": 21.22,
+"fin": 21.62
+},
+{
+"mot": "and",
+"debut": 21.62,
+"fin": 21.8
+},
+{
+"mot": "lighter…",
+"debut": 21.8,
+"fin": 22.08
+},
+{
+"mot": "faster",
+"debut": 22.38,
+"fin": 22.76
+},
+{
+"mot": "and",
+"debut": 22.76,
+"fin": 23.12
+},
+{
+"mot": "faster!",
+"debut": 23.12,
+"fin": 23.56
+},
+{
+"mot": "But",
+"debut": 23.92,
+"fin": 24.06
+},
+{
+"mot": "high",
+"debut": 24.06,
+"fin": 24.32
+},
+{
+"mot": "up,",
+"debut": 24.32,
+"fin": 24.54
+},
+{
+"mot": "there's",
+"debut": 24.68,
+"fin": 24.82
+},
+{
+"mot": "no",
+"debut": 24.82,
+"fin": 24.96
+},
+{
+"mot": "air,",
+"debut": 24.96,
+"fin": 25.22
+},
+{
+"mot": "and",
+"debut": 25.22,
+"fin": 25.5
+},
+{
+"mot": "fire",
+"debut": 25.5,
+"fin": 25.84
+},
+{
+"mot": "needs",
+"debut": 25.84,
+"fin": 26.08
+},
+{
+"mot": "oxygen.",
+"debut": 26.08,
+"fin": 26.5
+},
+{
+"mot": "So",
+"debut": 26.8,
+"fin": 27.04
+},
+{
+"mot": "the",
+"debut": 27.04,
+"fin": 27.26
+},
+{
+"mot": "rocket",
+"debut": 27.26,
+"fin": 27.54
+},
+{
+"mot": "carries",
+"debut": 27.54,
+"fin": 27.86
+},
+{
+"mot": "its",
+"debut": 27.86,
+"fin": 28.02
+},
+{
+"mot": "own:",
+"debut": 28.02,
+"fin": 28.26
+},
+{
+"mot": "liquid",
+"debut": 28.26,
+"fin": 28.74
+},
+{
+"mot": "oxygen,",
+"debut": 28.74,
+"fin": 29.12
+},
+{
+"mot": "in",
+"debut": 29.12,
+"fin": 29.46
+},
+{
+"mot": "a",
+"debut": 29.46,
+"fin": 29.56
+},
+{
+"mot": "second",
+"debut": 29.56,
+"fin": 29.76
+},
+{
+"mot": "tank.",
+"debut": 29.76,
+"fin": 30.08
+},
+{
+"mot": "You",
+"debut": 30.44,
+"fin": 30.5
+},
+{
+"mot": "reach",
+"debut": 30.5,
+"fin": 30.76
+},
+{
+"mot": "space!",
+"debut": 30.76,
+"fin": 31.12
+},
+{
+"mot": "But",
+"debut": 31.4,
+"fin": 31.64
+},
+{
+"mot": "how",
+"debut": 31.64,
+"fin": 31.94
+},
+{
+"mot": "do",
+"debut": 31.94,
+"fin": 32.0
+},
+{
+"mot": "you",
+"debut": 32.0,
+"fin": 32.06
+},
+{
+"mot": "come",
+"debut": 32.06,
+"fin": 32.22
+},
+{
+"mot": "back?",
+"debut": 32.22,
+"fin": 32.46
+},
+{
+"mot": "Hitting",
+"debut": 32.9,
+"fin": 33.08
+},
+{
+"mot": "the",
+"debut": 33.08,
+"fin": 33.24
+},
+{
+"mot": "air",
+"debut": 33.24,
+"fin": 33.4
+},
+{
+"mot": "at",
+"debut": 33.4,
+"fin": 33.58
+},
+{
+"mot": "thirty",
+"debut": 33.58,
+"fin": 33.88
+},
+{
+"mot": "times",
+"debut": 33.88,
+"fin": 34.16
+},
+{
+"mot": "the",
+"debut": 34.16,
+"fin": 34.34
+},
+{
+"mot": "speed",
+"debut": 34.34,
+"fin": 34.52
+},
+{
+"mot": "of",
+"debut": 34.52,
+"fin": 34.64
+},
+{
+"mot": "sound,",
+"debut": 34.64,
+"fin": 34.96
+},
+{
+"mot": "the",
+"debut": 35.14,
+"fin": 35.22
+},
+{
+"mot": "capsule",
+"debut": 35.22,
+"fin": 35.58
+},
+{
+"mot": "turns",
+"debut": 35.58,
+"fin": 35.9
+},
+{
+"mot": "red-hot.",
+"debut": 35.9,
+"fin": 36.7
+},
+{
+"mot": "So",
+"debut": 36.7,
+"fin": 36.94
+},
+{
+"mot": "you",
+"debut": 36.94,
+"fin": 37.16
+},
+{
+"mot": "add",
+"debut": 37.16,
+"fin": 37.32
+},
+{
+"mot": "a",
+"debut": 37.32,
+"fin": 37.4
+},
+{
+"mot": "heat",
+"debut": 37.4,
+"fin": 37.56
+},
+{
+"mot": "shield",
+"debut": 37.56,
+"fin": 37.84
+},
+{
+"mot": "that",
+"debut": 37.84,
+"fin": 38.0
+},
+{
+"mot": "slowly",
+"debut": 38.0,
+"fin": 38.42
+},
+{
+"mot": "burns",
+"debut": 38.42,
+"fin": 38.74
+},
+{
+"mot": "away.",
+"debut": 38.74,
+"fin": 39.0
+},
+{
+"mot": "Then",
+"debut": 39.36,
+"fin": 39.52
+},
+{
+"mot": "parachutes…",
+"debut": 39.52,
+"fin": 40.04
+},
+{
+"mot": "and",
+"debut": 40.04,
+"fin": 40.36
+},
+{
+"mot": "a",
+"debut": 40.36,
+"fin": 40.46
+},
+{
+"mot": "soft",
+"debut": 40.46,
+"fin": 40.74
+},
+{
+"mot": "splash",
+"debut": 40.74,
+"fin": 41.02
+},
+{
+"mot": "in",
+"debut": 41.02,
+"fin": 41.22
+},
+{
+"mot": "the",
+"debut": 41.22,
+"fin": 41.32
+},
+{
+"mot": "ocean.",
+"debut": 41.32,
+"fin": 41.54
+},
+{
+"mot": "Congratulations!",
+"debut": 41.82,
+"fin": 42.32
+},
+{
+"mot": "You've",
+"debut": 42.84,
+"fin": 43.14
+},
+{
+"mot": "been",
+"debut": 43.14,
+"fin": 43.28
+},
+{
+"mot": "to",
+"debut": 43.28,
+"fin": 43.4
+},
+{
+"mot": "the",
+"debut": 43.4,
+"fin": 43.48
+},
+{
+"mot": "Moon",
+"debut": 43.48,
+"fin": 43.74
+},
+{
+"mot": "and",
+"debut": 43.74,
+"fin": 43.98
+},
+{
+"mot": "back.",
+"debut": 43.98,
+"fin": 44.24
+}
+]
