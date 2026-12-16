@@ -1,0 +1,762 @@
+[
+{
+"mot": "How",
+"debut": 0.0,
+"fin": 0.26
+},
+{
+"mot": "do",
+"debut": 0.26,
+"fin": 0.34
+},
+{
+"mot": "you",
+"debut": 0.34,
+"fin": 0.42
+},
+{
+"mot": "build",
+"debut": 0.42,
+"fin": 0.64
+},
+{
+"mot": "a",
+"debut": 0.64,
+"fin": 0.78
+},
+{
+"mot": "submarine…",
+"debut": 0.78,
+"fin": 1.2
+},
+{
+"mot": "starting",
+"debut": 1.62,
+"fin": 2.02
+},
+{
+"mot": "from",
+"debut": 2.02,
+"fin": 2.26
+},
+{
+"mot": "nothing?",
+"debut": 2.26,
+"fin": 2.54
+},
+{
+"mot": "First",
+"debut": 3.04,
+"fin": 3.22
+},
+{
+"mot": "problem:",
+"debut": 3.22,
+"fin": 3.54
+},
+{
+"mot": "boats",
+"debut": 3.92,
+"fin": 4.16
+},
+{
+"mot": "float.",
+"debut": 4.16,
+"fin": 4.48
+},
+{
+"mot": "You",
+"debut": 4.88,
+"fin": 5.04
+},
+{
+"mot": "want",
+"debut": 5.04,
+"fin": 5.2
+},
+{
+"mot": "to",
+"debut": 5.2,
+"fin": 5.32
+},
+{
+"mot": "go",
+"debut": 5.32,
+"fin": 5.4
+},
+{
+"mot": "under.",
+"debut": 5.4,
+"fin": 5.7
+},
+{
+"mot": "So",
+"debut": 6.12,
+"fin": 6.26
+},
+{
+"mot": "you",
+"debut": 6.26,
+"fin": 6.36
+},
+{
+"mot": "add",
+"debut": 6.36,
+"fin": 6.58
+},
+{
+"mot": "tanks",
+"debut": 6.58,
+"fin": 6.92
+},
+{
+"mot": "that",
+"debut": 6.92,
+"fin": 7.12
+},
+{
+"mot": "fill",
+"debut": 7.12,
+"fin": 7.3
+},
+{
+"mot": "with",
+"debut": 7.3,
+"fin": 7.48
+},
+{
+"mot": "seawater.",
+"debut": 7.48,
+"fin": 7.9
+},
+{
+"mot": "They're",
+"debut": 8.16,
+"fin": 8.3
+},
+{
+"mot": "called",
+"debut": 8.3,
+"fin": 8.44
+},
+{
+"mot": "ballast",
+"debut": 8.44,
+"fin": 8.88
+},
+{
+"mot": "tanks.",
+"debut": 8.88,
+"fin": 9.12
+},
+{
+"mot": "Heavier…",
+"debut": 9.46,
+"fin": 9.7
+},
+{
+"mot": "and",
+"debut": 10.0,
+"fin": 10.08
+},
+{
+"mot": "down",
+"debut": 10.08,
+"fin": 10.32
+},
+{
+"mot": "you",
+"debut": 10.32,
+"fin": 10.44
+},
+{
+"mot": "go!",
+"debut": 10.44,
+"fin": 10.6
+},
+{
+"mot": "But",
+"debut": 10.98,
+"fin": 11.2
+},
+{
+"mot": "how",
+"debut": 11.2,
+"fin": 11.46
+},
+{
+"mot": "do",
+"debut": 11.46,
+"fin": 11.54
+},
+{
+"mot": "you",
+"debut": 11.54,
+"fin": 11.62
+},
+{
+"mot": "come",
+"debut": 11.62,
+"fin": 11.74
+},
+{
+"mot": "back",
+"debut": 11.74,
+"fin": 11.9
+},
+{
+"mot": "up?",
+"debut": 11.9,
+"fin": 12.12
+},
+{
+"mot": "You",
+"debut": 12.48,
+"fin": 12.58
+},
+{
+"mot": "blow",
+"debut": 12.58,
+"fin": 12.82
+},
+{
+"mot": "compressed",
+"debut": 12.82,
+"fin": 13.14
+},
+{
+"mot": "air",
+"debut": 13.14,
+"fin": 13.52
+},
+{
+"mot": "into",
+"debut": 13.52,
+"fin": 13.76
+},
+{
+"mot": "the",
+"debut": 13.76,
+"fin": 13.88
+},
+{
+"mot": "tanks.",
+"debut": 13.88,
+"fin": 14.18
+},
+{
+"mot": "The",
+"debut": 14.46,
+"fin": 14.54
+},
+{
+"mot": "water",
+"debut": 14.54,
+"fin": 14.78
+},
+{
+"mot": "is",
+"debut": 14.78,
+"fin": 14.94
+},
+{
+"mot": "pushed",
+"debut": 14.94,
+"fin": 15.12
+},
+{
+"mot": "out…",
+"debut": 15.12,
+"fin": 15.4
+},
+{
+"mot": "and",
+"debut": 15.56,
+"fin": 15.72
+},
+{
+"mot": "you",
+"debut": 15.72,
+"fin": 15.82
+},
+{
+"mot": "rise!",
+"debut": 15.82,
+"fin": 16.08
+},
+{
+"mot": "Now",
+"debut": 16.56,
+"fin": 16.8
+},
+{
+"mot": "you",
+"debut": 16.8,
+"fin": 16.98
+},
+{
+"mot": "dive",
+"debut": 16.98,
+"fin": 17.22
+},
+{
+"mot": "deeper…",
+"debut": 17.22,
+"fin": 17.56
+},
+{
+"mot": "but",
+"debut": 17.82,
+"fin": 17.98
+},
+{
+"mot": "the",
+"debut": 17.98,
+"fin": 18.08
+},
+{
+"mot": "water",
+"debut": 18.08,
+"fin": 18.32
+},
+{
+"mot": "pressure",
+"debut": 18.32,
+"fin": 18.64
+},
+{
+"mot": "crushes",
+"debut": 18.64,
+"fin": 19.14
+},
+{
+"mot": "the",
+"debut": 19.14,
+"fin": 19.26
+},
+{
+"mot": "hull",
+"debut": 19.26,
+"fin": 19.48
+},
+{
+"mot": "like",
+"debut": 19.48,
+"fin": 19.68
+},
+{
+"mot": "a",
+"debut": 19.68,
+"fin": 19.78
+},
+{
+"mot": "can.",
+"debut": 19.78,
+"fin": 20.02
+},
+{
+"mot": "So",
+"debut": 20.34,
+"fin": 20.46
+},
+{
+"mot": "you",
+"debut": 20.46,
+"fin": 20.58
+},
+{
+"mot": "build",
+"debut": 20.58,
+"fin": 20.78
+},
+{
+"mot": "a",
+"debut": 20.78,
+"fin": 20.9
+},
+{
+"mot": "thick,",
+"debut": 20.9,
+"fin": 21.18
+},
+{
+"mot": "round",
+"debut": 21.26,
+"fin": 21.6
+},
+{
+"mot": "steel",
+"debut": 21.6,
+"fin": 21.88
+},
+{
+"mot": "hull.",
+"debut": 21.88,
+"fin": 22.22
+},
+{
+"mot": "A",
+"debut": 22.46,
+"fin": 22.58
+},
+{
+"mot": "tube",
+"debut": 22.58,
+"fin": 22.86
+},
+{
+"mot": "is",
+"debut": 22.86,
+"fin": 23.06
+},
+{
+"mot": "the",
+"debut": 23.06,
+"fin": 23.18
+},
+{
+"mot": "strongest",
+"debut": 23.18,
+"fin": 23.54
+},
+{
+"mot": "shape",
+"debut": 23.54,
+"fin": 23.88
+},
+{
+"mot": "against",
+"debut": 23.88,
+"fin": 24.08
+},
+{
+"mot": "pressure.",
+"debut": 24.08,
+"fin": 24.46
+},
+{
+"mot": "But",
+"debut": 24.74,
+"fin": 24.98
+},
+{
+"mot": "underwater,",
+"debut": 24.98,
+"fin": 25.4
+},
+{
+"mot": "you're",
+"debut": 25.72,
+"fin": 25.86
+},
+{
+"mot": "blind.",
+"debut": 25.86,
+"fin": 26.12
+},
+{
+"mot": "So",
+"debut": 26.44,
+"fin": 26.58
+},
+{
+"mot": "you",
+"debut": 26.58,
+"fin": 26.68
+},
+{
+"mot": "raise",
+"debut": 26.68,
+"fin": 26.88
+},
+{
+"mot": "a",
+"debut": 26.88,
+"fin": 27.02
+},
+{
+"mot": "periscope",
+"debut": 27.02,
+"fin": 27.44
+},
+{
+"mot": "to",
+"debut": 27.44,
+"fin": 27.58
+},
+{
+"mot": "look",
+"debut": 27.58,
+"fin": 27.74
+},
+{
+"mot": "above",
+"debut": 27.74,
+"fin": 27.94
+},
+{
+"mot": "the",
+"debut": 27.94,
+"fin": 28.1
+},
+{
+"mot": "waves.",
+"debut": 28.1,
+"fin": 28.36
+},
+{
+"mot": "Deeper",
+"debut": 28.36,
+"fin": 29.02
+},
+{
+"mot": "down,",
+"debut": 29.02,
+"fin": 29.22
+},
+{
+"mot": "it's",
+"debut": 29.5,
+"fin": 29.66
+},
+{
+"mot": "pitch",
+"debut": 29.66,
+"fin": 29.86
+},
+{
+"mot": "black.",
+"debut": 29.86,
+"fin": 30.22
+},
+{
+"mot": "So",
+"debut": 30.58,
+"fin": 30.66
+},
+{
+"mot": "you",
+"debut": 30.66,
+"fin": 30.76
+},
+{
+"mot": "send",
+"debut": 30.76,
+"fin": 30.98
+},
+{
+"mot": "sound",
+"debut": 30.98,
+"fin": 31.28
+},
+{
+"mot": "pulses",
+"debut": 31.28,
+"fin": 31.6
+},
+{
+"mot": "and",
+"debut": 31.6,
+"fin": 31.9
+},
+{
+"mot": "listen",
+"debut": 31.9,
+"fin": 32.12
+},
+{
+"mot": "for",
+"debut": 32.12,
+"fin": 32.32
+},
+{
+"mot": "echoes.",
+"debut": 32.32,
+"fin": 32.54
+},
+{
+"mot": "That's",
+"debut": 33.02,
+"fin": 33.32
+},
+{
+"mot": "sonar!",
+"debut": 33.32,
+"fin": 33.7
+},
+{
+"mot": "But",
+"debut": 33.96,
+"fin": 34.12
+},
+{
+"mot": "after",
+"debut": 34.12,
+"fin": 34.46
+},
+{
+"mot": "a",
+"debut": 34.46,
+"fin": 34.6
+},
+{
+"mot": "few",
+"debut": 34.6,
+"fin": 34.72
+},
+{
+"mot": "hours,",
+"debut": 34.72,
+"fin": 34.98
+},
+{
+"mot": "the",
+"debut": 35.28,
+"fin": 35.34
+},
+{
+"mot": "air",
+"debut": 35.34,
+"fin": 35.52
+},
+{
+"mot": "runs",
+"debut": 35.52,
+"fin": 35.72
+},
+{
+"mot": "out.",
+"debut": 35.72,
+"fin": 35.92
+},
+{
+"mot": "So",
+"debut": 36.24,
+"fin": 36.28
+},
+{
+"mot": "you",
+"debut": 36.28,
+"fin": 36.38
+},
+{
+"mot": "split",
+"debut": 36.38,
+"fin": 36.64
+},
+{
+"mot": "seawater",
+"debut": 36.64,
+"fin": 37.18
+},
+{
+"mot": "into",
+"debut": 37.18,
+"fin": 37.36
+},
+{
+"mot": "hydrogen",
+"debut": 37.36,
+"fin": 37.76
+},
+{
+"mot": "and",
+"debut": 37.76,
+"fin": 38.02
+},
+{
+"mot": "oxygen…",
+"debut": 38.02,
+"fin": 38.4
+},
+{
+"mot": "and",
+"debut": 38.76,
+"fin": 38.82
+},
+{
+"mot": "breathe.",
+"debut": 38.82,
+"fin": 39.1
+},
+{
+"mot": "A",
+"debut": 39.5,
+"fin": 39.58
+},
+{
+"mot": "propeller,",
+"debut": 39.58,
+"fin": 39.96
+},
+{
+"mot": "a",
+"debut": 40.18,
+"fin": 40.2
+},
+{
+"mot": "crew,",
+"debut": 40.2,
+"fin": 40.44
+},
+{
+"mot": "and",
+"debut": 40.72,
+"fin": 40.78
+},
+{
+"mot": "you",
+"debut": 40.78,
+"fin": 40.88
+},
+{
+"mot": "can",
+"debut": 40.88,
+"fin": 41.0
+},
+{
+"mot": "stay",
+"debut": 41.0,
+"fin": 41.18
+},
+{
+"mot": "down",
+"debut": 41.18,
+"fin": 41.44
+},
+{
+"mot": "for",
+"debut": 41.44,
+"fin": 41.6
+},
+{
+"mot": "months.",
+"debut": 41.6,
+"fin": 41.88
+},
+{
+"mot": "Congratulations!",
+"debut": 42.28,
+"fin": 42.62
+},
+{
+"mot": "You've",
+"debut": 43.3,
+"fin": 43.5
+},
+{
+"mot": "built",
+"debut": 43.5,
+"fin": 43.7
+},
+{
+"mot": "a",
+"debut": 43.7,
+"fin": 43.86
+},
+{
+"mot": "submarine.",
+"debut": 43.86,
+"fin": 44.14
+}
+]
