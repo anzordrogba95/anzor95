@@ -181,13 +181,40 @@ boite("EauCuve", -0.46, 0.46, -0.31, 0.31, 0.02, 0.7, M["eau_res"], parent=mach)
 for x, m_ in ((-0.25, M["machine"]), (0.25, M["machine"])):
     cylindre("Electrode", (x, 0, 0.6), 0.04, 0.9, m_, 8, parent=mach)
 cylindre("TuyauO2", (0.25, 0, 1.25), 0.05, 0.6, M["o2"], 8, parent=mach)
+# amenagement : couchettes, pupitre, periscope, tuyaux, vannes, casiers
+MI = dict(gris=mat("GrisInt", (0.45, 0.5, 0.48), 0.5, metal=0.5), ecran=mat_emission("EcranVert", (0.2, 1.0, 0.4), 3.0),
+          rouge=mat("VanneRouge", (0.8, 0.08, 0.05), 0.4), drap=mat("Drap", (0.75, 0.75, 0.68), 0.9),
+          cuivre=mat("Cuivre", (0.8, 0.45, 0.25), 0.3, metal=1.0), orange=mat("Voyant", (1.0, 0.5, 0.1), 0.3))
+for z in (-0.45, 0.15, 0.75):
+    boite("Couchette", -5.6, -4.6, 0.25, 0.95, z, z + 0.08, MI["gris"], parent=INT)
+    boite("Matelas", -5.55, -4.65, 0.3, 0.9, z + 0.08, z + 0.2, MI["drap"], parent=INT)
+boite("Pupitre", 3.7, 5.3, 0.6, 1.0, -0.7, 0.3, MI["gris"], parent=INT)
+for x in (3.9, 4.5, 5.1):
+    boite("Ecran", x - 0.25, x + 0.25, 0.55, 0.6, 0.45, 0.85, MI["ecran"], parent=INT)
+    for dx in (-0.12, 0.0, 0.12):
+        sphere("Voyant", (x + dx, 0.58, 0.25), 0.03, MI["orange"], 1, parent=INT)
+cylindre("PeriscopeInt", (1.1, 0.0, 0.35), 0.11, 2.1, MI["gris"], 16, parent=INT)
+boite("Poignees", 0.9, 1.3, -0.06, 0.06, 0.2, 0.3, MI["gris"], parent=INT)
+for y in (-0.75, 0.75):
+    for zz in (0.95, 1.1):
+        cylindre("Tuyau", (0, y * (1.1 - zz * 0.3), zz), 0.05, 10.5, MI["cuivre"], 10, axe="X", parent=INT)
+for x in (-1.8, 0.0, 2.8):
+    cylindre("Vanne", (x, 0.88, 0.4), 0.16, 0.04, MI["rouge"], 16, axe="Y", parent=INT)
+for x in (-0.6, -0.1):
+    boite("Casier", x - 0.22, x + 0.22, 0.7, 1.0, -0.7, 0.6, MI["gris"], parent=INT)
+boite("Table", 2.6, 3.4, -0.2, 0.3, -0.05, 0.0, M["planche"], parent=INT)
+for x in (-4.0, -1.0, 2.0, 4.5):
+    sphere("Plafonnier", (x, 0, 1.2), 0.08, M["lumint"], 2, parent=INT)
 lamp_int = bpy.data.lights.new("LumIntSM", "POINT"); lamp_int.energy = 0; lamp_int.color = (1, 0.85, 0.6)
 li = bpy.data.objects.new("LumIntSM", lamp_int); col().objects.link(li); li.parent = SM; li.location = (0, -0.3, 0.9)
+for xx in (-3.8, 3.8):
+    lj = bpy.data.objects.new("LumIntSM2", lamp_int); col().objects.link(lj); lj.parent = SM; lj.location = (xx, -0.3, 0.9)
 import humain as HU
 equipe = []
-for k, (x, rz) in enumerate(((-0.8, R(180)), (1.6, R(180)), (3.4, R(160)))):
+for k, (x, y, rz) in enumerate(((-1.0, -0.2, R(180)), (0.3, 0.35, R(200)), (2.0, -0.25, R(160)),
+                                 (4.3, 0.1, R(90)), (-4.0, -0.2, R(200)), (-3.0, 0.45, R(-90)))):
     h = HU.charger(f"Marin{k}")
-    h.racine.parent = SM; h.racine.location = (x, 0.15, -0.7); h.racine.rotation_euler = (0, 0, rz)
+    h.racine.parent = SM; h.racine.location = (x, y, -0.7); h.racine.rotation_euler = (0, 0, rz)
     h.poser(HU.POSES["debout"]); h.cle(1)
     equipe.append(h)
 # ondes de pression sur la coque ronde
@@ -404,33 +431,33 @@ def cam_at(t):
         a = R(-70) + 0.16 * t; c = Vector((0, -6, 2.0))
         return c + Vector((10 * math.cos(a), 10 * math.sin(a), 2.0)), c, 30, 0.0
     if t < t_reserv - 0.2:
-        return Vector((3.5, -13.0, 0.4)), Vector((0, -6, NIV + 0.3)), 30, 0.0
+        return Vector((4.5, -16.0, 0.6)), Vector((0, -6, NIV + 0.3)), 28, 0.0
     if t < t_lourd:
-        return Vector((4.5, -15.0, NIV + 1.0)), Vector((0, -6, NIV - 0.2)), 30, 0.0
+        return Vector((6.0, -20.0, NIV + 1.4)), Vector((0, -6, NIV - 0.2)), 26, 0.0
     zp = z_proto(t); xp = 0.15 * t
     if t < t_plonge:
-        return Vector((xp + 3.5, -12.0, max(NIV - 1.2, min(zp + 0.6, NIV + 1.0)) if t < t_lourd + 0.6 else zp + 0.4)), Vector((xp, -6, zp)), 28, 0.0 if t < t_lourd + 0.6 else 1.0
+        return Vector((xp + 5.0, -18.0, max(NIV - 1.2, min(zp + 0.6, NIV + 1.0)) if t < t_lourd + 0.6 else zp + 0.4)), Vector((xp, -6, zp)), 26, 0.0 if t < t_lourd + 0.6 else 1.0
     if t < t_coque - 0.2:
-        return Vector((xp + 3.0, -11.0, zp + 0.8)), Vector((xp, -6, zp)), 28, 1.0
+        return Vector((xp + 5.0, -17.0, zp + 1.2)), Vector((xp, -6, zp)), 26, 1.0
     p = pos_sm(t)
     if t < t_aveugle - 0.3:
         u = (t - t_coque) / (t_aveugle - t_coque)
-        return p + Vector((7 - 2 * u, -14, 2.0)), p + Vector((0, 0, 0.3)), 30, 1.0
+        return p + Vector((7 - 1 * u, -18, 2.2)), p + Vector((-2.0, 0, 0.3)), 24, 1.0
     if t < t_peri - 0.2:
-        return p + Vector((8, -11, 1.0)), p + Vector((0, 0, 0.5)), 30, 1.0
+        return p + Vector((11, -22, 2.0)), p + Vector((-0.5, 0, 0.6)), 24, 1.0
     if t < t_profond:
         k = Vector((p.x + 2.5, 0, 0))
         return Vector((p.x + 7.0, -7.0, NIV + 1.0)), Vector((p.x + 2.5, 0, NIV + 1.0)), 32, 0.0
     if t < t_heures - 0.3:
-        return p + Vector((9, -14, 3.5)), p + Vector((4, 0, -1.0)), 28, 2.5 if t > t_noir else 1.5
+        return p + Vector((13, -24, 4.0)), p + Vector((3, 0, -1.0)), 24, 2.5 if t > t_noir else 1.5
     if t < t_helice - 0.3:
-        return p + Vector((-0.8, -8.0, 1.2)), p + Vector((-0.8, 0, 0.1)), 22, 2.0
+        return p + Vector((-6.8, -4.6, 1.4)), p + Vector((-1.6, 0, 0.1)), 20, 2.0
     if t < t_equip - 0.1:
-        return p + Vector((-12.5, -4.5, 0.6)), p + Vector((-L_SM / 2 - 2.5, 0, 0)), 30, 2.0
+        return p + Vector((-15.0, -8.0, 1.0)), p + Vector((-L_SM / 2 - 2.0, 0, 0)), 28, 2.0
     if t < t_bravo - 0.2:
-        return p + Vector((1.5, -6.5, 1.0)), p + Vector((0.5, 0, -0.2)), 26, 2.0
+        return p + Vector((6.5, -4.6, 1.4)), p + Vector((0.8, 0, 0.1)), 20, 2.0
     u = (t - t_bravo + 0.2) / (DUREE - t_bravo + 0.2)
-    return p + Vector((14 + 4 * u, -16 - 4 * u, 3 + 2 * u)), p + Vector((2, 0, 0)), 30, 1.5
+    return p + Vector((12 + 3 * u, -19 - 3 * u, 3 + 1.5 * u)), p + Vector((1, 0, 0)), 26, 1.5
 
 # brouillard sous-marin (compositeur, passe Mist)
 rendu(s, samples=12)
