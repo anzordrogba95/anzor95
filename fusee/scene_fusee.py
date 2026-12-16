@@ -93,19 +93,66 @@ def mat_terre():
     return m
 M["terre_esp"] = mat_terre()
 
+if REAL:
+    import realiste
+    realiste.HDRI = "qwantani_noon_puresky"
+    realiste.REMPLACE["Lande"] = lambda m: realiste._pbr(m, "aerial_grass_rock", 10.0, relief=0.5)
+    realiste.REMPLACE["Dalle"] = lambda m: realiste._pbr(m, "concrete_floor_02", 4.0, relief=0.3)
+    realiste.REMPLACE["Hangar"] = lambda m: realiste._pbr(m, "corrugated_iron_02", 4.0, (0.95, 0.95, 0.92), 0.7, relief=0.5, clair=2.2)
+    realiste.REMPLACE["Citerne"] = lambda m: realiste._pbr(m, "metal_plate", 3.0, relief=0.3)
+    realiste.REMPLACE["SableCote"] = lambda m: realiste._pbr(m, "coast_sand_01", 6.0, relief=0.4)
 ciel_vif(1.0, nuages=False)
 sol = soleil(4.5, (52, -10, -40))
 cam, cvise = camera(30)
 
-# ------------------------------------------------------------------ decor : place de la ville (pas de tir)
-import ville
-if REAL:
-    ville.textures_reelles()
-MV, Y_FAC = ville.rue(x0=-80, x1=120, demi_chaussee=16.0, larg_trottoir=5.0)
+# ------------------------------------------------------------------ decor : base de lancement en bord de mer
 PAD = Vector((3.0, 0.0, 0.0))
+MD = dict(lande=mat("Lande", (0.32, 0.36, 0.18), 0.95), dalle=mat("Dalle", (0.62, 0.6, 0.56), 0.8),
+          sable=mat("SableCote", (0.78, 0.7, 0.52), 0.9), tour=mat("TourRouge", (0.72, 0.12, 0.05), 0.5, metal=0.6),
+          hangar=mat("Hangar", (0.88, 0.88, 0.86), 0.6), bleu=mat("HangarBleu", (0.1, 0.25, 0.6), 0.5),
+          acier=mat("AcierBase", (0.6, 0.62, 0.64), 0.35, metal=0.9))
+boite("Lande", -900, 900, -900, 120, -0.3, -0.02, MD["lande"])
+boite("Dalle", PAD.x - 16, PAD.x + 16, -16, 16, -0.05, 0.0, MD["dalle"])
 boite("Pas", PAD.x - 3.5, PAD.x + 3.5, -3.5, 3.5, 0.0, 0.25, M["beton"])
-if REAL:
-    ville.mobilier(Y_FAC, x0=-60, x1=100, demi_chaussee=16.0)
+plage = boite("SableCote", -900, 900, 118, 175, -0.3, -0.04, MD["sable"])
+boite("MerBase", -3000, 3000, 160, 4000, -0.6, -0.12, M["mer"])
+# route de service
+boite("Route", PAD.x - 3, PAD.x + 3, -900, -30, -0.04, 0.0, MD["dalle"])
+# tour de lancement en treillis rouge, a cote du pas de tir
+TX, TY = PAD.x - 9.0, 7.0
+for dx in (-2, 2):
+    for dy in (-2, 2):
+        boite("TourMont", TX + dx - 0.18, TX + dx + 0.18, TY + dy - 0.18, TY + dy + 0.18, 0, 70, MD["tour"])
+def barre(a, b, e=0.08):
+    a, b = Vector(a), Vector(b); d = b - a
+    o = cylindre("TourDiag", tuple((a + b) / 2), e, d.length, MD["tour"], 6)
+    o.rotation_euler = d.to_track_quat("Z", "Y").to_euler()
+for k in range(0, 70, 3):
+    for (x0, y0, x1, y1) in ((-2, -2, 2, -2), (-2, 2, 2, 2), (-2, -2, -2, 2), (2, -2, 2, 2)):
+        barre((TX + x0, TY + y0, k), (TX + x1, TY + y1, k), 0.1)
+        barre((TX + x0, TY + y0, k), (TX + x1, TY + y1, k + 3))
+for z in (12, 30, 50):
+    boite("BrasAcces", TX + 2, PAD.x - 2.4, TY - 0.5, TY + 0.5, z, z + 0.5, MD["acier"])
+    for k in (-0.5, 0.5):
+        boite("Garde", TX + 2, PAD.x - 2.4, TY + k - 0.03, TY + k + 0.03, z + 0.5, z + 1.5, MD["acier"])
+cylindre("Paratonnerre", (TX, TY, 74), 0.12, 8, MD["acier"], 8)
+# grand hangar d'assemblage et batiments au loin
+boite("VAB", -190, -110, 140 - 60, 140, 0, 95, MD["hangar"])
+boite("VABPorte", -165, -135, 79.5, 80, 0, 80, MD["bleu"])
+boite("VAB2", -105, -80, 100, 135, 0, 30, MD["hangar"])
+boite("Controle", 120, 160, -140, -110, 0, 12, MD["hangar"])
+# sphere de carburant et reservoirs
+for (x, y, r) in ((55, 45, 7), (-45, 50, 6)):
+    sphere("Spherecarbu", (x, y, r + 3), r, MD["hangar"], 3)
+    for a in range(6):
+        aa = R(60 * a)
+        cylindre("PiedSphere", (x + r * 0.7 * math.cos(aa), y + r * 0.7 * math.sin(aa), (r + 3) / 2), 0.25, r + 3, MD["acier"], 8)
+for k, x in enumerate((70, 82)):
+    cylindre("Citerne", (x, -40, 6), 4, 12, MD["hangar"], 32)
+# poteaux d'eclairage autour du pas
+for (x, y) in ((PAD.x - 26, -26), (PAD.x + 26, -26), (PAD.x - 26, 26), (PAD.x + 26, 26)):
+    cylindre("Mat", (x, y, 9), 0.2, 18, MD["acier"], 8)
+    boite("Projo", x - 1, x + 1, y - 0.3, y + 0.3, 17.6, 18.6, MD["acier"])
 
 # ------------------------------------------------------------------ outils
 def apparait(ob, t, d=0.35):
