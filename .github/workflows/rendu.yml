@@ -66,7 +66,7 @@ jobs:
       - name: Rendu ${{ matrix.plage }}
         run: |
           env ${{ inputs.options }} python -I "${{ inputs.script }}" --range ${{ matrix.plage }} --out "$GITHUB_WORKSPACE/images" 2>&1 | grep -E "Saved|Error|Traceback" || true
-          ls images/*.png | wc -l
+          n=$(ls images/*.png 2>/dev/null | wc -l); echo "$n images"; [ "$n" -gt 0 ]
       - name: Nom de l'archive
         id: n
         run: echo "n=$(echo '${{ matrix.plage }}' | tr ':' '-')" >> "$GITHUB_OUTPUT"

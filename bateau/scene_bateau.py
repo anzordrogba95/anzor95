@@ -207,7 +207,6 @@ bois, larg_s = coque("Bordage", L_S, B_S, D_S, 6, M["planche"], nav)
 toles, _ = coque("Tole", L_S * 1.004, B_S * 1.012, D_S * 1.004, 6, M["acier"], nav, decoupe=3)
 for i, ligne in enumerate(toles):
     for o in ligne:
-        if i >= 4:
         if i < 2:
             o.data.materials[0] = M["rouge"]
 couples = barres("Couples", [((x, -larg_s(x), 0.15 * (2 * x / L_S) ** 2), (x, larg_s(x), 0.15 * (2 * x / L_S) ** 2)) for x in [-4 + k for k in range(9)]],
