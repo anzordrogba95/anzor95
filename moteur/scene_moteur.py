@@ -639,7 +639,7 @@ for fr in range(1, f(DUREE) + 1):
     p, v, lens = cam_at(t)
     cam.location = p; cam.keyframe_insert("location", frame=fr)
     cvise.location = v; cvise.keyframe_insert("location", frame=fr)
-    cam.data.lens = lens; cam.data.keyframe_insert("lens", frame=fr)
+    cam.data.lens = lens * 0.78; cam.data.keyframe_insert("lens", frame=fr)
 for ob in (cam, cvise):
     constant(ob, "location")
 s.render.use_motion_blur = False
