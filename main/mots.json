@@ -1,0 +1,1422 @@
+[
+{
+"mot": "This",
+"debut": 0.0,
+"fin": 0.3
+},
+{
+"mot": "hand",
+"debut": 0.3,
+"fin": 0.54
+},
+{
+"mot": "has",
+"debut": 0.54,
+"fin": 0.74
+},
+{
+"mot": "twenty-seven",
+"debut": 0.74,
+"fin": 1.4
+},
+{
+"mot": "bones…",
+"debut": 1.4,
+"fin": 1.8
+},
+{
+"mot": "and",
+"debut": 2.16,
+"fin": 2.52
+},
+{
+"mot": "it",
+"debut": 2.52,
+"fin": 2.74
+},
+{
+"mot": "can",
+"debut": 2.74,
+"fin": 2.88
+},
+{
+"mot": "thread",
+"debut": 2.88,
+"fin": 3.14
+},
+{
+"mot": "a",
+"debut": 3.14,
+"fin": 3.28
+},
+{
+"mot": "needle",
+"debut": 3.28,
+"fin": 3.5
+},
+{
+"mot": "or",
+"debut": 3.5,
+"fin": 3.76
+},
+{
+"mot": "crush",
+"debut": 3.76,
+"fin": 4.14
+},
+{
+"mot": "a",
+"debut": 4.14,
+"fin": 4.28
+},
+{
+"mot": "can.",
+"debut": 4.28,
+"fin": 4.5
+},
+{
+"mot": "But",
+"debut": 4.92,
+"fin": 5.14
+},
+{
+"mot": "how",
+"debut": 5.14,
+"fin": 5.48
+},
+{
+"mot": "do",
+"debut": 5.48,
+"fin": 5.58
+},
+{
+"mot": "you",
+"debut": 5.58,
+"fin": 5.66
+},
+{
+"mot": "build",
+"debut": 5.66,
+"fin": 5.98
+},
+{
+"mot": "one…",
+"debut": 5.98,
+"fin": 6.24
+},
+{
+"mot": "from",
+"debut": 6.24,
+"fin": 6.64
+},
+{
+"mot": "nothing?",
+"debut": 6.64,
+"fin": 6.98
+},
+{
+"mot": "First",
+"debut": 7.5,
+"fin": 7.7
+},
+{
+"mot": "problem:",
+"debut": 7.7,
+"fin": 8.1
+},
+{
+"mot": "a",
+"debut": 8.44,
+"fin": 8.56
+},
+{
+"mot": "hand",
+"debut": 8.56,
+"fin": 8.82
+},
+{
+"mot": "must",
+"debut": 8.82,
+"fin": 9.0
+},
+{
+"mot": "bend",
+"debut": 9.0,
+"fin": 9.32
+},
+{
+"mot": "in",
+"debut": 9.32,
+"fin": 9.56
+},
+{
+"mot": "many",
+"debut": 9.56,
+"fin": 9.8
+},
+{
+"mot": "places,",
+"debut": 9.8,
+"fin": 10.28
+},
+{
+"mot": "but",
+"debut": 10.5,
+"fin": 10.68
+},
+{
+"mot": "stay",
+"debut": 10.68,
+"fin": 10.98
+},
+{
+"mot": "strong.",
+"debut": 10.98,
+"fin": 11.38
+},
+{
+"mot": "So",
+"debut": 11.76,
+"fin": 11.98
+},
+{
+"mot": "you",
+"debut": 11.98,
+"fin": 12.24
+},
+{
+"mot": "start",
+"debut": 12.24,
+"fin": 12.46
+},
+{
+"mot": "with",
+"debut": 12.46,
+"fin": 12.62
+},
+{
+"mot": "bones.",
+"debut": 12.62,
+"fin": 12.9
+},
+{
+"mot": "Eight",
+"debut": 13.36,
+"fin": 13.6
+},
+{
+"mot": "tiny",
+"debut": 13.6,
+"fin": 13.92
+},
+{
+"mot": "wrist",
+"debut": 13.92,
+"fin": 14.14
+},
+{
+"mot": "bones,",
+"debut": 14.14,
+"fin": 14.48
+},
+{
+"mot": "packed",
+"debut": 14.48,
+"fin": 14.92
+},
+{
+"mot": "like",
+"debut": 14.92,
+"fin": 15.16
+},
+{
+"mot": "pebbles.",
+"debut": 15.16,
+"fin": 15.52
+},
+{
+"mot": "Five",
+"debut": 15.94,
+"fin": 16.16
+},
+{
+"mot": "long",
+"debut": 16.16,
+"fin": 16.46
+},
+{
+"mot": "bones",
+"debut": 16.46,
+"fin": 16.78
+},
+{
+"mot": "for",
+"debut": 16.78,
+"fin": 16.98
+},
+{
+"mot": "the",
+"debut": 16.98,
+"fin": 17.06
+},
+{
+"mot": "palm.",
+"debut": 17.06,
+"fin": 17.32
+},
+{
+"mot": "And",
+"debut": 17.62,
+"fin": 17.78
+},
+{
+"mot": "fourteen",
+"debut": 17.78,
+"fin": 18.24
+},
+{
+"mot": "finger",
+"debut": 18.24,
+"fin": 18.56
+},
+{
+"mot": "bones:",
+"debut": 18.56,
+"fin": 18.96
+},
+{
+"mot": "three",
+"debut": 19.26,
+"fin": 19.52
+},
+{
+"mot": "in",
+"debut": 19.52,
+"fin": 19.64
+},
+{
+"mot": "each",
+"debut": 19.64,
+"fin": 19.78
+},
+{
+"mot": "finger,",
+"debut": 19.78,
+"fin": 20.08
+},
+{
+"mot": "two",
+"debut": 20.24,
+"fin": 20.48
+},
+{
+"mot": "in",
+"debut": 20.48,
+"fin": 20.62
+},
+{
+"mot": "the",
+"debut": 20.62,
+"fin": 20.7
+},
+{
+"mot": "thumb.",
+"debut": 20.7,
+"fin": 20.94
+},
+{
+"mot": "But",
+"debut": 21.26,
+"fin": 21.58
+},
+{
+"mot": "bone",
+"debut": 21.58,
+"fin": 21.9
+},
+{
+"mot": "grinding",
+"debut": 21.9,
+"fin": 22.16
+},
+{
+"mot": "on",
+"debut": 22.16,
+"fin": 22.42
+},
+{
+"mot": "bone",
+"debut": 22.42,
+"fin": 22.76
+},
+{
+"mot": "would",
+"debut": 22.76,
+"fin": 22.98
+},
+{
+"mot": "wear",
+"debut": 22.98,
+"fin": 23.16
+},
+{
+"mot": "out",
+"debut": 23.16,
+"fin": 23.36
+},
+{
+"mot": "fast.",
+"debut": 23.36,
+"fin": 23.76
+},
+{
+"mot": "So",
+"debut": 24.08,
+"fin": 24.36
+},
+{
+"mot": "you",
+"debut": 24.36,
+"fin": 24.58
+},
+{
+"mot": "cap",
+"debut": 24.58,
+"fin": 24.84
+},
+{
+"mot": "every",
+"debut": 24.84,
+"fin": 25.22
+},
+{
+"mot": "joint",
+"debut": 25.22,
+"fin": 25.54
+},
+{
+"mot": "with",
+"debut": 25.54,
+"fin": 25.7
+},
+{
+"mot": "smooth",
+"debut": 25.7,
+"fin": 26.04
+},
+{
+"mot": "cartilage,",
+"debut": 26.04,
+"fin": 26.58
+},
+{
+"mot": "bathed",
+"debut": 26.9,
+"fin": 27.28
+},
+{
+"mot": "in",
+"debut": 27.28,
+"fin": 27.36
+},
+{
+"mot": "slippery",
+"debut": 27.36,
+"fin": 27.68
+},
+{
+"mot": "fluid,",
+"debut": 27.68,
+"fin": 28.12
+},
+{
+"mot": "and",
+"debut": 28.12,
+"fin": 28.54
+},
+{
+"mot": "tie",
+"debut": 28.54,
+"fin": 28.82
+},
+{
+"mot": "it",
+"debut": 28.82,
+"fin": 28.92
+},
+{
+"mot": "all",
+"debut": 28.92,
+"fin": 29.02
+},
+{
+"mot": "together",
+"debut": 29.02,
+"fin": 29.3
+},
+{
+"mot": "with",
+"debut": 29.3,
+"fin": 29.6
+},
+{
+"mot": "tough",
+"debut": 29.6,
+"fin": 29.94
+},
+{
+"mot": "ligaments.",
+"debut": 29.94,
+"fin": 30.32
+},
+{
+"mot": "Now,",
+"debut": 30.78,
+"fin": 31.04
+},
+{
+"mot": "how",
+"debut": 31.04,
+"fin": 31.42
+},
+{
+"mot": "do",
+"debut": 31.42,
+"fin": 31.52
+},
+{
+"mot": "you",
+"debut": 31.52,
+"fin": 31.58
+},
+{
+"mot": "move",
+"debut": 31.58,
+"fin": 31.9
+},
+{
+"mot": "them?",
+"debut": 31.9,
+"fin": 32.08
+},
+{
+"mot": "Muscles",
+"debut": 32.46,
+"fin": 32.8
+},
+{
+"mot": "are",
+"debut": 32.8,
+"fin": 32.96
+},
+{
+"mot": "big",
+"debut": 32.96,
+"fin": 33.26
+},
+{
+"mot": "and",
+"debut": 33.26,
+"fin": 33.4
+},
+{
+"mot": "heavy.",
+"debut": 33.4,
+"fin": 33.68
+},
+{
+"mot": "Put",
+"debut": 34.02,
+"fin": 34.14
+},
+{
+"mot": "them",
+"debut": 34.14,
+"fin": 34.26
+},
+{
+"mot": "in",
+"debut": 34.26,
+"fin": 34.36
+},
+{
+"mot": "the",
+"debut": 34.36,
+"fin": 34.46
+},
+{
+"mot": "fingers,",
+"debut": 34.46,
+"fin": 34.78
+},
+{
+"mot": "and",
+"debut": 35.0,
+"fin": 35.12
+},
+{
+"mot": "the",
+"debut": 35.12,
+"fin": 35.2
+},
+{
+"mot": "hand",
+"debut": 35.2,
+"fin": 35.4
+},
+{
+"mot": "gets",
+"debut": 35.4,
+"fin": 35.6
+},
+{
+"mot": "way",
+"debut": 35.6,
+"fin": 35.92
+},
+{
+"mot": "too",
+"debut": 35.92,
+"fin": 36.12
+},
+{
+"mot": "fat.",
+"debut": 36.12,
+"fin": 36.4
+},
+{
+"mot": "So",
+"debut": 36.74,
+"fin": 36.88
+},
+{
+"mot": "you",
+"debut": 36.88,
+"fin": 36.98
+},
+{
+"mot": "keep",
+"debut": 36.98,
+"fin": 37.18
+},
+{
+"mot": "the",
+"debut": 37.18,
+"fin": 37.34
+},
+{
+"mot": "big",
+"debut": 37.34,
+"fin": 37.58
+},
+{
+"mot": "muscles",
+"debut": 37.58,
+"fin": 37.9
+},
+{
+"mot": "in",
+"debut": 37.9,
+"fin": 38.06
+},
+{
+"mot": "the",
+"debut": 38.06,
+"fin": 38.14
+},
+{
+"mot": "forearm,",
+"debut": 38.14,
+"fin": 38.48
+},
+{
+"mot": "and",
+"debut": 38.78,
+"fin": 38.86
+},
+{
+"mot": "pull",
+"debut": 38.86,
+"fin": 39.12
+},
+{
+"mot": "the",
+"debut": 39.12,
+"fin": 39.24
+},
+{
+"mot": "fingers",
+"debut": 39.24,
+"fin": 39.54
+},
+{
+"mot": "with",
+"debut": 39.54,
+"fin": 39.76
+},
+{
+"mot": "long",
+"debut": 39.76,
+"fin": 40.08
+},
+{
+"mot": "tendons,",
+"debut": 40.08,
+"fin": 40.54
+},
+{
+"mot": "like",
+"debut": 40.78,
+"fin": 40.92
+},
+{
+"mot": "the",
+"debut": 40.92,
+"fin": 41.06
+},
+{
+"mot": "strings",
+"debut": 41.06,
+"fin": 41.36
+},
+{
+"mot": "of",
+"debut": 41.36,
+"fin": 41.52
+},
+{
+"mot": "a",
+"debut": 41.52,
+"fin": 41.62
+},
+{
+"mot": "puppet.",
+"debut": 41.62,
+"fin": 41.84
+},
+{
+"mot": "But",
+"debut": 42.16,
+"fin": 42.36
+},
+{
+"mot": "a",
+"debut": 42.36,
+"fin": 42.48
+},
+{
+"mot": "pulled",
+"debut": 42.48,
+"fin": 42.68
+},
+{
+"mot": "tendon",
+"debut": 42.68,
+"fin": 43.06
+},
+{
+"mot": "would",
+"debut": 43.06,
+"fin": 43.26
+},
+{
+"mot": "snap",
+"debut": 43.26,
+"fin": 43.6
+},
+{
+"mot": "away",
+"debut": 43.6,
+"fin": 43.86
+},
+{
+"mot": "from",
+"debut": 43.86,
+"fin": 44.06
+},
+{
+"mot": "the",
+"debut": 44.06,
+"fin": 44.18
+},
+{
+"mot": "bone",
+"debut": 44.18,
+"fin": 44.44
+},
+{
+"mot": "like",
+"debut": 44.44,
+"fin": 44.62
+},
+{
+"mot": "a",
+"debut": 44.62,
+"fin": 44.74
+},
+{
+"mot": "bowstring.",
+"debut": 44.74,
+"fin": 45.2
+},
+{
+"mot": "So",
+"debut": 45.5,
+"fin": 45.72
+},
+{
+"mot": "you",
+"debut": 45.72,
+"fin": 45.96
+},
+{
+"mot": "strap",
+"debut": 45.96,
+"fin": 46.28
+},
+{
+"mot": "it",
+"debut": 46.28,
+"fin": 46.48
+},
+{
+"mot": "down",
+"debut": 46.48,
+"fin": 46.7
+},
+{
+"mot": "with",
+"debut": 46.7,
+"fin": 46.88
+},
+{
+"mot": "tiny",
+"debut": 46.88,
+"fin": 47.26
+},
+{
+"mot": "tunnels",
+"debut": 47.26,
+"fin": 47.62
+},
+{
+"mot": "called",
+"debut": 47.62,
+"fin": 47.9
+},
+{
+"mot": "pulleys.",
+"debut": 47.9,
+"fin": 48.44
+},
+{
+"mot": "Then,",
+"debut": 48.68,
+"fin": 49.04
+},
+{
+"mot": "the",
+"debut": 49.04,
+"fin": 49.32
+},
+{
+"mot": "secret",
+"debut": 49.32,
+"fin": 49.7
+},
+{
+"mot": "weapon:",
+"debut": 49.7,
+"fin": 49.98
+},
+{
+"mot": "the",
+"debut": 50.36,
+"fin": 50.52
+},
+{
+"mot": "thumb.",
+"debut": 50.52,
+"fin": 50.82
+},
+{
+"mot": "Its",
+"debut": 51.2,
+"fin": 51.34
+},
+{
+"mot": "own",
+"debut": 51.34,
+"fin": 51.6
+},
+{
+"mot": "muscles",
+"debut": 51.6,
+"fin": 51.96
+},
+{
+"mot": "swing",
+"debut": 51.96,
+"fin": 52.32
+},
+{
+"mot": "it",
+"debut": 52.32,
+"fin": 52.44
+},
+{
+"mot": "across",
+"debut": 52.44,
+"fin": 52.64
+},
+{
+"mot": "the",
+"debut": 52.64,
+"fin": 52.9
+},
+{
+"mot": "palm",
+"debut": 52.9,
+"fin": 53.14
+},
+{
+"mot": "to",
+"debut": 53.14,
+"fin": 53.34
+},
+{
+"mot": "touch",
+"debut": 53.34,
+"fin": 53.56
+},
+{
+"mot": "every",
+"debut": 53.56,
+"fin": 53.96
+},
+{
+"mot": "finger.",
+"debut": 53.96,
+"fin": 54.3
+},
+{
+"mot": "That's",
+"debut": 54.64,
+"fin": 55.1
+},
+{
+"mot": "how",
+"debut": 55.1,
+"fin": 55.2
+},
+{
+"mot": "you",
+"debut": 55.2,
+"fin": 55.3
+},
+{
+"mot": "grip.",
+"debut": 55.3,
+"fin": 55.54
+},
+{
+"mot": "Muscles",
+"debut": 55.54,
+"fin": 56.36
+},
+{
+"mot": "need",
+"debut": 56.36,
+"fin": 56.56
+},
+{
+"mot": "fuel.",
+"debut": 56.56,
+"fin": 56.9
+},
+{
+"mot": "So",
+"debut": 57.24,
+"fin": 57.34
+},
+{
+"mot": "two",
+"debut": 57.34,
+"fin": 57.58
+},
+{
+"mot": "arteries",
+"debut": 57.58,
+"fin": 57.98
+},
+{
+"mot": "run",
+"debut": 57.98,
+"fin": 58.32
+},
+{
+"mot": "down",
+"debut": 58.32,
+"fin": 58.5
+},
+{
+"mot": "the",
+"debut": 58.5,
+"fin": 58.68
+},
+{
+"mot": "arm",
+"debut": 58.68,
+"fin": 58.9
+},
+{
+"mot": "and",
+"debut": 58.9,
+"fin": 59.08
+},
+{
+"mot": "join",
+"debut": 59.08,
+"fin": 59.36
+},
+{
+"mot": "in",
+"debut": 59.36,
+"fin": 59.54
+},
+{
+"mot": "arches",
+"debut": 59.54,
+"fin": 59.88
+},
+{
+"mot": "across",
+"debut": 59.88,
+"fin": 60.2
+},
+{
+"mot": "the",
+"debut": 60.2,
+"fin": 60.46
+},
+{
+"mot": "palm,",
+"debut": 60.46,
+"fin": 60.7
+},
+{
+"mot": "feeding",
+"debut": 60.96,
+"fin": 61.16
+},
+{
+"mot": "every",
+"debut": 61.16,
+"fin": 61.6
+},
+{
+"mot": "finger.",
+"debut": 61.6,
+"fin": 61.92
+},
+{
+"mot": "And",
+"debut": 62.3,
+"fin": 62.44
+},
+{
+"mot": "how",
+"debut": 62.44,
+"fin": 62.74
+},
+{
+"mot": "does",
+"debut": 62.74,
+"fin": 62.86
+},
+{
+"mot": "the",
+"debut": 62.86,
+"fin": 62.96
+},
+{
+"mot": "hand",
+"debut": 62.96,
+"fin": 63.14
+},
+{
+"mot": "feel",
+"debut": 63.14,
+"fin": 63.48
+},
+{
+"mot": "what",
+"debut": 63.48,
+"fin": 63.7
+},
+{
+"mot": "it",
+"debut": 63.7,
+"fin": 63.8
+},
+{
+"mot": "touches?",
+"debut": 63.8,
+"fin": 64.04
+},
+{
+"mot": "Three",
+"debut": 64.56,
+"fin": 64.84
+},
+{
+"mot": "nerves",
+"debut": 64.84,
+"fin": 65.18
+},
+{
+"mot": "branch",
+"debut": 65.18,
+"fin": 65.52
+},
+{
+"mot": "into",
+"debut": 65.52,
+"fin": 65.76
+},
+{
+"mot": "thousands",
+"debut": 65.76,
+"fin": 66.26
+},
+{
+"mot": "of",
+"debut": 66.26,
+"fin": 66.48
+},
+{
+"mot": "tiny",
+"debut": 66.48,
+"fin": 66.76
+},
+{
+"mot": "sensors.",
+"debut": 66.76,
+"fin": 67.2
+},
+{
+"mot": "A",
+"debut": 67.68,
+"fin": 67.8
+},
+{
+"mot": "fingertip",
+"debut": 67.8,
+"fin": 68.3
+},
+{
+"mot": "can",
+"debut": 68.3,
+"fin": 68.44
+},
+{
+"mot": "feel",
+"debut": 68.44,
+"fin": 68.68
+},
+{
+"mot": "a",
+"debut": 68.68,
+"fin": 68.82
+},
+{
+"mot": "bump",
+"debut": 68.82,
+"fin": 69.0
+},
+{
+"mot": "smaller",
+"debut": 69.0,
+"fin": 69.48
+},
+{
+"mot": "than",
+"debut": 69.48,
+"fin": 69.72
+},
+{
+"mot": "a",
+"debut": 69.72,
+"fin": 69.84
+},
+{
+"mot": "hair.",
+"debut": 69.84,
+"fin": 70.12
+},
+{
+"mot": "Now",
+"debut": 70.56,
+"fin": 70.8
+},
+{
+"mot": "protect",
+"debut": 70.8,
+"fin": 71.2
+},
+{
+"mot": "it",
+"debut": 71.2,
+"fin": 71.46
+},
+{
+"mot": "all.",
+"debut": 71.46,
+"fin": 71.62
+},
+{
+"mot": "Soft",
+"debut": 71.98,
+"fin": 72.24
+},
+{
+"mot": "fat",
+"debut": 72.24,
+"fin": 72.52
+},
+{
+"mot": "pads",
+"debut": 72.52,
+"fin": 72.8
+},
+{
+"mot": "cushion",
+"debut": 72.8,
+"fin": 73.1
+},
+{
+"mot": "the",
+"debut": 73.1,
+"fin": 73.26
+},
+{
+"mot": "palm.",
+"debut": 73.26,
+"fin": 73.54
+},
+{
+"mot": "Then",
+"debut": 73.94,
+"fin": 74.18
+},
+{
+"mot": "the",
+"debut": 74.18,
+"fin": 74.38
+},
+{
+"mot": "skin:",
+"debut": 74.38,
+"fin": 74.68
+},
+{
+"mot": "thick",
+"debut": 75.16,
+"fin": 75.42
+},
+{
+"mot": "and",
+"debut": 75.42,
+"fin": 75.6
+},
+{
+"mot": "grippy",
+"debut": 75.6,
+"fin": 75.92
+},
+{
+"mot": "inside,",
+"debut": 75.92,
+"fin": 76.34
+},
+{
+"mot": "thin",
+"debut": 76.74,
+"fin": 77.0
+},
+{
+"mot": "and",
+"debut": 77.0,
+"fin": 77.18
+},
+{
+"mot": "stretchy",
+"debut": 77.18,
+"fin": 77.62
+},
+{
+"mot": "on",
+"debut": 77.62,
+"fin": 77.86
+},
+{
+"mot": "the",
+"debut": 77.86,
+"fin": 77.92
+},
+{
+"mot": "back.",
+"debut": 77.92,
+"fin": 78.2
+},
+{
+"mot": "Fingerprint",
+"debut": 78.66,
+"fin": 79.08
+},
+{
+"mot": "ridges",
+"debut": 79.08,
+"fin": 79.44
+},
+{
+"mot": "for",
+"debut": 79.44,
+"fin": 79.6
+},
+{
+"mot": "grip,",
+"debut": 79.6,
+"fin": 79.86
+},
+{
+"mot": "and",
+"debut": 80.04,
+"fin": 80.2
+},
+{
+"mot": "a",
+"debut": 80.2,
+"fin": 80.32
+},
+{
+"mot": "hard",
+"debut": 80.32,
+"fin": 80.6
+},
+{
+"mot": "nail",
+"debut": 80.6,
+"fin": 80.84
+},
+{
+"mot": "behind",
+"debut": 80.84,
+"fin": 81.1
+},
+{
+"mot": "each",
+"debut": 81.1,
+"fin": 81.48
+},
+{
+"mot": "fingertip",
+"debut": 81.48,
+"fin": 82.02
+},
+{
+"mot": "to",
+"debut": 82.02,
+"fin": 82.14
+},
+{
+"mot": "push",
+"debut": 82.14,
+"fin": 82.34
+},
+{
+"mot": "against.",
+"debut": 82.34,
+"fin": 82.64
+},
+{
+"mot": "Plug",
+"debut": 82.64,
+"fin": 83.26
+},
+{
+"mot": "it",
+"debut": 83.26,
+"fin": 83.4
+},
+{
+"mot": "into",
+"debut": 83.4,
+"fin": 83.56
+},
+{
+"mot": "the",
+"debut": 83.56,
+"fin": 83.68
+},
+{
+"mot": "brain,",
+"debut": 83.68,
+"fin": 83.94
+},
+{
+"mot": "and",
+"debut": 83.94,
+"fin": 84.26
+},
+{
+"mot": "give",
+"debut": 84.26,
+"fin": 84.5
+},
+{
+"mot": "it",
+"debut": 84.5,
+"fin": 84.6
+},
+{
+"mot": "a",
+"debut": 84.6,
+"fin": 84.64
+},
+{
+"mot": "squeeze.",
+"debut": 84.64,
+"fin": 84.9
+},
+{
+"mot": "Congratulations!",
+"debut": 85.34,
+"fin": 85.86
+},
+{
+"mot": "You've",
+"debut": 86.6,
+"fin": 86.9
+},
+{
+"mot": "built",
+"debut": 86.9,
+"fin": 87.12
+},
+{
+"mot": "a",
+"debut": 87.12,
+"fin": 87.34
+},
+{
+"mot": "human",
+"debut": 87.34,
+"fin": 87.64
+},
+{
+"mot": "hand.",
+"debut": 87.64,
+"fin": 88.0
+}
+]
