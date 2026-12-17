@@ -24,6 +24,10 @@ on:
         description: "Nom du rendu (nom de l'archive finale)"
         required: true
         default: voiture45
+      debut:
+        description: "Premiere image (pour ne rendre qu'une plage)"
+        required: false
+        default: "1"
 
 jobs:
   plan:
@@ -36,8 +40,9 @@ jobs:
           python3 - <<'EOF' >> "$GITHUB_OUTPUT"
           import json
           n, k = int("${{ inputs.images }}"), min(int("${{ inputs.parties }}"), 20)
-          t = -(-n // k)
-          print("plages=" + json.dumps([f"{a}:{min(a+t-1, n)}" for a in range(1, n+1, t)]))
+          d = int("${{ inputs.debut }}" or "1")
+          t = -(-(n - d + 1) // k)
+          print("plages=" + json.dumps([f"{a}:{min(a+t-1, n)}" for a in range(d, n+1, t)]))
           EOF
 
   rendu:
