@@ -1,0 +1,1412 @@
+[
+{
+"mot": "How",
+"debut": 0.235,
+"fin": 0.462
+},
+{
+"mot": "do",
+"debut": 0.508,
+"fin": 0.712
+},
+{
+"mot": "you",
+"debut": 0.759,
+"fin": 0.986
+},
+{
+"mot": "protect",
+"debut": 1.033,
+"fin": 1.353
+},
+{
+"mot": "money",
+"debut": 1.4,
+"fin": 1.674
+},
+{
+"mot": "from",
+"debut": 1.721,
+"fin": 1.971
+},
+{
+"mot": "a",
+"debut": 2.018,
+"fin": 2.198
+},
+{
+"mot": "thief?",
+"debut": 2.245,
+"fin": 2.542
+},
+{
+"mot": "Let's",
+"debut": 2.902,
+"fin": 3.176
+},
+{
+"mot": "start",
+"debut": 3.223,
+"fin": 3.497
+},
+{
+"mot": "simple:",
+"debut": 3.544,
+"fin": 3.864
+},
+{
+"mot": "a",
+"debut": 4.224,
+"fin": 4.404
+},
+{
+"mot": "wooden",
+"debut": 4.451,
+"fin": 4.748
+},
+{
+"mot": "box",
+"debut": 4.795,
+"fin": 5.022
+},
+{
+"mot": "with",
+"debut": 5.069,
+"fin": 5.319
+},
+{
+"mot": "a",
+"debut": 5.366,
+"fin": 5.546
+},
+{
+"mot": "padlock.",
+"debut": 5.593,
+"fin": 5.937
+},
+{
+"mot": "Problem:",
+"debut": 6.297,
+"fin": 6.641
+},
+{
+"mot": "the",
+"debut": 7.001,
+"fin": 7.228
+},
+{
+"mot": "thief",
+"debut": 7.275,
+"fin": 7.549
+},
+{
+"mot": "just",
+"debut": 7.596,
+"fin": 7.846
+},
+{
+"mot": "picks",
+"debut": 7.893,
+"fin": 8.167
+},
+{
+"mot": "up",
+"debut": 8.214,
+"fin": 8.417
+},
+{
+"mot": "the",
+"debut": 8.464,
+"fin": 8.691
+},
+{
+"mot": "whole",
+"debut": 8.738,
+"fin": 9.012
+},
+{
+"mot": "box",
+"debut": 9.059,
+"fin": 9.285
+},
+{
+"mot": "and",
+"debut": 9.332,
+"fin": 9.559
+},
+{
+"mot": "walks",
+"debut": 9.606,
+"fin": 9.88
+},
+{
+"mot": "away.",
+"debut": 9.927,
+"fin": 10.201
+},
+{
+"mot": "So",
+"debut": 10.56,
+"fin": 10.764
+},
+{
+"mot": "we",
+"debut": 10.811,
+"fin": 11.014
+},
+{
+"mot": "make",
+"debut": 11.061,
+"fin": 11.311
+},
+{
+"mot": "it",
+"debut": 11.358,
+"fin": 11.562
+},
+{
+"mot": "out",
+"debut": 11.609,
+"fin": 11.836
+},
+{
+"mot": "of",
+"debut": 11.882,
+"fin": 12.086
+},
+{
+"mot": "iron,",
+"debut": 12.133,
+"fin": 12.407
+},
+{
+"mot": "so",
+"debut": 12.454,
+"fin": 12.657
+},
+{
+"mot": "heavy",
+"debut": 12.704,
+"fin": 12.978
+},
+{
+"mot": "that",
+"debut": 13.025,
+"fin": 13.275
+},
+{
+"mot": "nobody",
+"debut": 13.322,
+"fin": 13.619
+},
+{
+"mot": "can",
+"debut": 13.666,
+"fin": 13.893
+},
+{
+"mot": "carry",
+"debut": 13.94,
+"fin": 14.214
+},
+{
+"mot": "it.",
+"debut": 14.261,
+"fin": 14.487
+},
+{
+"mot": "Problem:",
+"debut": 14.847,
+"fin": 15.191
+},
+{
+"mot": "one",
+"debut": 15.551,
+"fin": 15.778
+},
+{
+"mot": "blow",
+"debut": 15.825,
+"fin": 16.075
+},
+{
+"mot": "with",
+"debut": 16.122,
+"fin": 16.373
+},
+{
+"mot": "a",
+"debut": 16.42,
+"fin": 16.6
+},
+{
+"mot": "sledgehammer",
+"debut": 16.646,
+"fin": 17.085
+},
+{
+"mot": "and",
+"debut": 17.131,
+"fin": 17.358
+},
+{
+"mot": "the",
+"debut": 17.405,
+"fin": 17.632
+},
+{
+"mot": "padlock",
+"debut": 17.679,
+"fin": 18.0
+},
+{
+"mot": "is",
+"debut": 18.047,
+"fin": 18.25
+},
+{
+"mot": "gone.",
+"debut": 18.297,
+"fin": 18.571
+},
+{
+"mot": "So",
+"debut": 18.931,
+"fin": 19.134
+},
+{
+"mot": "we",
+"debut": 19.181,
+"fin": 19.384
+},
+{
+"mot": "move",
+"debut": 19.431,
+"fin": 19.682
+},
+{
+"mot": "the",
+"debut": 19.729,
+"fin": 19.955
+},
+{
+"mot": "lock",
+"debut": 20.002,
+"fin": 20.253
+},
+{
+"mot": "inside",
+"debut": 20.3,
+"fin": 20.597
+},
+{
+"mot": "the",
+"debut": 20.644,
+"fin": 20.871
+},
+{
+"mot": "door,",
+"debut": 20.918,
+"fin": 21.191
+},
+{
+"mot": "behind",
+"debut": 21.238,
+"fin": 21.536
+},
+{
+"mot": "thick",
+"debut": 21.582,
+"fin": 21.856
+},
+{
+"mot": "steel,",
+"debut": 21.903,
+"fin": 22.2
+},
+{
+"mot": "where",
+"debut": 22.247,
+"fin": 22.521
+},
+{
+"mot": "no",
+"debut": 22.568,
+"fin": 22.772
+},
+{
+"mot": "hammer",
+"debut": 22.818,
+"fin": 23.116
+},
+{
+"mot": "can",
+"debut": 23.163,
+"fin": 23.39
+},
+{
+"mot": "reach",
+"debut": 23.436,
+"fin": 23.71
+},
+{
+"mot": "it.",
+"debut": 23.757,
+"fin": 23.984
+},
+{
+"mot": "Problem:",
+"debut": 24.344,
+"fin": 24.688
+},
+{
+"mot": "the",
+"debut": 25.048,
+"fin": 25.275
+},
+{
+"mot": "thief",
+"debut": 25.322,
+"fin": 25.595
+},
+{
+"mot": "jams",
+"debut": 25.642,
+"fin": 25.893
+},
+{
+"mot": "a",
+"debut": 25.94,
+"fin": 26.12
+},
+{
+"mot": "crowbar",
+"debut": 26.167,
+"fin": 26.487
+},
+{
+"mot": "into",
+"debut": 26.534,
+"fin": 26.785
+},
+{
+"mot": "the",
+"debut": 26.831,
+"fin": 27.058
+},
+{
+"mot": "gap",
+"debut": 27.105,
+"fin": 27.332
+},
+{
+"mot": "and",
+"debut": 27.379,
+"fin": 27.606
+},
+{
+"mot": "bends",
+"debut": 27.653,
+"fin": 27.927
+},
+{
+"mot": "the",
+"debut": 27.974,
+"fin": 28.2
+},
+{
+"mot": "door",
+"debut": 28.247,
+"fin": 28.498
+},
+{
+"mot": "open.",
+"debut": 28.545,
+"fin": 28.818
+},
+{
+"mot": "So",
+"debut": 29.178,
+"fin": 29.382
+},
+{
+"mot": "we",
+"debut": 29.429,
+"fin": 29.632
+},
+{
+"mot": "add",
+"debut": 29.679,
+"fin": 29.906
+},
+{
+"mot": "steel",
+"debut": 29.953,
+"fin": 30.226
+},
+{
+"mot": "bolts",
+"debut": 30.273,
+"fin": 30.547
+},
+{
+"mot": "that",
+"debut": 30.594,
+"fin": 30.844
+},
+{
+"mot": "shoot",
+"debut": 30.891,
+"fin": 31.165
+},
+{
+"mot": "out",
+"debut": 31.212,
+"fin": 31.439
+},
+{
+"mot": "on",
+"debut": 31.486,
+"fin": 31.689
+},
+{
+"mot": "all",
+"debut": 31.736,
+"fin": 31.963
+},
+{
+"mot": "four",
+"debut": 32.01,
+"fin": 32.26
+},
+{
+"mot": "sides",
+"debut": 32.307,
+"fin": 32.581
+},
+{
+"mot": "and",
+"debut": 32.628,
+"fin": 32.855
+},
+{
+"mot": "lock",
+"debut": 32.902,
+"fin": 33.152
+},
+{
+"mot": "deep",
+"debut": 33.199,
+"fin": 33.449
+},
+{
+"mot": "into",
+"debut": 33.496,
+"fin": 33.747
+},
+{
+"mot": "the",
+"debut": 33.794,
+"fin": 34.02
+},
+{
+"mot": "frame.",
+"debut": 34.067,
+"fin": 34.365
+},
+{
+"mot": "Now",
+"debut": 34.724,
+"fin": 34.951
+},
+{
+"mot": "the",
+"debut": 34.998,
+"fin": 35.225
+},
+{
+"mot": "door",
+"debut": 35.272,
+"fin": 35.522
+},
+{
+"mot": "cannot",
+"debut": 35.569,
+"fin": 35.867
+},
+{
+"mot": "move.",
+"debut": 35.913,
+"fin": 36.187
+},
+{
+"mot": "Problem:",
+"debut": 36.547,
+"fin": 36.891
+},
+{
+"mot": "the",
+"debut": 37.251,
+"fin": 37.478
+},
+{
+"mot": "thief",
+"debut": 37.525,
+"fin": 37.799
+},
+{
+"mot": "brings",
+"debut": 37.846,
+"fin": 38.143
+},
+{
+"mot": "a",
+"debut": 38.19,
+"fin": 38.37
+},
+{
+"mot": "drill.",
+"debut": 38.417,
+"fin": 38.714
+},
+{
+"mot": "So",
+"debut": 39.074,
+"fin": 39.277
+},
+{
+"mot": "we",
+"debut": 39.324,
+"fin": 39.527
+},
+{
+"mot": "add",
+"debut": 39.574,
+"fin": 39.801
+},
+{
+"mot": "a",
+"debut": 39.848,
+"fin": 40.028
+},
+{
+"mot": "plate",
+"debut": 40.075,
+"fin": 40.349
+},
+{
+"mot": "of",
+"debut": 40.396,
+"fin": 40.599
+},
+{
+"mot": "hardened",
+"debut": 40.646,
+"fin": 40.99
+},
+{
+"mot": "steel,",
+"debut": 41.037,
+"fin": 41.335
+},
+{
+"mot": "so",
+"debut": 41.381,
+"fin": 41.585
+},
+{
+"mot": "hard",
+"debut": 41.632,
+"fin": 41.882
+},
+{
+"mot": "that",
+"debut": 41.929,
+"fin": 42.179
+},
+{
+"mot": "drill",
+"debut": 42.226,
+"fin": 42.5
+},
+{
+"mot": "bits",
+"debut": 42.547,
+"fin": 42.797
+},
+{
+"mot": "break",
+"debut": 42.844,
+"fin": 43.118
+},
+{
+"mot": "against",
+"debut": 43.165,
+"fin": 43.486
+},
+{
+"mot": "it.",
+"debut": 43.533,
+"fin": 43.76
+},
+{
+"mot": "Problem:",
+"debut": 44.119,
+"fin": 44.464
+},
+{
+"mot": "the",
+"debut": 44.823,
+"fin": 45.05
+},
+{
+"mot": "thief",
+"debut": 45.097,
+"fin": 45.371
+},
+{
+"mot": "switches",
+"debut": 45.418,
+"fin": 45.762
+},
+{
+"mot": "to",
+"debut": 45.809,
+"fin": 46.012
+},
+{
+"mot": "a",
+"debut": 46.059,
+"fin": 46.239
+},
+{
+"mot": "cutting",
+"debut": 46.286,
+"fin": 46.607
+},
+{
+"mot": "torch.",
+"debut": 46.654,
+"fin": 46.951
+},
+{
+"mot": "So",
+"debut": 47.311,
+"fin": 47.514
+},
+{
+"mot": "we",
+"debut": 47.561,
+"fin": 47.765
+},
+{
+"mot": "add",
+"debut": 47.812,
+"fin": 48.038
+},
+{
+"mot": "a",
+"debut": 48.085,
+"fin": 48.265
+},
+{
+"mot": "layer",
+"debut": 48.312,
+"fin": 48.586
+},
+{
+"mot": "of",
+"debut": 48.633,
+"fin": 48.836
+},
+{
+"mot": "copper.",
+"debut": 48.883,
+"fin": 49.204
+},
+{
+"mot": "Copper",
+"debut": 49.564,
+"fin": 49.861
+},
+{
+"mot": "spreads",
+"debut": 49.908,
+"fin": 50.229
+},
+{
+"mot": "the",
+"debut": 50.276,
+"fin": 50.503
+},
+{
+"mot": "heat",
+"debut": 50.55,
+"fin": 50.8
+},
+{
+"mot": "away",
+"debut": 50.847,
+"fin": 51.097
+},
+{
+"mot": "so",
+"debut": 51.144,
+"fin": 51.347
+},
+{
+"mot": "fast",
+"debut": 51.394,
+"fin": 51.645
+},
+{
+"mot": "that",
+"debut": 51.692,
+"fin": 51.942
+},
+{
+"mot": "the",
+"debut": 51.989,
+"fin": 52.216
+},
+{
+"mot": "flame",
+"debut": 52.263,
+"fin": 52.536
+},
+{
+"mot": "can't",
+"debut": 52.583,
+"fin": 52.857
+},
+{
+"mot": "melt",
+"debut": 52.904,
+"fin": 53.154
+},
+{
+"mot": "through.",
+"debut": 53.201,
+"fin": 53.546
+},
+{
+"mot": "Problem:",
+"debut": 53.905,
+"fin": 54.25
+},
+{
+"mot": "the",
+"debut": 54.609,
+"fin": 54.836
+},
+{
+"mot": "thief",
+"debut": 54.883,
+"fin": 55.157
+},
+{
+"mot": "stops",
+"debut": 55.204,
+"fin": 55.478
+},
+{
+"mot": "attacking",
+"debut": 55.525,
+"fin": 55.892
+},
+{
+"mot": "the",
+"debut": 55.939,
+"fin": 56.166
+},
+{
+"mot": "safe\u2026",
+"debut": 56.213,
+"fin": 56.487
+},
+{
+"mot": "and",
+"debut": 56.847,
+"fin": 57.074
+},
+{
+"mot": "threatens",
+"debut": 57.12,
+"fin": 57.488
+},
+{
+"mot": "the",
+"debut": 57.535,
+"fin": 57.762
+},
+{
+"mot": "bank",
+"debut": 57.809,
+"fin": 58.059
+},
+{
+"mot": "manager",
+"debut": 58.106,
+"fin": 58.427
+},
+{
+"mot": "instead.",
+"debut": 58.474,
+"fin": 58.818
+},
+{
+"mot": "So",
+"debut": 59.178,
+"fin": 59.381
+},
+{
+"mot": "we",
+"debut": 59.428,
+"fin": 59.632
+},
+{
+"mot": "add",
+"debut": 59.678,
+"fin": 59.905
+},
+{
+"mot": "a",
+"debut": 59.952,
+"fin": 60.132
+},
+{
+"mot": "time",
+"debut": 60.179,
+"fin": 60.429
+},
+{
+"mot": "lock.",
+"debut": 60.476,
+"fin": 60.75
+},
+{
+"mot": "Clocks",
+"debut": 61.11,
+"fin": 61.407
+},
+{
+"mot": "inside",
+"debut": 61.454,
+"fin": 61.751
+},
+{
+"mot": "the",
+"debut": 61.798,
+"fin": 62.025
+},
+{
+"mot": "door",
+"debut": 62.072,
+"fin": 62.322
+},
+{
+"mot": "keep",
+"debut": 62.369,
+"fin": 62.62
+},
+{
+"mot": "it",
+"debut": 62.667,
+"fin": 62.87
+},
+{
+"mot": "shut",
+"debut": 62.917,
+"fin": 63.167
+},
+{
+"mot": "until",
+"debut": 63.214,
+"fin": 63.488
+},
+{
+"mot": "eight",
+"debut": 63.535,
+"fin": 63.809
+},
+{
+"mot": "in",
+"debut": 63.856,
+"fin": 64.059
+},
+{
+"mot": "the",
+"debut": 64.106,
+"fin": 64.333
+},
+{
+"mot": "morning.",
+"debut": 64.38,
+"fin": 64.724
+},
+{
+"mot": "Even",
+"debut": 65.084,
+"fin": 65.334
+},
+{
+"mot": "the",
+"debut": 65.381,
+"fin": 65.608
+},
+{
+"mot": "manager",
+"debut": 65.655,
+"fin": 65.976
+},
+{
+"mot": "can't",
+"debut": 66.023,
+"fin": 66.296
+},
+{
+"mot": "open",
+"debut": 66.343,
+"fin": 66.594
+},
+{
+"mot": "it,",
+"debut": 66.641,
+"fin": 66.867
+},
+{
+"mot": "so",
+"debut": 66.914,
+"fin": 67.118
+},
+{
+"mot": "threatening",
+"debut": 67.165,
+"fin": 67.579
+},
+{
+"mot": "him",
+"debut": 67.626,
+"fin": 67.853
+},
+{
+"mot": "is",
+"debut": 67.9,
+"fin": 68.103
+},
+{
+"mot": "pointless.",
+"debut": 68.15,
+"fin": 68.541
+},
+{
+"mot": "Problem:",
+"debut": 68.901,
+"fin": 69.245
+},
+{
+"mot": "the",
+"debut": 69.605,
+"fin": 69.832
+},
+{
+"mot": "thief",
+"debut": 69.879,
+"fin": 70.153
+},
+{
+"mot": "ignores",
+"debut": 70.2,
+"fin": 70.521
+},
+{
+"mot": "the",
+"debut": 70.567,
+"fin": 70.794
+},
+{
+"mot": "door",
+"debut": 70.841,
+"fin": 71.092
+},
+{
+"mot": "and",
+"debut": 71.139,
+"fin": 71.365
+},
+{
+"mot": "digs",
+"debut": 71.412,
+"fin": 71.663
+},
+{
+"mot": "through",
+"debut": 71.71,
+"fin": 72.03
+},
+{
+"mot": "the",
+"debut": 72.077,
+"fin": 72.304
+},
+{
+"mot": "wall.",
+"debut": 72.351,
+"fin": 72.625
+},
+{
+"mot": "So",
+"debut": 72.985,
+"fin": 73.188
+},
+{
+"mot": "the",
+"debut": 73.235,
+"fin": 73.462
+},
+{
+"mot": "safe",
+"debut": 73.509,
+"fin": 73.759
+},
+{
+"mot": "becomes",
+"debut": 73.806,
+"fin": 74.127
+},
+{
+"mot": "a",
+"debut": 74.174,
+"fin": 74.354
+},
+{
+"mot": "whole",
+"debut": 74.401,
+"fin": 74.674
+},
+{
+"mot": "room,",
+"debut": 74.721,
+"fin": 74.995
+},
+{
+"mot": "with",
+"debut": 75.042,
+"fin": 75.292
+},
+{
+"mot": "walls",
+"debut": 75.339,
+"fin": 75.613
+},
+{
+"mot": "of",
+"debut": 75.66,
+"fin": 75.863
+},
+{
+"mot": "steel-reinforced",
+"debut": 75.91,
+"fin": 76.442
+},
+{
+"mot": "concrete",
+"debut": 76.489,
+"fin": 76.833
+},
+{
+"mot": "one",
+"debut": 76.88,
+"fin": 77.107
+},
+{
+"mot": "meter",
+"debut": 77.154,
+"fin": 77.428
+},
+{
+"mot": "thick.",
+"debut": 77.475,
+"fin": 77.772
+},
+{
+"mot": "Problem:",
+"debut": 78.132,
+"fin": 78.476
+},
+{
+"mot": "with",
+"debut": 78.836,
+"fin": 79.086
+},
+{
+"mot": "enough",
+"debut": 79.133,
+"fin": 79.43
+},
+{
+"mot": "time",
+"debut": 79.477,
+"fin": 79.728
+},
+{
+"mot": "and",
+"debut": 79.775,
+"fin": 80.002
+},
+{
+"mot": "patience,",
+"debut": 80.048,
+"fin": 80.416
+},
+{
+"mot": "he",
+"debut": 80.463,
+"fin": 80.666
+},
+{
+"mot": "could",
+"debut": 80.713,
+"fin": 80.987
+},
+{
+"mot": "still",
+"debut": 81.034,
+"fin": 81.308
+},
+{
+"mot": "dig",
+"debut": 81.355,
+"fin": 81.582
+},
+{
+"mot": "through,",
+"debut": 81.629,
+"fin": 81.973
+},
+{
+"mot": "quietly,",
+"debut": 82.02,
+"fin": 82.364
+},
+{
+"mot": "at",
+"debut": 82.411,
+"fin": 82.614
+},
+{
+"mot": "night.",
+"debut": 82.661,
+"fin": 82.958
+},
+{
+"mot": "So",
+"debut": 83.318,
+"fin": 83.522
+},
+{
+"mot": "we",
+"debut": 83.569,
+"fin": 83.772
+},
+{
+"mot": "hide",
+"debut": 83.819,
+"fin": 84.069
+},
+{
+"mot": "microphones",
+"debut": 84.116,
+"fin": 84.531
+},
+{
+"mot": "and",
+"debut": 84.578,
+"fin": 84.805
+},
+{
+"mot": "sensors",
+"debut": 84.852,
+"fin": 85.172
+},
+{
+"mot": "in",
+"debut": 85.219,
+"fin": 85.423
+},
+{
+"mot": "the",
+"debut": 85.47,
+"fin": 85.696
+},
+{
+"mot": "walls.",
+"debut": 85.743,
+"fin": 86.041
+},
+{
+"mot": "The",
+"debut": 86.4,
+"fin": 86.627
+},
+{
+"mot": "smallest",
+"debut": 86.674,
+"fin": 87.018
+},
+{
+"mot": "vibration",
+"debut": 87.065,
+"fin": 87.433
+},
+{
+"mot": "triggers",
+"debut": 87.48,
+"fin": 87.824
+},
+{
+"mot": "the",
+"debut": 87.871,
+"fin": 88.098
+},
+{
+"mot": "alarm,",
+"debut": 88.145,
+"fin": 88.442
+},
+{
+"mot": "and",
+"debut": 88.489,
+"fin": 88.716
+},
+{
+"mot": "the",
+"debut": 88.763,
+"fin": 88.99
+},
+{
+"mot": "police",
+"debut": 89.037,
+"fin": 89.334
+},
+{
+"mot": "are",
+"debut": 89.381,
+"fin": 89.608
+},
+{
+"mot": "on",
+"debut": 89.655,
+"fin": 89.858
+},
+{
+"mot": "their",
+"debut": 89.905,
+"fin": 90.179
+},
+{
+"mot": "way.",
+"debut": 90.226,
+"fin": 90.476
+},
+{
+"mot": "And",
+"debut": 90.836,
+"fin": 91.063
+},
+{
+"mot": "that",
+"debut": 91.11,
+"fin": 91.36
+},
+{
+"mot": "is",
+"debut": 91.407,
+"fin": 91.61
+},
+{
+"mot": "how",
+"debut": 91.657,
+"fin": 91.884
+},
+{
+"mot": "a",
+"debut": 91.931,
+"fin": 92.111
+},
+{
+"mot": "wooden",
+"debut": 92.158,
+"fin": 92.455
+},
+{
+"mot": "box",
+"debut": 92.502,
+"fin": 92.729
+},
+{
+"mot": "became",
+"debut": 92.776,
+"fin": 93.073
+},
+{
+"mot": "a",
+"debut": 93.12,
+"fin": 93.3
+},
+{
+"mot": "twenty-ton",
+"debut": 93.347,
+"fin": 93.738
+},
+{
+"mot": "door",
+"debut": 93.785,
+"fin": 94.035
+},
+{
+"mot": "that",
+"debut": 94.082,
+"fin": 94.332
+},
+{
+"mot": "a",
+"debut": 94.379,
+"fin": 94.559
+},
+{
+"mot": "child",
+"debut": 94.606,
+"fin": 94.88
+},
+{
+"mot": "can",
+"debut": 94.927,
+"fin": 95.154
+},
+{
+"mot": "swing",
+"debut": 95.201,
+"fin": 95.475
+},
+{
+"mot": "shut",
+"debut": 95.522,
+"fin": 95.772
+},
+{
+"mot": "with",
+"debut": 95.819,
+"fin": 96.069
+},
+{
+"mot": "one",
+"debut": 96.116,
+"fin": 96.343
+},
+{
+"mot": "hand.",
+"debut": 96.39,
+"fin": 96.664
+}
+]
