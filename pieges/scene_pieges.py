@@ -164,19 +164,17 @@ if REAL:
         x, y = random.uniform(-GR, GR), random.uniform(-GR, GR)
         if abs(y) < 3.0: continue
         place(random.choice(ARBRES), x, y, random.uniform(9, 18))
-    for k in range(320):                                   # sous-bois dense, bords de piste
+    for k in range(170):                                   # sous-bois, bords de piste
         x = random.uniform(-18, 18); y = random.choice((-1, 1)) * (PISTE_L + 0.7 + random.expovariate(1 / 3.0))
         if abs(x) < 2.2 and abs(y) < 2.2: continue
         if -15 < x < 5 and -3.8 < y < 0: continue          # cote camera : premier plan degage
         if abs(x - RX) < 1.7: continue
         place(random.choice(PLANTES), x, y, random.uniform(0.5, 2.2))
-    for k in range(160):
+    for k in range(90):
         x = random.uniform(-18, 18); y = random.choice((-1, 1)) * (PISTE_L + 0.3 + random.expovariate(1 / 2.5))
         if abs(x) < 2.2 and abs(y) < 2.2: continue
         if abs(x - RX) < 1.7: continue
         place(random.choice(SOL), x, y, random.uniform(0.2, 0.8))
-    for (x, y) in ((-1.4, 1.1), (1.3, 1.2), (0.2, 1.6), (-3.9, 2.2), (-2.6, 2.3)):   # plantes au bord de la fosse
-        place(random.choice(["fern_02", "calathea_orbifolia_01", "shrub_02"]), x, y, random.uniform(0.6, 1.0))
 
 # objets "source" de modeles (geometry nodes) restes dans la scene : exclus du rendu direct
 for lc_ in bpy.context.view_layer.layer_collection.children:
@@ -236,7 +234,7 @@ for k in range(9):                                      # au pied de la berge, l
     x = RX + 0.95 + random.uniform(-0.08, 0.08); y = random.uniform(-0.65, 0.65)
     pieu(x, y, relief(x, y) + 0.01, random.uniform(0.32, 0.42), random.uniform(-0.12, 0.12), R(random.uniform(10, 25)))
 if REAL:
-    for k in range(40):                                 # herbes hautes au bord de la piste
+    for k in range(26):                                 # herbes hautes au bord de la piste
         x = RX + random.uniform(1.6, 4.6); y = random.uniform(0.7, 2.2)
         o = realiste.instance(random.choice(["fern_02", "shrub_01", "shrub_03", "nettle_plant"]), (x, y, relief(x, y) - 0.02), random.uniform(0, TAU), hauteur=random.uniform(0.6, 1.0))
         jungle.append(o)
@@ -369,6 +367,12 @@ for n in ("GI_1", "GI_2", "GI_3", "VC_1", "VC_2"):
         verre = sphere("TorcheVerre", (0, 0, -0.03), 0.02, mat_emission("TorcheV", (1.0, 0.95, 0.8), 20.0), 2, parent=so_)
         matrices(so_, A[n + "_MX"]); vis_cles([so_, corps, verre], (EX == 2).astype(np.int8))
     SOLD[n] = rig
+for o in bpy.data.objects:
+    if o.animation_data and o.animation_data.action and any(fc.data_path == 'hide_render' for fc in _fcurves(o)) and (o.name.startswith(('GI_', 'VC_', 'M16', 'Sonde', 'Torche'))):
+        o.hide_render = True; o.keyframe_insert('hide_render', frame=f(95.0))
+        for fc in _fcurves(o):
+            if fc.data_path == 'hide_render':
+                for k in fc.keyframe_points: k.interpolation = 'CONSTANT'
 
 # ------------------------------------------------------------------ lumiere
 ciel_vif(1.6, nuages=False)
@@ -413,132 +417,7 @@ for k, o in enumerate(morceaux):
     cle(o, "rotation_euler", tc + 0.42, (r0.x + random.uniform(-0.6, 0.6), r0.y + random.uniform(-0.6, 0.6), r0.z), "CONSTANT")
 STATIQUE = {}
 
-# ------------------------------------------------------------------ camera : visees cles -> trajectoire continue lissee
-K = [  # (t, position, cible, focale)
-    (0.0, (1.7, -1.0, 0.28), (-3.5, 0.0, 0.9), 30),
-    (4.4, (0.9, -0.75, 0.22), (-1.8, 0.0, 0.6), 30),
-    (5.9, (0.55, -0.6, 0.45), (0.0, 0.0, -0.02), 30),
-    (8.0, (-0.8, -2.6, 6.0), (0.0, 0.0, 3.5), 26),
-    (11.2, (-15, -12, 14), (0, 0, 4), 22),
-    (13.6, (-11, -11, 15), (2, 2, 5), 22),
-    (15.4, (-5.2, -3.6, 2.0), (-3.3, 1.75, 0.6), 30),
-    (19.0, (-4.2, -1.1, 1.0), (-3.3, 1.75, 0.6), 40),
-    (20.0, (-2.2, -1.9, 1.0), (0.0, 0.3, -0.2), 30),
-    (22.4, (1.0, -1.7, 1.0), (0.0, 0.3, -0.3), 28),
-    (23.6, (0.45, -1.8, -0.2), (0.0, 0.0, -0.55), 22),
-    (27.4, (0.3, -1.45, -0.42), (0.0, 0.0, -0.75), 20),
-    (29.6, (-0.35, -1.3, -0.5), (0.0, 0.05, -0.72), 22),
-    (30.9, (1.0, -1.6, 0.75), (0.0, 0.1, -0.15), 28),
-    (33.4, (1.05, -1.25, 0.85), (0.0, 0.1, -0.05), 30),
-    (36.4, (0.65, -1.05, 0.6), (0.0, 0.0, -0.02), 30),
-    (39.8, (2.3, -1.1, 0.5), (-0.6, 0.05, 0.0), 28),
-    (41.6, (2.4, -0.95, 0.45), (-1.6, 0.0, 0.55), 28),
-    (43.4, (1.3, -1.45, 0.65), (-0.45, 0.0, 0.5), 30),
-    (44.6, (1.1, -1.9, 0.9), (-0.5, 0.0, 0.3), 28),
-    (46.2, (-0.1, -2.7, 1.1), (-0.8, 0.0, 0.45), 26),
-    (47.2, (-0.6, -2.1, 1.0), (-0.5, 0.2, 6.0), 24),
-    (48.8, (-0.6, -2.1, 1.0), (-0.5, 0.6, 8.0), 24),
-    (49.8, (-3.2, -2.6, 1.5), (-0.9, 0.0, 0.4), 26),
-    (51.8, (-3.6, 1.8, 1.7), (-0.9, 0.0, 0.4), 26),
-    (53.0, (RX + 2.0, -1.9, 0.45), (RX, 0.0, -0.45), 26),
-    (53.9, (RX + 2.3, -1.6, 0.45), (RX + 2.6, 0.9, 0.2), 28),
-    (55.1, (RX + 1.8, -1.2, 0.25), (RX + 0.9, 0.1, -0.35), 26),
-    (57.2, (RX + 3.0, -1.3, 0.4), (RX + 2.3, 0.0, 0.15), 30),
-    (58.6, (RX + 2.0, -0.9, 0.18), (RX + 1.85, 0.05, 0.05), 36),
-    (60.4, (RX + 3.2, -2.0, 1.0), (RX + 1.4, 0.0, 0.2), 26),
-    (61.0, (-2.0, -9.0, 5.0), (4.0, 0.0, -1.0), 24),
-    (61.6, (6.5, -9.0, 1.6), (8.0, 0.0, -2.0), 24),
-    (63.6, (9.5, -12.5, -0.6), (9.5, 0.0, -3.2), 24),
-    (65.2, (6.0, -2.6, -3.3), (6.0, 0.6, -3.7), 30),
-    (66.4, (12.2, -2.5, -3.3), (12.2, 0.6, -3.6), 30),
-    (67.6, (14.9, -2.8, -5.7), (14.9, 0.6, -6.0), 30),
-    (69.6, (10.0, -3.7, -0.55), (9.0, 0.4, -0.75), 24),
-    (72.2, (10.4, -3.5, -0.45), (9.4, 0.4, -0.65), 24),
-    (73.4, (3.0, -2.4, 1.1), (4.4, 0.2, 0.3), 28),
-    (75.6, (3.4, -1.3, 0.6), (4.2, 0.25, 0.05), 30),
-    (77.4, (5.2, -2.3, -1.8), (5.2, 0.4, -2.1), 26),
-    (79.8, (7.2, -1.1, -1.95), (5.6, 0.45, -2.1), 30),
-    (82.2, (5.5, -17.0, 3.5), (6.0, 0.0, -2.0), 24),
-    (85.6, (2.0, -15.0, 6.0), (4.0, 0.0, -0.5), 24),
-    (87.4, (3.75, -0.75, 1.62), (4.6, 0.15, 1.58), 45),
-    (88.4, (3.65, -0.6, 1.6), (4.6, 0.15, 1.6), 45),
-    (89.4, (2.6, -1.6, -1.85), (6.0, 0.45, -2.0), 26),
-    (91.6, (5.2, -0.7, -1.95), (9.0, 0.45, -2.05), 26),
-    (DUREE_T, (8.2, -0.45, -1.95), (12.0, 0.45, -2.05), 26),
-]
-def lis01(u): u = max(0.0, min(1.0, u)); return u * u * (3 - 2 * u)
-def cam_at(t):
-    for (t0, p0, v0, l0), (t1, p1, v1, l1) in zip(K, K[1:]):
-        if t0 <= t <= t1:
-            u = lis01((t - t0) / (t1 - t0))
-            return Vector(p0).lerp(Vector(p1), u), Vector(v0).lerp(Vector(v1), u), l0 + (l1 - l0) * u
-    return Vector(K[-1][1]), Vector(K[-1][2]), K[-1][3]
-rendu(s, samples=16)
-cam.data.dof.use_dof = True; cam.data.dof.aperture_fstop = 5.6
-NF = f(DUREE_T)
-cib, sph, foc = [], [], []
-for fr in range(1, NF + 1):
-    p, v, lens = cam_at((fr - 1) / FPS)
-    d = p - v; r = d.length
-    cib.append(tuple(v)); foc.append(lens)
-    sph.append((math.log(r), math.atan2(d.y, d.x), math.asin(max(-1, min(1, d.z / r)))))
-cib = np.array(cib); sph = np.array(sph); foc = np.array(foc, float)
-sph[:, 1] = np.unwrap(sph[:, 1])
-def lisser(x, sigma_s):
-    sg = sigma_s * FPS; k = np.arange(-int(4 * sg), int(4 * sg) + 1); w = np.exp(-0.5 * (k / sg) ** 2); w /= w.sum()
-    pad = len(k) // 2
-    xp = np.concatenate([np.repeat(x[:1], pad, 0), x, np.repeat(x[-1:], pad, 0)], 0)
-    return np.stack([np.convolve(xp[:, j], w, mode="valid") for j in range(x.shape[1])], 1)
-cib = lisser(cib, 0.35); sph = lisser(sph, 0.45); foc = lisser(foc[:, None], 0.6)[:, 0]
-CAMP = []
-for i in range(NF):
-    fr = i + 1; t = i / FPS
-    lr, az, el = sph[i]
-    az += 0.035 * math.sin(TAU * t / 11.0); el += 0.02 * math.sin(TAU * t / 8.0 + 1.0)
-    r = math.exp(lr) * (1.0 + 0.04 * math.sin(TAU * t / 6.5))
-    v = Vector(cib[i]); p = v + r * Vector((math.cos(el) * math.cos(az), math.cos(el) * math.sin(az), math.sin(el)))
-    CAMP.append((p, v))
-    cam.location = p; cam.keyframe_insert("location", frame=fr)
-    cvise.location = v; cvise.keyframe_insert("location", frame=fr)
-    cam.data.lens = float(foc[i]); cam.data.keyframe_insert("lens", frame=fr)
-    cam.data.dof.focus_distance = r; cam.data.dof.keyframe_insert("focus_distance", frame=fr)
-# vegetation qui boucherait la vue : cachee par blocs de 12 images (pas les arbres)
-def rayon(o):
-    c = o.instance_collection
-    if c is None: return 0.0
-    if "r_" not in c:
-        xs = [abs(v_[i]) for ob in c.all_objects if ob.type == "MESH" for v_ in ((ob.matrix_world @ Vector(b)) for b in ob.bound_box) for i in (0, 1)]
-        c["r_"] = max(xs) if xs else 0.0
-    return c["r_"] * o.scale.x
-BLOC = 12
-for o in jungle:
-    arbre_ = o.name.startswith(tuple(ARBRES))
-    q = o.location; ra = rayon(o); rr = 0.35 + 0.7 * ra; bouche = []
-    stat = []
-    if abs(q.x) < 2.7 + ra and -4.5 < q.y < 0.45 + ra: stat += CP
-    if TX0 - 0.8 - ra < q.x < TX1 + 0.8 + ra and -16 < q.y < 0.45 + ra: stat += CT
-    for b0 in range(0, NF, BLOC):
-        hit = False
-        if arbre_: bouche.append(False); continue
-        for i in range(b0, min(NF, b0 + BLOC), 4):
-            p, v = CAMP[i]; d = v - p; L_ = d.length; d = d / L_
-            w = q - p; tq = w.dot(d)
-            if (w.xy.length < ra + 0.5) and q.z < p.z + 1.5: hit = True; break     # touche la camera
-            if tq < -0.3 or tq > 0.62 * L_ + 0.3: continue
-            lat = (w - d * tq).length
-            hf = math.atan(18.0 / foc[i]) + 0.1
-            if lat < math.tan(hf) * max(tq, 0.0) + 0.6 * ra + 0.2: hit = True; break
-        bouche.append(hit)
-    ext = [bouche[j] or (j > 0 and bouche[j - 1]) or (j + 1 < len(bouche) and bouche[j + 1]) for j in range(len(bouche))]
-    inter = []; deb = None
-    for j, h in enumerate(ext + [False]):
-        if h and deb is None: deb = j
-        if not h and deb is not None: inter.append((deb * BLOC / FPS, j * BLOC / FPS)); deb = None
-    inter = sorted(inter + stat); fus_ = []
-    for a, b in inter:
-        if fus_ and a <= fus_[-1][1] + 0.05: fus_[-1] = (fus_[-1][0], max(fus_[-1][1], b))
-        else: fus_.append((a, b))
-    if fus_: masques(o, fus_)
+exec(open(os.path.join(ICI, 'v2_camera.py')).read())
 s.render.use_motion_blur = True; s.render.motion_blur_shutter = 0.4
 if os.environ.get("NOEAU"): eau.hide_render = True
 if os.environ.get("CACHE_TOUT"):
@@ -574,4 +453,4 @@ if os.environ.get("DBG"):
         for o in jungle:
             if (o.location - p).length < 2.5: print("  ", o.name, tuple(round(c, 2) for c in o.location), "cache" if o.hide_render else "VISIBLE", round(rayon(o), 2))
     sys.exit()
-lancer(s, os.path.join(ICI, "images"))
+exec(open(os.path.join(ICI, 'v2_lancer.py')).read())
