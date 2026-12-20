@@ -111,6 +111,30 @@ for o in jungle:
         lat = (w - d * tq).length
         hf = math.atan(18.0 / lens) + 0.12
         if lat < math.tan(hf) * max(tq, 0.0) + 0.6 * ra + 0.25: bloque = True; break
+    if not arbre_ and 0.0 < q.y < 3.2 and (abs(q.x) < 3.2 or TX0 - 1 < q.x < TX1 + 1): bloque = True   # derriere la fosse / au-dessus des tunnels
     if bloque:
         o.hide_render = True; retire += 1
 print("vegetation retiree", retire, "/", len(jungle))
+
+# ------------------------------------------------------------------ coupes : de la terre tout autour (rideau en y=0 + fond), jamais de jungle sous le sol
+def rideau(nom, m, trous, xs, zs):
+    me = bpy.data.meshes.new(nom); bm = bmesh.new(); V = {}
+    def v(i, j):
+        if (i, j) not in V: V[(i, j)] = bm.verts.new((xs[i], 0.0, zs[j]))
+        return V[(i, j)]
+    for i in range(len(xs) - 1):
+        for j in range(len(zs) - 1):
+            cx, cz = (xs[i] + xs[i + 1]) / 2, (zs[j] + zs[j + 1]) / 2
+            if any(x0 < cx < x1 and z0 < cz < z1 for x0, x1, z0, z1 in trous): continue
+            bm.faces.new((v(i, j), v(i + 1, j), v(i + 1, j + 1), v(i, j + 1)))
+    bm.to_mesh(me); bm.free()
+    return nouveau(nom, me, m)
+XS = sorted(set([-40 + 0.5 * k for k in range(161)] + [-2.0, 2.0, TX0, TX1]))
+ZS = sorted(set([-30.0 + k for k in range(17)] + [-14 + 0.5 * k for k in range(25)] + [-1.8, -1.0, -0.5, Z0 - 0.03]))
+ZS = [z for z in ZS if z <= Z0 - 0.03]
+TROU_P = (-2.0, 2.0, -PROF, 1.0)
+TROU_T = (TX0, TX1, TZ, 1.0)
+rP = rideau("RideauTerreP", M["terre"], [TROU_P], XS, ZS)
+rT = rideau("RideauTerreT", M["argile"], [TROU_P, TROU_T], XS, ZS)
+fond_ = boite("FondTerre", -40, 40, -40, 0.0, -30.2, -30.0, M["argile"])
+fenetres(rP, [CP[0]]); fenetres(rT, CT); fenetres(fond_, CP)
