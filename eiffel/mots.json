@@ -1,0 +1,1457 @@
+[
+{
+"mot": "How",
+"debut": 0.0,
+"fin": 0.22
+},
+{
+"mot": "do",
+"debut": 0.22,
+"fin": 0.32
+},
+{
+"mot": "you",
+"debut": 0.32,
+"fin": 0.4
+},
+{
+"mot": "build",
+"debut": 0.4,
+"fin": 0.64
+},
+{
+"mot": "the",
+"debut": 0.64,
+"fin": 0.82
+},
+{
+"mot": "tallest",
+"debut": 0.82,
+"fin": 1.16
+},
+{
+"mot": "tower",
+"debut": 1.16,
+"fin": 1.56
+},
+{
+"mot": "in",
+"debut": 1.56,
+"fin": 1.72
+},
+{
+"mot": "the",
+"debut": 1.72,
+"fin": 1.84
+},
+{
+"mot": "world…",
+"debut": 1.84,
+"fin": 2.2
+},
+{
+"mot": "in",
+"debut": 2.2,
+"fin": 2.72
+},
+{
+"mot": "eighteen",
+"debut": 2.72,
+"fin": 4.24
+},
+{
+"mot": "eighty-nine?",
+"debut": 4.24,
+"fin": 4.29
+},
+{
+"mot": "Let's",
+"debut": 4.24,
+"fin": 4.56
+},
+{
+"mot": "start",
+"debut": 4.56,
+"fin": 4.7
+},
+{
+"mot": "simple:",
+"debut": 4.7,
+"fin": 5.04
+},
+{
+"mot": "a",
+"debut": 5.4,
+"fin": 5.52
+},
+{
+"mot": "tower",
+"debut": 5.52,
+"fin": 5.78
+},
+{
+"mot": "of",
+"debut": 5.78,
+"fin": 5.96
+},
+{
+"mot": "stone,",
+"debut": 5.96,
+"fin": 6.26
+},
+{
+"mot": "three",
+"debut": 6.26,
+"fin": 6.84
+},
+{
+"mot": "hundred",
+"debut": 6.84,
+"fin": 6.89
+},
+{
+"mot": "meters",
+"debut": 6.84,
+"fin": 7.28
+},
+{
+"mot": "high.",
+"debut": 7.28,
+"fin": 7.68
+},
+{
+"mot": "Problem:",
+"debut": 8.06,
+"fin": 8.4
+},
+{
+"mot": "stone",
+"debut": 8.78,
+"fin": 9.12
+},
+{
+"mot": "is",
+"debut": 9.12,
+"fin": 9.38
+},
+{
+"mot": "so",
+"debut": 9.38,
+"fin": 9.68
+},
+{
+"mot": "heavy",
+"debut": 9.68,
+"fin": 10.02
+},
+{
+"mot": "that",
+"debut": 10.02,
+"fin": 10.24
+},
+{
+"mot": "the",
+"debut": 10.24,
+"fin": 10.36
+},
+{
+"mot": "bottom",
+"debut": 10.36,
+"fin": 10.64
+},
+{
+"mot": "blocks",
+"debut": 10.64,
+"fin": 11.02
+},
+{
+"mot": "would",
+"debut": 11.02,
+"fin": 11.16
+},
+{
+"mot": "be",
+"debut": 11.16,
+"fin": 11.3
+},
+{
+"mot": "crushed",
+"debut": 11.3,
+"fin": 11.72
+},
+{
+"mot": "by",
+"debut": 11.72,
+"fin": 11.98
+},
+{
+"mot": "the",
+"debut": 11.98,
+"fin": 12.1
+},
+{
+"mot": "weight",
+"debut": 12.1,
+"fin": 12.28
+},
+{
+"mot": "of",
+"debut": 12.28,
+"fin": 12.4
+},
+{
+"mot": "everything",
+"debut": 12.4,
+"fin": 12.88
+},
+{
+"mot": "above",
+"debut": 12.88,
+"fin": 13.18
+},
+{
+"mot": "them.",
+"debut": 13.18,
+"fin": 13.46
+},
+{
+"mot": "So",
+"debut": 13.88,
+"fin": 14.0
+},
+{
+"mot": "we",
+"debut": 14.0,
+"fin": 14.14
+},
+{
+"mot": "switch",
+"debut": 14.14,
+"fin": 14.3
+},
+{
+"mot": "to",
+"debut": 14.3,
+"fin": 14.5
+},
+{
+"mot": "iron,",
+"debut": 14.5,
+"fin": 14.8
+},
+{
+"mot": "much",
+"debut": 14.98,
+"fin": 15.26
+},
+{
+"mot": "stronger",
+"debut": 15.26,
+"fin": 15.72
+},
+{
+"mot": "for",
+"debut": 15.72,
+"fin": 15.98
+},
+{
+"mot": "its",
+"debut": 15.98,
+"fin": 16.12
+},
+{
+"mot": "weight.",
+"debut": 16.12,
+"fin": 16.34
+},
+{
+"mot": "A",
+"debut": 16.7,
+"fin": 16.78
+},
+{
+"mot": "solid",
+"debut": 16.78,
+"fin": 17.18
+},
+{
+"mot": "iron",
+"debut": 17.18,
+"fin": 17.58
+},
+{
+"mot": "column.",
+"debut": 17.58,
+"fin": 17.94
+},
+{
+"mot": "Problem:",
+"debut": 18.52,
+"fin": 18.8
+},
+{
+"mot": "a",
+"debut": 19.24,
+"fin": 19.3
+},
+{
+"mot": "solid",
+"debut": 19.3,
+"fin": 19.64
+},
+{
+"mot": "column",
+"debut": 19.64,
+"fin": 20.1
+},
+{
+"mot": "wastes",
+"debut": 20.1,
+"fin": 20.56
+},
+{
+"mot": "metal.",
+"debut": 20.56,
+"fin": 20.78
+},
+{
+"mot": "It",
+"debut": 21.18,
+"fin": 21.3
+},
+{
+"mot": "would",
+"debut": 21.3,
+"fin": 21.4
+},
+{
+"mot": "weigh",
+"debut": 21.4,
+"fin": 21.56
+},
+{
+"mot": "millions",
+"debut": 21.56,
+"fin": 22.0
+},
+{
+"mot": "of",
+"debut": 22.0,
+"fin": 22.22
+},
+{
+"mot": "tons",
+"debut": 22.22,
+"fin": 22.52
+},
+{
+"mot": "and",
+"debut": 22.52,
+"fin": 22.84
+},
+{
+"mot": "sink",
+"debut": 22.84,
+"fin": 23.18
+},
+{
+"mot": "into",
+"debut": 23.18,
+"fin": 23.4
+},
+{
+"mot": "the",
+"debut": 23.4,
+"fin": 23.52
+},
+{
+"mot": "ground.",
+"debut": 23.52,
+"fin": 23.8
+},
+{
+"mot": "So",
+"debut": 24.26,
+"fin": 24.48
+},
+{
+"mot": "we",
+"debut": 24.48,
+"fin": 24.62
+},
+{
+"mot": "hollow",
+"debut": 24.62,
+"fin": 24.76
+},
+{
+"mot": "it",
+"debut": 24.76,
+"fin": 24.94
+},
+{
+"mot": "out.",
+"debut": 24.94,
+"fin": 25.14
+},
+{
+"mot": "A",
+"debut": 25.46,
+"fin": 25.6
+},
+{
+"mot": "lattice",
+"debut": 25.6,
+"fin": 25.92
+},
+{
+"mot": "of",
+"debut": 25.92,
+"fin": 26.1
+},
+{
+"mot": "thin",
+"debut": 26.1,
+"fin": 26.46
+},
+{
+"mot": "iron",
+"debut": 26.46,
+"fin": 26.78
+},
+{
+"mot": "beams,",
+"debut": 26.78,
+"fin": 27.22
+},
+{
+"mot": "crossed",
+"debut": 27.22,
+"fin": 27.7
+},
+{
+"mot": "like",
+"debut": 27.7,
+"fin": 28.02
+},
+{
+"mot": "a",
+"debut": 28.02,
+"fin": 28.08
+},
+{
+"mot": "net.",
+"debut": 28.08,
+"fin": 28.32
+},
+{
+"mot": "Most",
+"debut": 28.32,
+"fin": 28.88
+},
+{
+"mot": "of",
+"debut": 28.88,
+"fin": 29.08
+},
+{
+"mot": "the",
+"debut": 29.08,
+"fin": 29.16
+},
+{
+"mot": "tower",
+"debut": 29.16,
+"fin": 29.42
+},
+{
+"mot": "is",
+"debut": 29.42,
+"fin": 29.7
+},
+{
+"mot": "now…",
+"debut": 29.7,
+"fin": 29.98
+},
+{
+"mot": "air.",
+"debut": 29.98,
+"fin": 30.48
+},
+{
+"mot": "Problem:",
+"debut": 31.0,
+"fin": 31.32
+},
+{
+"mot": "the",
+"debut": 31.72,
+"fin": 31.86
+},
+{
+"mot": "wind.",
+"debut": 31.86,
+"fin": 32.14
+},
+{
+"mot": "At",
+"debut": 32.52,
+"fin": 32.72
+},
+{
+"mot": "three",
+"debut": 32.72,
+"fin": 33.12
+},
+{
+"mot": "hundred",
+"debut": 33.12,
+"fin": 33.17
+},
+{
+"mot": "meters,",
+"debut": 33.12,
+"fin": 33.52
+},
+{
+"mot": "it",
+"debut": 33.52,
+"fin": 33.9
+},
+{
+"mot": "pushes",
+"debut": 33.9,
+"fin": 34.2
+},
+{
+"mot": "hard",
+"debut": 34.2,
+"fin": 34.56
+},
+{
+"mot": "enough",
+"debut": 34.56,
+"fin": 34.8
+},
+{
+"mot": "to",
+"debut": 34.8,
+"fin": 34.98
+},
+{
+"mot": "snap",
+"debut": 34.98,
+"fin": 35.26
+},
+{
+"mot": "a",
+"debut": 35.26,
+"fin": 35.48
+},
+{
+"mot": "straight,",
+"debut": 35.48,
+"fin": 35.86
+},
+{
+"mot": "narrow",
+"debut": 35.86,
+"fin": 36.16
+},
+{
+"mot": "tower.",
+"debut": 36.16,
+"fin": 36.6
+},
+{
+"mot": "So",
+"debut": 37.0,
+"fin": 37.16
+},
+{
+"mot": "we",
+"debut": 37.16,
+"fin": 37.3
+},
+{
+"mot": "spread",
+"debut": 37.3,
+"fin": 37.56
+},
+{
+"mot": "the",
+"debut": 37.56,
+"fin": 37.74
+},
+{
+"mot": "base",
+"debut": 37.74,
+"fin": 38.0
+},
+{
+"mot": "into",
+"debut": 38.0,
+"fin": 38.22
+},
+{
+"mot": "four",
+"debut": 38.22,
+"fin": 38.6
+},
+{
+"mot": "giant",
+"debut": 38.6,
+"fin": 39.0
+},
+{
+"mot": "legs,",
+"debut": 39.0,
+"fin": 39.34
+},
+{
+"mot": "and",
+"debut": 39.34,
+"fin": 39.7
+},
+{
+"mot": "curve",
+"debut": 39.7,
+"fin": 39.96
+},
+{
+"mot": "them",
+"debut": 39.96,
+"fin": 40.14
+},
+{
+"mot": "exactly",
+"debut": 40.14,
+"fin": 40.64
+},
+{
+"mot": "along",
+"debut": 40.64,
+"fin": 41.04
+},
+{
+"mot": "the",
+"debut": 41.04,
+"fin": 41.24
+},
+{
+"mot": "path",
+"debut": 41.24,
+"fin": 41.52
+},
+{
+"mot": "the",
+"debut": 41.52,
+"fin": 41.72
+},
+{
+"mot": "wind",
+"debut": 41.72,
+"fin": 41.96
+},
+{
+"mot": "forces",
+"debut": 41.96,
+"fin": 42.26
+},
+{
+"mot": "follow.",
+"debut": 42.26,
+"fin": 42.66
+},
+{
+"mot": "Problem:",
+"debut": 43.16,
+"fin": 43.5
+},
+{
+"mot": "the",
+"debut": 43.98,
+"fin": 44.06
+},
+{
+"mot": "four",
+"debut": 44.06,
+"fin": 44.3
+},
+{
+"mot": "legs",
+"debut": 44.3,
+"fin": 44.62
+},
+{
+"mot": "are",
+"debut": 44.62,
+"fin": 44.8
+},
+{
+"mot": "built",
+"debut": 44.8,
+"fin": 45.0
+},
+{
+"mot": "separately.",
+"debut": 45.0,
+"fin": 45.46
+},
+{
+"mot": "If",
+"debut": 45.94,
+"fin": 46.08
+},
+{
+"mot": "one",
+"debut": 46.08,
+"fin": 46.34
+},
+{
+"mot": "is",
+"debut": 46.34,
+"fin": 46.48
+},
+{
+"mot": "off",
+"debut": 46.48,
+"fin": 46.7
+},
+{
+"mot": "by",
+"debut": 46.7,
+"fin": 46.88
+},
+{
+"mot": "a",
+"debut": 46.88,
+"fin": 47.02
+},
+{
+"mot": "few",
+"debut": 47.02,
+"fin": 47.18
+},
+{
+"mot": "centimeters,",
+"debut": 47.18,
+"fin": 47.46
+},
+{
+"mot": "they",
+"debut": 47.46,
+"fin": 47.98
+},
+{
+"mot": "will",
+"debut": 47.98,
+"fin": 48.12
+},
+{
+"mot": "never",
+"debut": 48.12,
+"fin": 48.42
+},
+{
+"mot": "meet.",
+"debut": 48.42,
+"fin": 48.74
+},
+{
+"mot": "So",
+"debut": 49.18,
+"fin": 49.32
+},
+{
+"mot": "under",
+"debut": 49.32,
+"fin": 49.58
+},
+{
+"mot": "each",
+"debut": 49.58,
+"fin": 49.9
+},
+{
+"mot": "leg",
+"debut": 49.9,
+"fin": 50.18
+},
+{
+"mot": "we",
+"debut": 50.18,
+"fin": 50.4
+},
+{
+"mot": "hide",
+"debut": 50.4,
+"fin": 50.7
+},
+{
+"mot": "hydraulic",
+"debut": 50.7,
+"fin": 51.14
+},
+{
+"mot": "jacks,",
+"debut": 51.14,
+"fin": 51.78
+},
+{
+"mot": "to",
+"debut": 51.78,
+"fin": 51.98
+},
+{
+"mot": "raise",
+"debut": 51.98,
+"fin": 52.3
+},
+{
+"mot": "or",
+"debut": 52.3,
+"fin": 52.52
+},
+{
+"mot": "lower",
+"debut": 52.52,
+"fin": 52.84
+},
+{
+"mot": "it,",
+"debut": 52.84,
+"fin": 53.06
+},
+{
+"mot": "millimeter",
+"debut": 53.06,
+"fin": 53.48
+},
+{
+"mot": "by",
+"debut": 53.48,
+"fin": 53.92
+},
+{
+"mot": "millimeter,",
+"debut": 53.92,
+"fin": 54.28
+},
+{
+"mot": "until",
+"debut": 54.28,
+"fin": 54.8
+},
+{
+"mot": "all",
+"debut": 54.8,
+"fin": 55.16
+},
+{
+"mot": "four",
+"debut": 55.16,
+"fin": 55.44
+},
+{
+"mot": "line",
+"debut": 55.44,
+"fin": 55.86
+},
+{
+"mot": "up",
+"debut": 55.86,
+"fin": 56.0
+},
+{
+"mot": "perfectly.",
+"debut": 56.0,
+"fin": 56.32
+},
+{
+"mot": "Problem:",
+"debut": 56.86,
+"fin": 57.22
+},
+{
+"mot": "how",
+"debut": 57.22,
+"fin": 57.8
+},
+{
+"mot": "do",
+"debut": 57.8,
+"fin": 57.92
+},
+{
+"mot": "you",
+"debut": 57.92,
+"fin": 58.0
+},
+{
+"mot": "lift",
+"debut": 58.0,
+"fin": 58.24
+},
+{
+"mot": "heavy",
+"debut": 58.24,
+"fin": 58.56
+},
+{
+"mot": "beams",
+"debut": 58.56,
+"fin": 58.92
+},
+{
+"mot": "three",
+"debut": 58.92,
+"fin": 59.42
+},
+{
+"mot": "hundred",
+"debut": 59.42,
+"fin": 59.47
+},
+{
+"mot": "meters",
+"debut": 59.42,
+"fin": 59.9
+},
+{
+"mot": "into",
+"debut": 59.9,
+"fin": 60.26
+},
+{
+"mot": "the",
+"debut": 60.26,
+"fin": 60.44
+},
+{
+"mot": "sky?",
+"debut": 60.44,
+"fin": 60.68
+},
+{
+"mot": "So",
+"debut": 61.24,
+"fin": 61.4
+},
+{
+"mot": "we",
+"debut": 61.4,
+"fin": 61.54
+},
+{
+"mot": "use",
+"debut": 61.54,
+"fin": 61.68
+},
+{
+"mot": "small",
+"debut": 61.68,
+"fin": 62.02
+},
+{
+"mot": "cranes",
+"debut": 62.02,
+"fin": 62.38
+},
+{
+"mot": "that",
+"debut": 62.38,
+"fin": 62.58
+},
+{
+"mot": "climb",
+"debut": 62.58,
+"fin": 62.88
+},
+{
+"mot": "up",
+"debut": 62.88,
+"fin": 63.04
+},
+{
+"mot": "the",
+"debut": 63.04,
+"fin": 63.14
+},
+{
+"mot": "tower",
+"debut": 63.14,
+"fin": 63.42
+},
+{
+"mot": "as",
+"debut": 63.42,
+"fin": 63.66
+},
+{
+"mot": "it",
+"debut": 63.66,
+"fin": 63.76
+},
+{
+"mot": "grows,",
+"debut": 63.76,
+"fin": 64.04
+},
+{
+"mot": "riding",
+"debut": 64.04,
+"fin": 64.58
+},
+{
+"mot": "on",
+"debut": 64.58,
+"fin": 64.78
+},
+{
+"mot": "the",
+"debut": 64.78,
+"fin": 64.9
+},
+{
+"mot": "rails",
+"debut": 64.9,
+"fin": 65.18
+},
+{
+"mot": "of",
+"debut": 65.18,
+"fin": 65.38
+},
+{
+"mot": "the",
+"debut": 65.38,
+"fin": 65.52
+},
+{
+"mot": "future",
+"debut": 65.52,
+"fin": 65.8
+},
+{
+"mot": "elevators.",
+"debut": 65.8,
+"fin": 66.42
+},
+{
+"mot": "Problem:",
+"debut": 66.76,
+"fin": 67.18
+},
+{
+"mot": "eighteen",
+"debut": 67.18,
+"fin": 68.52
+},
+{
+"mot": "thousand",
+"debut": 68.52,
+"fin": 68.57
+},
+{
+"mot": "pieces",
+"debut": 68.52,
+"fin": 68.94
+},
+{
+"mot": "must",
+"debut": 68.94,
+"fin": 69.28
+},
+{
+"mot": "fit",
+"debut": 69.28,
+"fin": 69.48
+},
+{
+"mot": "together",
+"debut": 69.48,
+"fin": 69.88
+},
+{
+"mot": "without",
+"debut": 69.88,
+"fin": 70.18
+},
+{
+"mot": "a",
+"debut": 70.18,
+"fin": 70.38
+},
+{
+"mot": "single",
+"debut": 70.38,
+"fin": 70.7
+},
+{
+"mot": "mistake.",
+"debut": 70.7,
+"fin": 71.14
+},
+{
+"mot": "So",
+"debut": 71.62,
+"fin": 71.8
+},
+{
+"mot": "every",
+"debut": 71.8,
+"fin": 72.18
+},
+{
+"mot": "piece",
+"debut": 72.18,
+"fin": 72.52
+},
+{
+"mot": "is",
+"debut": 72.52,
+"fin": 72.74
+},
+{
+"mot": "drawn",
+"debut": 72.74,
+"fin": 73.1
+},
+{
+"mot": "and",
+"debut": 73.1,
+"fin": 73.38
+},
+{
+"mot": "drilled",
+"debut": 73.38,
+"fin": 73.7
+},
+{
+"mot": "in",
+"debut": 73.7,
+"fin": 73.96
+},
+{
+"mot": "a",
+"debut": 73.96,
+"fin": 74.06
+},
+{
+"mot": "factory,",
+"debut": 74.06,
+"fin": 74.42
+},
+{
+"mot": "then",
+"debut": 74.42,
+"fin": 74.88
+},
+{
+"mot": "joined",
+"debut": 74.88,
+"fin": 75.16
+},
+{
+"mot": "with",
+"debut": 75.16,
+"fin": 75.4
+},
+{
+"mot": "two",
+"debut": 75.4,
+"fin": 75.66
+},
+{
+"mot": "and",
+"debut": 75.66,
+"fin": 75.78
+},
+{
+"mot": "a",
+"debut": 75.78,
+"fin": 75.86
+},
+{
+"mot": "half",
+"debut": 75.86,
+"fin": 76.08
+},
+{
+"mot": "million",
+"debut": 76.08,
+"fin": 76.56
+},
+{
+"mot": "red-hot",
+"debut": 76.56,
+"fin": 77.14
+},
+{
+"mot": "rivets.",
+"debut": 77.14,
+"fin": 77.62
+},
+{
+"mot": "As",
+"debut": 77.82,
+"fin": 78.04
+},
+{
+"mot": "they",
+"debut": 78.04,
+"fin": 78.18
+},
+{
+"mot": "cool,",
+"debut": 78.18,
+"fin": 78.48
+},
+{
+"mot": "they",
+"debut": 78.48,
+"fin": 78.78
+},
+{
+"mot": "shrink",
+"debut": 78.78,
+"fin": 79.14
+},
+{
+"mot": "and",
+"debut": 79.14,
+"fin": 79.4
+},
+{
+"mot": "squeeze",
+"debut": 79.4,
+"fin": 79.78
+},
+{
+"mot": "the",
+"debut": 79.78,
+"fin": 80.06
+},
+{
+"mot": "iron",
+"debut": 80.06,
+"fin": 80.34
+},
+{
+"mot": "tight.",
+"debut": 80.34,
+"fin": 80.68
+},
+{
+"mot": "Problem:",
+"debut": 81.18,
+"fin": 81.54
+},
+{
+"mot": "rain.",
+"debut": 82.0,
+"fin": 82.24
+},
+{
+"mot": "Iron",
+"debut": 82.64,
+"fin": 82.98
+},
+{
+"mot": "rusts.",
+"debut": 82.98,
+"fin": 83.7
+},
+{
+"mot": "So",
+"debut": 83.7,
+"fin": 84.06
+},
+{
+"mot": "the",
+"debut": 84.06,
+"fin": 84.2
+},
+{
+"mot": "whole",
+"debut": 84.2,
+"fin": 84.44
+},
+{
+"mot": "tower",
+"debut": 84.44,
+"fin": 84.76
+},
+{
+"mot": "is",
+"debut": 84.76,
+"fin": 84.98
+},
+{
+"mot": "painted…",
+"debut": 84.98,
+"fin": 85.34
+},
+{
+"mot": "and",
+"debut": 85.34,
+"fin": 85.76
+},
+{
+"mot": "repainted",
+"debut": 85.76,
+"fin": 86.4
+},
+{
+"mot": "every",
+"debut": 86.4,
+"fin": 86.78
+},
+{
+"mot": "seven",
+"debut": 86.78,
+"fin": 87.08
+},
+{
+"mot": "years",
+"debut": 87.08,
+"fin": 87.4
+},
+{
+"mot": "with",
+"debut": 87.4,
+"fin": 87.68
+},
+{
+"mot": "sixty",
+"debut": 87.68,
+"fin": 88.12
+},
+{
+"mot": "tons",
+"debut": 88.12,
+"fin": 88.4
+},
+{
+"mot": "of",
+"debut": 88.4,
+"fin": 88.62
+},
+{
+"mot": "paint.",
+"debut": 88.62,
+"fin": 88.9
+},
+{
+"mot": "And",
+"debut": 89.28,
+"fin": 89.48
+},
+{
+"mot": "that",
+"debut": 89.48,
+"fin": 89.84
+},
+{
+"mot": "is",
+"debut": 89.84,
+"fin": 90.1
+},
+{
+"mot": "how",
+"debut": 90.1,
+"fin": 90.26
+},
+{
+"mot": "a",
+"debut": 90.26,
+"fin": 90.38
+},
+{
+"mot": "pile",
+"debut": 90.38,
+"fin": 90.7
+},
+{
+"mot": "of",
+"debut": 90.7,
+"fin": 90.86
+},
+{
+"mot": "stone",
+"debut": 90.86,
+"fin": 91.2
+},
+{
+"mot": "became",
+"debut": 91.2,
+"fin": 91.52
+},
+{
+"mot": "the",
+"debut": 91.52,
+"fin": 91.72
+},
+{
+"mot": "Eiffel",
+"debut": 91.72,
+"fin": 92.14
+},
+{
+"mot": "Tower,",
+"debut": 92.14,
+"fin": 92.52
+},
+{
+"mot": "still",
+"debut": 92.52,
+"fin": 92.98
+},
+{
+"mot": "standing",
+"debut": 92.98,
+"fin": 93.44
+},
+{
+"mot": "more",
+"debut": 93.44,
+"fin": 93.72
+},
+{
+"mot": "than",
+"debut": 93.72,
+"fin": 93.9
+},
+{
+"mot": "a",
+"debut": 93.9,
+"fin": 94.42
+},
+{
+"mot": "hundred",
+"debut": 94.42,
+"fin": 94.47
+},
+{
+"mot": "and",
+"debut": 94.47,
+"fin": 94.52
+},
+{
+"mot": "thirty",
+"debut": 94.52,
+"fin": 94.57
+},
+{
+"mot": "years",
+"debut": 94.42,
+"fin": 95.08
+},
+{
+"mot": "later.",
+"debut": 95.08,
+"fin": 95.46
+}
+]
