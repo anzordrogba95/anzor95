@@ -97,7 +97,7 @@ def _pose(t):
     dr=door(t);kq=0. if t<21.02 else math.exp(-max(0,t-21.5)*.42)*win(t,21.02,21.3,26.0,28.0);hip=np.array([e[0]*.5+.20*dr+.05*kq*math.sin(t*4.9),-.53-.10*max(dr,0)+.05*kq*math.sin(t*4.1+1),e[2]-.86+.03*kq*math.sin(t*6.3)]);hf=win(t,21.02,21.35,26.4,28.0);fz=(max(e[2],_e(7.35)) if 20.9<t<31.9 else e[2])-1.62
     for s,sg,ph in(('R',1,0),('L',-1,.5)):
         u=fz/.6+ph;k=math.floor(u);fr=S(u-k,.55,1.);zf=round((k-ph)*2)*.3+.6*fr+.015;ft=np.array([sg*.095,-.04-.10*math.sin(math.pi*fr),zf])
-        kc=.35+.65*math.exp(-max(0,t-21.5)*.6);dg=hip+np.array([sg*(.12+.06*kc)-.16*pend(t)+.13*dr+.10*kc*math.sin(t*5.3+sg),.06*kc+.34*kc*math.sin(t*6.6+sg*1.57),-.88+.17*kc*(.6+.4*math.sin(t*5.7+sg*1.3))]);ft=ft*(1-hf)+dg*hf
+        kc=.62+.38*math.exp(-max(0,t-21.5)*.5);dg=hip+np.array([sg*(.13+.10*kc)-.16*pend(t)+.13*dr+.10*kc*math.sin(t*5.3+sg),.10*kc+.46*kc*math.sin(t*6.6+sg*1.57),-1.02+.30*kc*abs(math.sin((t*6.6+sg*1.57)/2+.8))]);ft=ft*(1-hf)+dg*hf
         P['boot'+s]=Matrix.Translation(ft)@Matrix.Rotation(-.45*hf,4,'X')@Matrix.Rotation(-sg*.12,4,'Z')
         an=ft+np.array([sg*.008,-.077,.19]);h=hip+np.array([sg*.088,0,0]);kn=ik(h,an,.45,.42,(sg*.50,.85,.1))
         D['leg'+s]=LB['leg'+s].at(an,kn,h,t,G,WD,(sg,.2,.1),amp=.0075)
