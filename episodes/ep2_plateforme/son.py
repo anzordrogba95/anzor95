@@ -6,14 +6,14 @@ def rd(f):
     x=wavfile.read(f)[1].astype(float);x=x/32768 if abs(x).max()>4 else x;return x if x.ndim==2 else np.stack([x,x],1)
 S='../sfx/'
 # --- voice : placed phrase by phrase, a little lower and darker than recorded
-x=rd('v2.wav')[:,0]
-K=[(.09,4.40),(5.78,9.6),(10.15,12.1),(12.55,14.3),(14.72,16.9),(17.23,18.0),(18.31,20.35),(20.6,22.5),(22.83,27.75),(28.86,30.75),(31.05,33.5)]
-H=[.05,5.15,9.75,12.35,15.4,19.15,22.95,25.85,28.5,34.3,36.95]
+x=rd('v2.wav')[:,0];Z=len(x)/sr;x=np.concatenate([x,rd('v3.wav')[:,0]])      # v3 : the line about the giant wave, recorded again
+K=[(.09,4.40),(5.78,9.6),(10.15,12.1),(12.55,14.3),(Z+.18,Z+1.15),(Z+1.45,Z+2.62),(Z+2.80,Z+4.25),(17.23,18.0),(18.31,20.35),(20.6,22.5),(22.83,27.75),(28.86,30.75),(31.05,33.5)]
+H=[.05,5.15,9.6,11.95,14.4,15.45,16.72,18.22,22.95,25.85,28.5,34.3,36.95]
 o=np.zeros(n)
 for i,((a,b),h) in enumerate(zip(K,H)):
-    p,q=max(0,int((a-.05)*sr)),int((b+.1)*sr);s=x[p:q].copy();r=np.sqrt((s[np.abs(s)>.008]**2).mean());s*=(.075/r)**.75*(1.5 if i==5 else 1)
+    p,q=max(0,int((a-.05)*sr)),int((b+.1)*sr);s=x[p:q].copy();r=np.sqrt((s[np.abs(s)>.008]**2).mean());s*=(.075/r)**.75*(1.5 if i==7 else 1)
     k=int(.03*sr);s[:k]*=np.linspace(0,1,k);s[-k:]*=np.linspace(1,0,k);j=max(0,int((h-.05)*sr));o[j:j+len(s)]+=s[:n-j]
-    print(i+1,h,round(h+b-a,2),'silence',round((H[i+1] if i<10 else 40.05)-(h+b-a),2))
+    print(i+1,h,round(h+b-a,2),'silence',round((H[i+1] if i<12 else 40.05)-(h+b-a),2))
 o*=.9/np.abs(o).max();wavfile.write('vo.wav',sr,(o*32767).astype('int16'))
 subprocess.check_call('ffmpeg -v error -y -i vo.wav -af rubberband=pitch=.930,acompressor=threshold=-24dB:ratio=3.5:attack=5:release=120:makeup=1,highpass=f=70,equalizer=f=2800:t=q:w=1:g=3 -ar 48000 voc.wav',shell=True)
 v=np.zeros(n);y=rd('voc.wav')[:,0][:n];v[:len(y)]=y;v=v/np.sqrt((v[np.abs(v)>.01]**2).mean())*10**(-9.5/20)
@@ -34,7 +34,7 @@ mer=nm(loop('mer.wav',20),-18)*calm[:,None]
 rng=np.random.default_rng(3);gr=F(rng.normal(size=(n,2)),[28,130],'band');gr=nm(gr,-9)*((R(16.6,20.35)**2.2)*(1-R(20.4,21.2)))[:,None]
 hi=F(rng.normal(size=(n,2)),[500,5000],'band');hi=nm(hi,-14)*((R(17.8,20.4)**3)*(1-R(20.4,20.9)))[:,None]
 b=nm(F(loop(S+'breath.wav',20),120,'high'),-19)*(1-R(19.4,19.6)*(1-R(26.5,28.5)))[:,None]
-bed=(w+c+mer)+gr+hi
+bed=((w+c+mer)+gr+hi)*(1-.58*R(18.9,19.0)*(1-R(20.36,20.44)))[:,None]
 def add(buf,x,a,b_,at,db,fo=.12,p=0,lp=0):
     x=x[int(a*sr):int(b_*sr)].copy();x=F(x,lp,'low') if lp else x;x=x/np.abs(x).max()*10**(db/20)*np.array([1-max(p,0),1+min(p,0)]);k=int(fo*sr);x[-k:]*=np.linspace(1,0,k)[:,None];j=int(.004*sr);x[:j]*=np.linspace(0,1,j)[:,None]
     i=int(at*sr);x=x[:n-i];buf[i:i+len(x)]+=x
@@ -42,13 +42,18 @@ fx=np.zeros((n,2));vg=rd('vague.wav')
 add(fx,vg,5.0,8.2,IMP-.05,-.5,.6);add(fx,vg,1.9,3.0,IMP-.02,-2,.2,.2);add(fx,vg,5.0,7.5,IMP+.10,-6,.6,-.4)
 add(fx,rd(S+'catch.wav'),.5,1.1,IMP+.35,-4);add(fx,rd(S+'grab.wav'),0,.9,19.55,-8,.1,-.3)
 kb=int(.09*sr);tt=np.arange(int(1.1*sr))/sr;boom=np.sin(2*np.pi*(38*tt+30*.12*(1-np.exp(-tt/.12))))*np.exp(-tt*3.6);add(fx,np.stack([boom,boom],1),0,1.1,IMP,-1.5)
-add(fx,rd('../cri_A.mp3.wav'),.20,.80,18.72,-5,.06);add(fx,rd('../cri_A.mp3.wav'),.93,2.02,19.85,-1.5,.25)
+CR=rd('cri2.wav');
+def cri(a,L,at,db,fo):
+    y=F(CR,120,'high')[int(a*sr):int((a+L)*sr)].copy();y/=np.sqrt((y**2).mean());y=np.tanh(y*.55)/.55*10**(db/20);k=int(fo*sr);y[-k:]*=np.linspace(1,0,k)[:,None];j=int(.006*sr);y[:j]*=np.linspace(0,1,j)[:,None];i=int(at*sr);fx[i:i+len(y)]+=y
+cri(.08,.78,18.96,-9.5,.05);cri(.88,2.0,19.72,-6.5,.5)      # panic in two beats : startled shout, then the long scream cut by the water
 o=(bed*(1-.72*env*(1-.4*R(18.,20.)*(1-R(21.9,23.))))[:,None])+b*(1-.75*env)[:,None]+fx
 # under water : everything is muffled, bubbles only
-u=(R(IMP+.18,IMP+.42)*(1-R(OUT-.05,OUT+.10)))[:,None];mu=F(o,420,'low')*1.25
-bub=np.zeros((n,2))
-for q in range(170):
-    a=rng.uniform(IMP+.25,OUT);d=rng.uniform(.03,.10);z=np.arange(int(d*sr))/sr;f0=rng.uniform(160,620);s=np.sin(2*np.pi*(f0*z+f0*2.2*z*z/d))*np.sin(np.pi*z/d)**2*rng.uniform(.02,.12);i=int(a*sr);pp=rng.uniform(.3,1,2);bub[i:i+len(s)]+=s[:,None]*pp
+u=(R(IMP+.18,IMP+.42)*(1-R(OUT-.05,OUT+.10)))[:,None];mu=F(o,420,'low')*.9
+def under(x,a,at,L,db,lp):
+    y=F(x,lp,'low')[int(a*sr):int((a+L)*sr)].copy();y=nm(y,db);k=int(.12*sr);y[:k]*=np.linspace(0,1,k)[:,None];y[-k:]*=np.linspace(1,0,k)[:,None];z=np.zeros((n,2));i=int(at*sr);z[i:i+len(y)]=y;return z
+L=OUT-IMP-.10
+bub=under(rd('sous1.wav'),3.25,IMP+.15,L,-15,2600)+under(rd('sous2.wav'),4.05,IMP+.15,L,-18,1800)      # real water rushing round the ears, no synthetic bubbles
+bub+=under(rd('eau_cri1.wav'),.32,IMP+.33,OUT-IMP-.36,-11.5,1500)                                        # his own scream, smothered by the water
 o=o*(1-u)+mu*u+bub
 # out of the water : coughing, gasping, water pouring off the steel
 tx=F(rd('toux.wav'),110,'high');e=np.sqrt(uf((tx**2).mean(1),int(.30*sr)));tx=tx*(.12/np.maximum(e,.02))[:,None]**.8
