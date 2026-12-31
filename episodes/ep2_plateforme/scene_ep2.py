@@ -275,6 +275,9 @@ def build(sky):
     for n,l in LB.items(): deform(n,l.rest,l.f,l.a,next(v for k,v in MM.items() if n.startswith(k)),l.rest)
     # sea
     GR=mer.grid();P0,A0=mer.sea(GR,0.);SR=np.stack([GR[0],GR[1],0*GR[0]],1);SEA=deform('mer',P0,GR[3],A0,mat('mer',m_sea,rest=1),SR)
+    LC=bpy.data.collections.new('sans_mer');LC.objects.link(SEA);LC.collection_objects[0].light_linking.link_state='EXCLUDE'      # the warm walkway lamps must not paint the foam brown
+    for o in bpy.data.objects:
+        if o.name.startswith('ampl') or (o.type=='LIGHT' and o.data.type=='POINT' and o.data.energy>20000): o.light_linking.receiver_collection=LC
     # rain, bubbles
     def sm(t,b): b.inputs['Base Color'].default_value=C(.8,.88,1.);b.inputs['Emission Color'].default_value=C(.45,.55,.75);b.inputs['Emission Strength'].default_value=.34;b.inputs['Roughness'].default_value=.2
     mr=mat('pluie',sm,False);RN=[];rm=[]
@@ -306,7 +309,7 @@ def build(sky):
         for q in range(n):
             nm='emb_%d'%len(SP)
             def pm(t,b,q=q):
-                tx=t.new('ShaderNodeTexImage',image=PF[q%4]);t.l.new(t.new('ShaderNodeTexCoord').outputs['Generated'],tx.inputs[0]);v=t.new('ShaderNodeValue');v.name='A';d=t.new('ShaderNodeBsdfDiffuse');d.inputs[0].default_value=C(.75,.8,.84);e=t.new('ShaderNodeEmission');e.inputs[0].default_value=C(.10,.125,.15);ad=t.new('ShaderNodeAddShader');t.l.new(d.outputs[0],ad.inputs[0]);t.l.new(e.outputs[0],ad.inputs[1])
+                tx=t.new('ShaderNodeTexImage',image=PF[q%4]);t.l.new(t.new('ShaderNodeTexCoord').outputs['Generated'],tx.inputs[0]);v=t.new('ShaderNodeValue');v.name='A';e=t.new('ShaderNodeEmission');e.inputs[0].default_value=C(.150,.185,.215);ad=t.new('ShaderNodeAddShader');t.l.new(e.outputs[0],ad.inputs[1])
                 tr=t.new('ShaderNodeBsdfTransparent');x=t.new('ShaderNodeMixShader');t.l.new(t.m('MULTIPLY',t.new('ShaderNodeLightPath').outputs['Is Camera Ray'],t.m('MULTIPLY',tx.outputs[0],v.outputs[0])),x.inputs[0]);t.l.new(tr.outputs[0],x.inputs[1]);t.l.new(ad.outputs[0],x.inputs[2]);return x.outputs[0]
             m=mat(nm,pm,False);big=pw>1.1
             SP.append((ob(nm,mk(nm,[[-1,-1,0],[1,-1,0],[1,1,0],[-1,1,0]],np.array([[0,1,2,3]]),None,m)),m,te+rs.uniform(0,.45 if not big else .2),np.array([rs.uniform(1.6,3.2) if not big else rs.uniform(1.4,4.5),rs.uniform(-.2,3.6),rs.uniform(-2.2,-.6) if not big else rs.uniform(-3,1.)]),np.array([rs.uniform(-4.2,-2.6),rs.uniform(-1,0),rs.uniform(2.8,4.6)])*(1 if not big else 1.5),rs.uniform(.5,.9)*pw,rs.uniform(0,6.28),min(pw,1.4)))
