@@ -300,7 +300,7 @@ def build(sky='sky_4096.npy'):
     sc.render.use_motion_blur=True;sc.render.motion_blur_shutter=.5;sc.render.use_persistent_data=True;sc.render.fps=FPS
     sc.view_settings.view_transform='AgX';sc.view_settings.look='AgX - Medium High Contrast';sc.view_settings.exposure=.75
     sc.render.image_settings.file_format='PNG'
-    BR=[.15,2.5,5.2,8.1,11.,13.8,16.3,18.7,21.45,22.35,23.25,24.2,25.3,26.8,28.6,30.0,32.3,34.6,36.9,38.9]
+    BR=[2.23,3.99,5.76,7.41,9.08,10.69,12.3,14.03,16.11,18.01,19.86,22.23,23.99,25.76,27.41,29.08,30.69,32.3,34.03,36.11,38.01,39.86]
     def setkeys(o,Ms):
         o.animation_data_clear()
         for fr,M in Ms:
