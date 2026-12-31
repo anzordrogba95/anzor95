@@ -249,3 +249,25 @@ def bolt(p0,p1,seed,r0):
             for k in rg.choice(np.arange(8,len(P)-8),5 if lv==0 else 2,False):
                 e=P[k]+(np.array(b)-np.array(a))*rg.uniform(.12,.34)+rg.normal(0,1,3)*np.linalg.norm(np.array(b)-np.array(a))*.12;rec(P[k],e,r*.45,lv+1)
     rec(p0,p1,r0,0);return mb.get()
+# ---------- thick ice sheath on the rung that breaks (bar along X through the origin)
+def ice8(n=38):
+    r=np.random.default_rng(12);vx=.0030;lo=np.array([-.215,-.066,-.150]);hi=np.array([.216,.060,.064])
+    ax=[np.arange(l,h,vx) for l,h in zip(lo,hi)];g=np.stack(np.meshgrid(*ax,indexing='ij'),-1);q=g.reshape(-1,3);x,y,z=g[...,0],g[...,1],g[...,2]
+    nn=lambda k,o,c:fbmv(q*k+c,o).reshape(x.shape)
+    st=lambda v:np.clip(v,0,1)**2*(3-2*np.clip(v,0,1))
+    grip=1-st((np.abs(x-.085)-.050)/.022)
+    th=.024+.020*nn(17,2,3.)+.007*nn(60,2,1.);th=np.maximum(th,.010)*(1-grip)+.0095*grip
+    d=np.sqrt((y+.004*(1-grip))**2+((z+.004*(1-grip))*.92)**2)-(.0135+th)
+    for xc in np.r_[r.uniform(-.205,.02,11),r.uniform(.150,.205,4)]:
+        d=smin(d,cap(g,(xc,-.006,-.022),(xc-.012,-.004,-.022-r.uniform(.03,.105)),.0105,.0012),.012)
+    d=np.maximum(d,np.abs(x)-.206)
+    def mesh(f):
+        v,t,_,_=marching_cubes(f.astype(np.float32),0,spacing=(vx,)*3);return v+lo,t[:,::-1]
+    whole=mesh(d);S=[]
+    c=np.stack([r.uniform(-.205,.205,n),r.normal(-.002,.022,n),r.normal(-.012,.030,n)],1)
+    D=np.stack([np.linalg.norm(g-k,axis=-1) for k in c]);so=np.sort(D,0);inner=.0128-np.hypot(y,z)
+    for i in range(n):
+        oth=np.where(D[i]<=so[0]+1e-9,so[1],so[0]);f=np.maximum(np.maximum(d,(D[i]-oth)*.6+.0005),inner)
+        if f.min()>-.001: continue
+        v,t=mesh(f);m=v.mean(0);S.append((v-m,t,m))
+    return whole,S

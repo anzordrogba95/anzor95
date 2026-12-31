@@ -18,14 +18,22 @@ W2=2*math.pi
 RISE=3.6
 MOV={'R':[(None,0),(3.3,4.0,2),(10.9,11.6,4),(15.2,15.9,6),(19.65,20.35,8),(30.55,31.25,8),(34.0,34.7,10),(38.0,38.7,12)],
      'L':[(None,-1),(1.55,2.25,1),(5.1,5.8,3),(13.3,14.0,5),(17.3,18.0,7),(32.2,32.9,9),(35.95,36.6,11)]}
-SLIP=(20.92,21.35);T0S=21.05
+SLIP=(20.92,21.30);T0S=21.05
+CRK=(20.45,20.70,20.92);CATCH=21.48     # cracks, break, lanyard catches the fall
+win=lambda t,a,b,c,d:S(t,a,b)*(1-S(t,c,d))
+hang=lambda t:win(t,21.02,21.45,26.6,28.2)
+pend=lambda t:0. if t<CATCH-.1 else math.exp(-.50*(t-CATCH))*math.sin(2.5*(t-CATCH+.1))*(1-S(t,25.5,27.8))
+def shake(t):
+    a=sum(k*math.exp(-(t-t0)*d) for t0,k,d in((CRK[0],.9,9),(CRK[1],1.5,8),(CRK[2],2.4,5),(CATCH,5.2,2.3)) if t>=t0)
+    return 0. if t>31 else (a+.55*S(t,21.5,21.8))*(1-S(t,27,30))
+jolt=lambda t,s:sum(math.sin((t-20.45)*W2*f+s*2.3+f)*a for f,a in((4.3,.5),(6.7,.4),(9.1,.25)))
 _e=lambda n:.3*n-.12
 EYE=[(0,_e(0))]
 for t0,n in((2.25,1),(4.0,2),(5.8,3),(11.6,4),(14.0,5),(15.9,6),(18.0,7),(20.35,7.35)): EYE+=[(t0-.05,EYE[-1][1]),(t0+.75 if n!=7.35 else 20.85,_e(n))]
-EYE+=[(20.95,_e(7.35)),(21.25,_e(6.55)),(24.5,_e(6.6)),(30.2,_e(6.75)),(31.4,_e(7)),(32.0,_e(8))]
+EYE+=[(21.0,_e(7.33)),(21.50,_e(6.0)),(21.82,_e(6.28)),(22.2,_e(6.08)),(24.6,_e(6.12)),(26.6,_e(6.5)),(30.2,_e(6.75)),(31.4,_e(7)),(32.0,_e(8))]
 for t0,n in((32.9,9),(34.7,10),(36.6,11),(38.7,12)): EYE+=[(t0-.05,EYE[-1][1]),(t0+.75,_e(n))]
 EYE+=[(40,_e(12))]
-LOOK=[(0,(-15,-58,4)),(.8,(-14,-60,2)),(1.75,(-4,16,-2)),(2.8,(3,24,2)),(3.8,(4,20,-3)),(4.7,(0,26,1)),(5.8,(-3,18,2)),(6.7,(0,12,0)),(7.5,(25,8,-4)),(9.4,(29,11,-3)),(10.7,(21,14,-2)),(11.5,(5,20,-2)),(12.8,(0,16,1)),(13.9,(-4,22,2)),(15.7,(4,20,-2)),(16.6,(0,2,0)),(17.9,(-3,16,2)),(19.2,(0,13,0)),(20.25,(4,25,-3)),(20.92,(4,25,-3)),(21.3,(-7,-14,13)),(22.3,(-17,-55,7)),(24.3,(-13,-60,2)),(25.5,(-8,-52,0)),(26.2,(3,-36,-2)),(29.2,(5,-33,2)),(30.2,(2,-4,0)),(31.2,(4,18,-2)),(32.0,(0,13,1)),(32.9,(-20,12,-3)),(33.8,(-22,14,-4)),(34.8,(4,23,2)),(35.7,(0,16,0)),(36.8,(-3,24,2)),(37.5,(11,30,4)),(38.0,(10,30,3)),(38.7,(2,16,-1)),(39.55,(-14,-55,4)),(40,(-15,-58,4))]
+LOOK=[(0,(-15,-58,4)),(.8,(-14,-60,2)),(1.75,(-4,16,-2)),(2.8,(3,24,2)),(3.8,(4,20,-3)),(4.7,(0,26,1)),(5.8,(-3,18,2)),(6.7,(0,12,0)),(7.5,(25,8,-4)),(9.4,(29,11,-3)),(10.7,(21,14,-2)),(11.5,(5,20,-2)),(12.8,(0,16,1)),(13.9,(-4,22,2)),(15.7,(4,20,-2)),(16.6,(0,2,0)),(17.9,(-3,16,2)),(19.2,(0,13,0)),(20.25,(4,25,-3)),(21.0,(6,26,-4)),(21.45,(0,10,12)),(21.80,(-5,0,16)),(22.6,(-17,-55,7)),(24.3,(-13,-60,2)),(25.5,(-8,-52,0)),(26.2,(3,-36,-2)),(29.9,(5,-34,2)),(30.75,(2,-2,0)),(31.4,(4,18,-2)),(32.0,(0,13,1)),(32.9,(-20,12,-3)),(33.8,(-22,14,-4)),(34.8,(4,23,2)),(35.7,(0,16,0)),(36.8,(-3,24,2)),(37.5,(11,30,4)),(38.0,(10,30,3)),(38.7,(2,16,-1)),(39.55,(-14,-55,4)),(40,(-15,-58,4))]
 def noise(t,s): return sum(math.sin(t*W2*f+s*7.1+f*9)*a for f,a in((.275,.5),(.625,.28),(1.325,.14),(2.4,.07)))
 def buzz(t,s): return sum(math.sin(t*W2*f+s*5.3+f*3)*a for f,a in((3.7,.45),(5.3,.35),(7.6,.25),(9.9,.15)))
 w1,w2_=W2*.3,W2*.85
@@ -35,10 +43,11 @@ def eye(t):
     z=float(track(t,[(a,[b]) for a,b in EYE])[0]);G=gust(t)
     sway=.03*math.sin(z*W2/1.2+.6);sh=math.exp(-max(0,t-T0S)*1.6)*(t>T0S)
     dn=S(-float(track(t,LOOK)[1]),20,55)
-    return np.array([sway+.007*noise(t,1)-.07*sh*math.sin((t-T0S)*7)-.020*(G-1)+.0022*G*buzz(t,1),-.52+.008*noise(t,2)+.02*sh-.06*dn+.0016*G*buzz(t,2),z+.007*noise(t,3)+.0022*G*buzz(t,3)])
+    return np.array([sway-.09*pend(t)+.004*shake(t)*jolt(t,1)+.007*noise(t,1)-.07*sh*math.sin((t-T0S)*7)-.020*(G-1)+.0022*G*buzz(t,1),-.52+.008*noise(t,2)+.02*sh-.06*dn+.0016*G*buzz(t,2),z+.007*noise(t,3)+.0022*G*buzz(t,3)+.004*shake(t)*jolt(t,3)])
 def cam(t):
     y,p,r=track(t,LOOK);sh=1+2.6*math.exp(-abs(t-T0S-.1)*2.0);G=gust(t);b=.40*G**1.4
     y+=1.0*noise(t,4)*sh+b*buzz(t,4)-1.3*(G-1);p+=.8*noise(t,5)*sh+b*buzz(t,5);r+=.9*noise(t,6)*sh+1.2*b*buzz(t,6)+1.9*(G-1)
+    q=shake(t);y+=.85*q*jolt(t,4)+7*pend(t);p+=.75*q*jolt(t,5);r+=1.15*q*jolt(t,6)+11*pend(t)
     return Matrix.Translation(eye(t))@(Matrix.Rotation(math.radians(-y),4,'Z')@Matrix.Rotation(math.radians(90+p),4,'X')@Matrix.Rotation(math.radians(r),4,'Z'))
 HX={'R':.085,'L':-.085}
 def handpose(t,s):
@@ -49,8 +58,9 @@ def handpose(t,s):
         pos=pos+(tgt-pos)*u+np.array([.05*(1 if s=='R' else -1),-.12,.05])*arc
         curl=1-S(t,a-.05,a+.14)+S(t,b-.13,b+.03)
         if s=='R' and k==8 and a<25 and t>SLIP[0]:
-            e=eye(t);u=S(t,*SLIP);w=S(t,22.2,23.0)*(1-S(t,30.0,30.5));q=S(t,25.4,26.3)*(1-S(t,29.4,30.2))
+            e=eye(t);u=S(t,*SLIP);w=S(t,22.2,23.0)*(1-S(t,30.0,30.5));q=S(t,25.4,26.3)*(1-S(t,30.0,30.5))
             fl=np.array([e[0]+.25+.03*noise(t,8),-.15+.03*noise(t,9),e[2]-.14-.10*w+.03*noise(t,7)])
+            rc=1-S(t,21.45,22.2);fl=fl*(1-rc)+np.array([.10+.02*jolt(t,2),-.24,e[2]+.30])*rc     # still reaching for the rung while falling
             fl=fl*(1-q)+np.array([.21,-.10,e[2]-.30])*q      # holds the lanyard side rail
             pos=pos+(fl-pos)*u;curl=1-.75*S(t,SLIP[0],SLIP[0]+.15)+.35*S(t,22.4,23.0)+.35*q
     return pos,min(max(curl,0),1)
@@ -63,6 +73,7 @@ WINDV=np.array([-9.04,2.56,-1.59]);WIND2=np.array([-4.48,1.2,-1.19]);WD=WINDV/np
 HOOKS=[(0,1),(1,0)]
 def hookz(t,i,e):
     """rung index of hook i : climbs two rungs at a time, only while the climber looks up"""
+    if 20.6<t<32.1: e=max(e,_e(7.6))          # hooks stay clipped during the fall
     n=(e+.12)/.3;u=(n-1.6-i)/2;k=math.floor(u);return .3*(2*(k+S(u-k,.55,1.))+i)
 LB={}
 def pose(t):
@@ -74,7 +85,7 @@ def pose(t):
 def _pose(t):
     P={};D={};e=eye(t);P['cam']=cam(t);mesh={};G=gust(t);dn=S(-float(track(t,LOOK)[1]),20,55)
     for s,sg in(('R',1),('L',-1)):
-        p,c=handpose(t,s);sh=np.array([e[0]*.7+sg*.25,-.66-.10*dn,e[2]-.40+.20*dn]);ci=int(round(c*(NC-1)));mesh[s]=ci
+        p,c=handpose(t,s);hg=hang(t) if s=='L' else 0.;sh=np.array([e[0]*.7+sg*.25+.05*hg,-.66-.10*dn*(1-hg)+.10*hg,e[2]-.40+.20*dn*(1-hg)+.25*hg]);ci=int(round(c*(NC-1)));mesh[s]=ci
         W,B=HINFO[s][ci];el=ik(sh,p+np.array([0,-.09,-.10]),.33,.33,(sg*.9,-.15,-.75))
         v=el-p;ang=math.atan2(v[2],v[1]);b0=math.atan2(B[2],B[1]);ro=(ang-b0+math.pi)%(2*math.pi)-math.pi;ro=max(-.6,min(.9,ro))
         yw=max(-.5,min(.5,math.atan2(v[0],max(.05,math.hypot(v[1],v[2])))))*(.45+.4*(1-c))
@@ -82,16 +93,17 @@ def _pose(t):
         P['hand'+s]=M;w=np.array(M@Vector((np.array(W)*.25+np.array(B)*.75)));ax=np.array(M@Vector(np.array(B)*1.0))-w
         el=ik(sh,w,.33,.31,(sg*.9,-.15,-.75));D['arm'+s]=LB['arm'+s].at(w,el,sh,t,G,WD,(sg*.9,.3,.1))
         d=(el-w)/np.linalg.norm(el-w);D['tail'+s]=LB['tail'+s].at(w+d*.055+WD*.045,t,G,WD);D['tb'+s]=LB['tb'+s].at(w+d*.21+WD*.052,t+.37,G,WD)
-    hip=np.array([e[0]*.5,-.53,e[2]-.86]);fz=e[2]-1.62
+    hip=np.array([e[0]*.5,-.53,e[2]-.86]);hf=win(t,21.02,21.35,26.4,28.0);fz=(max(e[2],_e(7.35)) if 20.9<t<31.9 else e[2])-1.62
     for s,sg,ph in(('R',1,0),('L',-1,.5)):
         u=fz/.6+ph;k=math.floor(u);fr=S(u-k,.55,1.);zf=round((k-ph)*2)*.3+.6*fr+.015;ft=np.array([sg*.095,-.04-.10*math.sin(math.pi*fr),zf])
-        P['boot'+s]=Matrix.Translation(ft)@Matrix.Rotation(-sg*.12,4,'Z')
+        kc=.35+.65*math.exp(-max(0,t-21.5)*.6);dg=hip+np.array([sg*.12-.16*pend(t)+.05*kc*math.sin(t*5.3+sg),-.02+.17*kc*math.sin(t*6.1+sg*1.5),-.88+.07*kc*math.sin(t*4.7+sg)]);ft=ft*(1-hf)+dg*hf
+        P['boot'+s]=Matrix.Translation(ft)@Matrix.Rotation(-.45*hf,4,'X')@Matrix.Rotation(-sg*.12,4,'Z')
         an=ft+np.array([sg*.008,-.077,.19]);h=hip+np.array([sg*.088,0,0]);kn=ik(h,an,.45,.42,(sg*.50,.85,.1))
         D['leg'+s]=LB['leg'+s].at(an,kn,h,t,G,WD,(sg,.2,.1),amp=.0075)
     D['torso']=LB['torso'].at(hip+np.array([0,.0,-.07]),(e[0]*.6,-.70,e[2]-.58),(e[0]*.7,-.98,e[2]-.28),t,G,WD,(1,0,0),amp=.012)
     for q,(i,_) in enumerate(HOOKS):
         z=hookz(t,i,e[2]);x=(-.045,.150)[q];P['hook%d'%q]=Matrix.Translation((x,0,z))@Matrix.Rotation(.10*noise(t,20+q),4,'X')
-        a=P['hook%d'%q]@Vector((0,-.026,-.139));b=hip+np.array([(-.03,.03)[q],.145,.17]);D['rope%d'%q]=LB['rope%d'%q].at(a,b,t,G,WD,.13-.05*q,q*2.)
+        a=P['hook%d'%q]@Vector((0,-.026,-.139));b=hip+np.array([(-.03,.03)[q],.145,.17]);D['rope%d'%q]=LB['rope%d'%q].at(a,b,t,G,WD,(.13-.05*q)*(1-.75*hf),q*2.)
     for k in range(3): D['tape%d'%k]=LB['tape%d'%k].at((-.235,-.02,1.02+3.6*(k-1)),t+.13,G,WD)
     return P,mesh,D
 _F=dict(a=[(1.95,.9,.09),(2.2,.5,.2),(9.2,.5,.12),(12.1,.7,.1),(12.35,.4,.2),(18.2,.8,.09),(18.4,.4,.2),(30.7,.6,.1),(33.42,1.5,.07),(33.62,.7,.06),(33.86,1.3,.09),(34.1,.5,.3)],
@@ -264,9 +276,21 @@ def build(sky='sky_4096.npy'):
         for j in(-1,0,1):
             for k in(-1,0,1):
                     for q in(0,1): SN.append((ob('s',SL[q]),np.array([i,j,k]),q))
+    # ice sheath on rung 8 : whole -> cracked -> shattered
+    def m_i(t,b):
+        n=t.noise(16,6,.62);k=t.step(n,.36,.68);t.l.new(t.mix(k,C(.40,.50,.62),C(.74,.80,.87)),b.inputs['Base Color']);t.set(b,'Roughness',t.m('ADD',.10,t.m('MULTIPLY',k,.45)))
+        t.set(b,'Transmission Weight',t.m('MULTIPLY',t.m('SUBTRACT',1.,k),.45));b.inputs['IOR'].default_value=1.31
+        t.l.new(t.bump(t.m('ADD',t.noise(90,5,.7),t.m('MULTIPLY',t.noise(300,3,.6),.35)),.5,.004),b.inputs['Normal'])
+    mi8=mat('ice8',m_i);(iv,if_),sh_=geo.ice8();im8=mk('ice8',iv,if_,None,mi8);IC=[(ob('ice8',im8,Matrix.Translation((0,0,2.4))),1),(ob('ice8b',im8,Matrix.Translation((0,0,6.0))),0)]
+    IS=[];ri=np.random.default_rng(5)
+    for v_,f_,m_ in sh_:
+        me=mk('shard',v_,f_,None,mi8,False);stuck=m_[0]<-.075 or (m_[0]<-.02 and ri.random()<.4) or m_[0]>.19
+        if stuck: IC.append((ob('left',me,Matrix.Translation(np.array([0,0,-1.2])+m_)),0))
+        IS.append((ob('shard',me),m_,stuck,np.array([(m_[0]-.085)*7+ri.normal(-.2,.35),ri.normal(-1.25,.45),ri.normal(.55,.5)]),ri.normal(0,8,3)))
+    for o,k in IC: o['z0']=o.location[2]
     # ice chips
     CH=[];r=np.random.default_rng(7);mi=tw.materials[0]
-    ev=[(b,s,k,12) for s in'RL' for a,b,k in MOV[s][1:]]+[(20.93,'R',8,70)]
+    ev=[(b,s,k,12) for s in'RL' for a,b,k in MOV[s][1:]]+[(CRK[0],'R',8,14),(CRK[1],'R',8,26),(20.93,'R',8,130)]
     q=0
     for te,s,k,n in ev:
         for i in range(n):
@@ -274,6 +298,9 @@ def build(sky='sky_4096.npy'):
             f=np.array([[0,1,3,2],[4,6,7,5],[0,4,5,1],[2,3,7,6],[0,2,6,4],[1,5,7,3]])
             o=ob('chip',mk('chip',u,f,np.tile([1.5,0.],(8,1)),mi,False))
             CH.append((o,te,np.array([HX[s]+r.normal(0,.05),r.normal(0,.02),.3*k+r.uniform(-.02,.02)]),np.array([r.normal(-.9,.5),r.normal(-.45,.35),r.normal(.35,.5)]),r.normal(0,9,3)));q+=1
+    for i in range(90):       # lumps torn off, falling into the void under the boots
+        u=np.array([[x,y,z] for x in(-1,1) for y in(-1,1) for z in(-1,1)])*r.uniform(.5,1.2,(8,3))*r.uniform(.005,.022)
+        o=ob('chip',mk('chip',u,f,np.tile([1.5,0.],(8,1)),mi,False));CH.append((o,r.uniform(21.9,23.7),np.array([r.normal(.12,.22),r.normal(-.30,.16),1.75]),np.array([r.normal(0,.3),r.normal(0,.2),-1.5]),r.normal(0,7,3)))
     # camera + headlamp
     cd=bpy.data.cameras.new('cam');cd.sensor_fit='VERTICAL';cd.sensor_height=24;cd.lens=12/math.tan(math.radians(94)/2);cd.clip_start=.02;co=ob('cam',cd);sc.camera=co;O['cam']=co
     cd.dof.use_dof=True;cd.dof.focus_distance=.66;cd.dof.aperture_fstop=14
@@ -332,6 +359,15 @@ def build(sky='sky_4096.npy'):
             if not o.hide_render:
                 g=lambda d:Matrix.Translation(up+p+v*d+np.array([-3.2,.9,-9.8])*d*d/2)@Euler(w*d).to_matrix().to_4x4()
                 setkeys(o,[(x,g(max(dt+(x-f)/FPS,0))) for x in fs])
+        sc.render.motion_blur_shutter=.5-.27*win(t,20.3,20.5,22.0,22.6)     # crisper while everything breaks
+        for o,k in IC: o.hide_render=bool(k and t>=CRK[0]);o.location[2]=o['z0']+up[2]
+        for o,m_,stuck,v,w in IS:
+            o.hide_render=t<CRK[0] or (not stuck and t>CRK[2]+1.2)
+            if o.hide_render: continue
+            op=.0010+.0022*(t>=CRK[1]);d0=np.array([(m_[0]-.085)*.10,m_[1]*.6,m_[2]*.6]);d0=m_+d0/(np.linalg.norm(d0)+.004)*op
+            def sg_(d):
+                d=0 if stuck else max(d,0);return Matrix.Translation(up+np.array([0,0,2.4])+d0+v*d+np.array([-3.2,.9,-9.8])*d*d/2)@Euler(w*d).to_matrix().to_4x4()
+            setkeys(o,[(x,sg_(t-CRK[2]+(x-f)/FPS)) for x in fs])
         for o,(ta,tb),p0 in BO: o.hide_render=not(ta<=t<=tb);o.location=(0,0,e[2]+up[2]-0.)
         for o,m in PO: o.hide_render=True
         for q,t0 in enumerate(BR):
