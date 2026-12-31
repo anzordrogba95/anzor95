@@ -85,13 +85,13 @@ def pose(t):
 def _pose(t):
     P={};D={};e=eye(t);P['cam']=cam(t);mesh={};G=gust(t);dn=S(-float(track(t,LOOK)[1]),20,55)
     for s,sg in(('R',1),('L',-1)):
-        p,c=handpose(t,s);hg=hang(t) if s=='L' else 0.;sh=np.array([e[0]*.7+sg*.25+.05*hg,-.66-.10*dn*(1-hg)+.10*hg,e[2]-.40+.20*dn*(1-hg)+.25*hg]);ci=int(round(c*(NC-1)));mesh[s]=ci
-        W,B=HINFO[s][ci];el=ik(sh,p+np.array([0,-.09,-.10]),.33,.33,(sg*.9,-.15,-.75))
+        p,c=handpose(t,s);hg=hang(t) if s=='L' else 0.;sh=np.array([e[0]*.7+sg*.25-.07*hg,-.66-.10*dn*(1-hg)+.10*hg,e[2]-.40+.20*dn*(1-hg)+.25*hg]);ci=int(round(c*(NC-1)));mesh[s]=ci
+        pl=(sg*(.9+.9*hg),-.15-.35*hg,-.75+.65*hg);W,B=HINFO[s][ci];el=ik(sh,p+np.array([0,-.09,-.10]),.33,.33,pl)
         v=el-p;ang=math.atan2(v[2],v[1]);b0=math.atan2(B[2],B[1]);ro=(ang-b0+math.pi)%(2*math.pi)-math.pi;ro=max(-.6,min(.9,ro))
         yw=max(-.5,min(.5,math.atan2(v[0],max(.05,math.hypot(v[1],v[2])))))*(.45+.4*(1-c))
         M=Matrix.Translation(p)@Matrix.Rotation(ro,4,'X')@Matrix.Rotation(yw,4,Vector((0,math.sin(1.15),-math.cos(1.15))))
         P['hand'+s]=M;w=np.array(M@Vector((np.array(W)*.25+np.array(B)*.75)));ax=np.array(M@Vector(np.array(B)*1.0))-w
-        el=ik(sh,w,.33,.31,(sg*.9,-.15,-.75));D['arm'+s]=LB['arm'+s].at(w,el,sh,t,G,WD,(sg*.9,.3,.1))
+        el=ik(sh,w,.33,.31,pl);D['arm'+s]=LB['arm'+s].at(w,el,sh,t,G,WD,(sg*.9,.3,.1))
         d=(el-w)/np.linalg.norm(el-w);D['tail'+s]=LB['tail'+s].at(w+d*.055+WD*.045,t,G,WD);D['tb'+s]=LB['tb'+s].at(w+d*.21+WD*.052,t+.37,G,WD)
     hip=np.array([e[0]*.5,-.53,e[2]-.86]);hf=win(t,21.02,21.35,26.4,28.0);fz=(max(e[2],_e(7.35)) if 20.9<t<31.9 else e[2])-1.62
     for s,sg,ph in(('R',1,0),('L',-1,.5)):
@@ -300,7 +300,8 @@ def build(sky='sky_4096.npy'):
             CH.append((o,te,np.array([HX[s]+r.normal(0,.05),r.normal(0,.02),.3*k+r.uniform(-.02,.02)]),np.array([r.normal(-.9,.5),r.normal(-.45,.35),r.normal(.35,.5)]),r.normal(0,9,3)));q+=1
     for i in range(90):       # lumps torn off, falling into the void under the boots
         u=np.array([[x,y,z] for x in(-1,1) for y in(-1,1) for z in(-1,1)])*r.uniform(.5,1.2,(8,3))*r.uniform(.005,.022)
-        o=ob('chip',mk('chip',u,f,np.tile([1.5,0.],(8,1)),mi,False));CH.append((o,r.uniform(21.9,23.7),np.array([r.normal(.12,.22),r.normal(-.30,.16),1.75]),np.array([r.normal(0,.3),r.normal(0,.2),-1.5]),r.normal(0,7,3)))
+        v_,f_,_m=sh_[i%len(sh_)];v_=v_*(np.ptp(u,0).max()/max(np.ptp(v_,0).max(),1e-4))
+        o=ob('chip',mk('chip',v_,f_,None,mi8,False));CH.append((o,r.uniform(21.9,23.7),np.array([r.normal(.12,.22),r.normal(-.30,.16),1.75]),np.array([r.normal(0,.3),r.normal(0,.2),-1.5]),r.normal(0,7,3)))
     # camera + headlamp
     cd=bpy.data.cameras.new('cam');cd.sensor_fit='VERTICAL';cd.sensor_height=24;cd.lens=12/math.tan(math.radians(94)/2);cd.clip_start=.02;co=ob('cam',cd);sc.camera=co;O['cam']=co
     cd.dof.use_dof=True;cd.dof.focus_distance=.66;cd.dof.aperture_fstop=14
