@@ -23,17 +23,18 @@ CRK=(20.45,20.70,20.92);CATCH=21.48     # cracks, break, lanyard catches the fal
 win=lambda t,a,b,c,d:S(t,a,b)*(1-S(t,c,d))
 hang=lambda t:win(t,21.02,21.45,26.6,28.2)
 pend=lambda t:0. if t<CATCH-.1 else math.exp(-.50*(t-CATCH))*math.sin(2.5*(t-CATCH+.1))*(1-S(t,25.5,27.8))
+door=lambda t:0. if t<21.0 else 1.25*math.exp(-.42*(t-21.0))*math.sin(2.05*(t-21.0))*S(t,21.0,21.5)*(1-S(t,26.0,28.2))
 def shake(t):
-    a=sum(k*math.exp(-(t-t0)*d) for t0,k,d in((CRK[0],.9,9),(CRK[1],1.5,8),(CRK[2],2.4,5),(CATCH,5.2,2.3)) if t>=t0)
-    return 0. if t>31 else (a+.55*S(t,21.5,21.8))*(1-S(t,27,30))
+    a=sum(k*math.exp(-(t-t0)*d) for t0,k,d in((CRK[0],1.7,8),(CRK[1],2.8,7),(CRK[2],4.2,4),(CATCH,7.6,1.9),(22.25,3.2,2.4)) if t>=t0)
+    return 0. if t>31 else (a+.85*S(t,21.5,21.8))*(1-S(t,27,30))
 jolt=lambda t,s:sum(math.sin((t-20.45)*W2*f+s*2.3+f)*a for f,a in((4.3,.5),(6.7,.4),(9.1,.25)))
 _e=lambda n:.3*n-.12
 EYE=[(0,_e(0))]
 for t0,n in((2.25,1),(4.0,2),(5.8,3),(11.6,4),(14.0,5),(15.9,6),(18.0,7),(20.35,7.35)): EYE+=[(t0-.05,EYE[-1][1]),(t0+.75 if n!=7.35 else 20.85,_e(n))]
-EYE+=[(21.0,_e(7.33)),(21.50,_e(6.0)),(21.82,_e(6.28)),(22.2,_e(6.08)),(24.6,_e(6.12)),(26.6,_e(6.5)),(30.2,_e(6.75)),(31.4,_e(7)),(32.0,_e(8))]
+EYE+=[(21.0,_e(7.33)),(21.48,_e(5.85)),(21.84,_e(6.32)),(22.24,_e(5.95)),(22.65,_e(6.16)),(24.6,_e(6.12)),(26.6,_e(6.5)),(30.2,_e(6.75)),(31.4,_e(7)),(32.0,_e(8))]
 for t0,n in((32.9,9),(34.7,10),(36.6,11),(38.7,12)): EYE+=[(t0-.05,EYE[-1][1]),(t0+.75,_e(n))]
 EYE+=[(40,_e(12))]
-LOOK=[(0,(-15,-58,4)),(.8,(-14,-60,2)),(1.75,(-4,16,-2)),(2.8,(3,24,2)),(3.8,(4,20,-3)),(4.7,(0,26,1)),(5.8,(-3,18,2)),(6.7,(0,12,0)),(7.5,(25,8,-4)),(9.4,(29,11,-3)),(10.7,(21,14,-2)),(11.5,(5,20,-2)),(12.8,(0,16,1)),(13.9,(-4,22,2)),(15.7,(4,20,-2)),(16.6,(0,2,0)),(17.9,(-3,16,2)),(19.2,(0,13,0)),(20.25,(4,25,-3)),(21.0,(6,26,-4)),(21.45,(0,10,12)),(21.80,(-5,0,16)),(22.6,(-17,-55,7)),(24.3,(-13,-60,2)),(25.5,(-8,-52,0)),(26.2,(3,-36,-2)),(29.9,(5,-34,2)),(30.75,(2,-2,0)),(31.4,(4,18,-2)),(32.0,(0,13,1)),(32.9,(-20,12,-3)),(33.8,(-22,14,-4)),(34.8,(4,23,2)),(35.7,(0,16,0)),(36.8,(-3,24,2)),(37.5,(11,30,4)),(38.0,(10,30,3)),(38.7,(2,16,-1)),(39.55,(-14,-55,4)),(40,(-15,-58,4))]
+LOOK=[(0,(-15,-58,4)),(.8,(-14,-60,2)),(1.75,(-4,16,-2)),(2.8,(3,24,2)),(3.8,(4,20,-3)),(4.7,(0,26,1)),(5.8,(-3,18,2)),(6.7,(0,12,0)),(7.5,(25,8,-4)),(9.4,(29,11,-3)),(10.7,(21,14,-2)),(11.5,(5,20,-2)),(12.8,(0,16,1)),(13.9,(-4,22,2)),(15.7,(4,20,-2)),(16.6,(0,2,0)),(17.9,(-3,16,2)),(19.2,(0,13,0)),(20.25,(4,25,-3)),(20.95,(6,26,-4)),(21.12,(7,33,-9)),(21.48,(0,2,16)),(21.80,(-6,12,12)),(22.75,(-17,-55,7)),(24.3,(-13,-60,2)),(25.5,(-8,-52,0)),(26.2,(3,-36,-2)),(29.9,(5,-34,2)),(30.75,(2,-2,0)),(31.4,(4,18,-2)),(32.0,(0,13,1)),(32.9,(-20,12,-3)),(33.8,(-22,14,-4)),(34.8,(4,23,2)),(35.7,(0,16,0)),(36.8,(-3,24,2)),(37.5,(11,30,4)),(38.0,(10,30,3)),(38.7,(2,16,-1)),(39.55,(-14,-55,4)),(40,(-15,-58,4))]
 def noise(t,s): return sum(math.sin(t*W2*f+s*7.1+f*9)*a for f,a in((.275,.5),(.625,.28),(1.325,.14),(2.4,.07)))
 def buzz(t,s): return sum(math.sin(t*W2*f+s*5.3+f*3)*a for f,a in((3.7,.45),(5.3,.35),(7.6,.25),(9.9,.15)))
 w1,w2_=W2*.3,W2*.85
@@ -43,11 +44,11 @@ def eye(t):
     z=float(track(t,[(a,[b]) for a,b in EYE])[0]);G=gust(t)
     sway=.03*math.sin(z*W2/1.2+.6);sh=math.exp(-max(0,t-T0S)*1.6)*(t>T0S)
     dn=S(-float(track(t,LOOK)[1]),20,55)
-    return np.array([sway-.09*pend(t)+.004*shake(t)*jolt(t,1)+.007*noise(t,1)-.07*sh*math.sin((t-T0S)*7)-.020*(G-1)+.0022*G*buzz(t,1),-.52+.008*noise(t,2)+.02*sh-.06*dn+.0016*G*buzz(t,2),z+.007*noise(t,3)+.0022*G*buzz(t,3)+.004*shake(t)*jolt(t,3)])
+    return np.array([sway-.09*pend(t)+.20*door(t)+.005*shake(t)*jolt(t,1)+.007*noise(t,1)-.07*sh*math.sin((t-T0S)*7)-.020*(G-1)+.0022*G*buzz(t,1),-.52-.085*max(door(t),0)+.004*shake(t)*jolt(t,7)+.008*noise(t,2)+.02*sh-.06*dn+.0016*G*buzz(t,2),z+.007*noise(t,3)+.0022*G*buzz(t,3)+.006*shake(t)*jolt(t,3)])
 def cam(t):
     y,p,r=track(t,LOOK);sh=1+2.6*math.exp(-abs(t-T0S-.1)*2.0);G=gust(t);b=.40*G**1.4
     y+=1.0*noise(t,4)*sh+b*buzz(t,4)-1.3*(G-1);p+=.8*noise(t,5)*sh+b*buzz(t,5);r+=.9*noise(t,6)*sh+1.2*b*buzz(t,6)+1.9*(G-1)
-    q=shake(t);y+=.85*q*jolt(t,4)+7*pend(t);p+=.75*q*jolt(t,5);r+=1.15*q*jolt(t,6)+11*pend(t)
+    q=shake(t);y+=.85*q*jolt(t,4)+7*pend(t)+24*door(t);p+=.75*q*jolt(t,5);r+=1.15*q*jolt(t,6)+14*pend(t)+7*door(t)
     return Matrix.Translation(eye(t))@(Matrix.Rotation(math.radians(-y),4,'Z')@Matrix.Rotation(math.radians(90+p),4,'X')@Matrix.Rotation(math.radians(r),4,'Z'))
 HX={'R':.085,'L':-.085}
 def handpose(t,s):
@@ -60,7 +61,7 @@ def handpose(t,s):
         if s=='R' and k==8 and a<25 and t>SLIP[0]:
             e=eye(t);u=S(t,*SLIP);w=S(t,22.2,23.0)*(1-S(t,30.0,30.5));q=S(t,25.4,26.3)*(1-S(t,30.0,30.5))
             fl=np.array([e[0]+.25+.03*noise(t,8),-.15+.03*noise(t,9),e[2]-.14-.10*w+.03*noise(t,7)])
-            rc=1-S(t,21.45,22.2);fl=fl*(1-rc)+np.array([.10+.02*jolt(t,2),-.24,e[2]+.30])*rc     # still reaching for the rung while falling
+            rc=1-S(t,21.45,22.2);fl=fl*(1-rc)+np.array([max(.10,e[0]+.21)+.02*jolt(t,2),-.20,e[2]+.30])*rc;fk=math.exp(-max(0,t-21.7)*.8)*S(t,21.4,21.7);fl=fl+np.array([.10*math.sin(t*8.2),.07*math.cos(t*7.1),.15*math.cos(t*8.2)])*fk     # still reaching for the rung while falling
             fl=fl*(1-q)+np.array([.21,-.10,e[2]-.30])*q      # holds the lanyard side rail
             pos=pos+(fl-pos)*u;curl=1-.75*S(t,SLIP[0],SLIP[0]+.15)+.35*S(t,22.4,23.0)+.35*q
     return pos,min(max(curl,0),1)
@@ -85,7 +86,7 @@ def pose(t):
 def _pose(t):
     P={};D={};e=eye(t);P['cam']=cam(t);mesh={};G=gust(t);dn=S(-float(track(t,LOOK)[1]),20,55)
     for s,sg in(('R',1),('L',-1)):
-        p,c=handpose(t,s);hg=hang(t) if s=='L' else 0.;sh=np.array([e[0]*.7+sg*.25-.07*hg,-.66-.10*dn*(1-hg)+.10*hg,e[2]-.40+.20*dn*(1-hg)+.25*hg]);ci=int(round(c*(NC-1)));mesh[s]=ci
+        p,c=handpose(t,s);hg=hang(t) if s=='L' else 0.;sh=np.array([e[0]*.7+sg*.25-.07*hg,-.66-.10*dn*(1-hg)+.10*hg+(min(0,e[1]+.52) if s=='R' else 0),e[2]-.40+.20*dn*(1-hg)+.25*hg]);ci=int(round(c*(NC-1)));mesh[s]=ci
         pl=(sg*(.9+.9*hg),-.15-.35*hg,-.75+.65*hg);W,B=HINFO[s][ci];el=ik(sh,p+np.array([0,-.09,-.10]),.33,.33,pl)
         v=el-p;ang=math.atan2(v[2],v[1]);b0=math.atan2(B[2],B[1]);ro=(ang-b0+math.pi)%(2*math.pi)-math.pi;ro=max(-.6,min(.9,ro))
         yw=max(-.5,min(.5,math.atan2(v[0],max(.05,math.hypot(v[1],v[2])))))*(.45+.4*(1-c))
@@ -93,10 +94,10 @@ def _pose(t):
         P['hand'+s]=M;w=np.array(M@Vector((np.array(W)*.25+np.array(B)*.75)));ax=np.array(M@Vector(np.array(B)*1.0))-w
         el=ik(sh,w,.33,.31,pl);D['arm'+s]=LB['arm'+s].at(w,el,sh,t,G,WD,(sg*.9,.3,.1))
         d=(el-w)/np.linalg.norm(el-w);D['tail'+s]=LB['tail'+s].at(w+d*.055+WD*.045,t,G,WD);D['tb'+s]=LB['tb'+s].at(w+d*.21+WD*.052,t+.37,G,WD)
-    hip=np.array([e[0]*.5,-.53,e[2]-.86]);hf=win(t,21.02,21.35,26.4,28.0);fz=(max(e[2],_e(7.35)) if 20.9<t<31.9 else e[2])-1.62
+    dr=door(t);kq=0. if t<21.02 else math.exp(-max(0,t-21.5)*.42)*win(t,21.02,21.3,26.0,28.0);hip=np.array([e[0]*.5+.20*dr+.05*kq*math.sin(t*4.9),-.53-.10*max(dr,0)+.05*kq*math.sin(t*4.1+1),e[2]-.86+.03*kq*math.sin(t*6.3)]);hf=win(t,21.02,21.35,26.4,28.0);fz=(max(e[2],_e(7.35)) if 20.9<t<31.9 else e[2])-1.62
     for s,sg,ph in(('R',1,0),('L',-1,.5)):
         u=fz/.6+ph;k=math.floor(u);fr=S(u-k,.55,1.);zf=round((k-ph)*2)*.3+.6*fr+.015;ft=np.array([sg*.095,-.04-.10*math.sin(math.pi*fr),zf])
-        kc=.35+.65*math.exp(-max(0,t-21.5)*.6);dg=hip+np.array([sg*.12-.16*pend(t)+.05*kc*math.sin(t*5.3+sg),-.02+.17*kc*math.sin(t*6.1+sg*1.5),-.88+.07*kc*math.sin(t*4.7+sg)]);ft=ft*(1-hf)+dg*hf
+        kc=.35+.65*math.exp(-max(0,t-21.5)*.6);dg=hip+np.array([sg*(.12+.06*kc)-.16*pend(t)+.13*dr+.10*kc*math.sin(t*5.3+sg),.06*kc+.34*kc*math.sin(t*6.6+sg*1.57),-.88+.17*kc*(.6+.4*math.sin(t*5.7+sg*1.3))]);ft=ft*(1-hf)+dg*hf
         P['boot'+s]=Matrix.Translation(ft)@Matrix.Rotation(-.45*hf,4,'X')@Matrix.Rotation(-sg*.12,4,'Z')
         an=ft+np.array([sg*.008,-.077,.19]);h=hip+np.array([sg*.088,0,0]);kn=ik(h,an,.45,.42,(sg*.50,.85,.1))
         D['leg'+s]=LB['leg'+s].at(an,kn,h,t,G,WD,(sg,.2,.1),amp=.0075)
