@@ -78,7 +78,9 @@ def pose(t):
     P['dcu']=Tr(e)@B.to_4x4()@Tr((0,.005,-.56))@Rot(.10,4,'X');P['head']=P['cam']@Tr((0,.12,-.02))
     R=np.full((NT_,8),.0072)*(1+.12*np.sin(np.arange(NT_)[:,None]*2.1+np.arange(8)/8*W2*2));D['tether']=geo.sweep(tether(t),R,(0,.3,1))[0].reshape(-1,3);D['eclats']=shards(t)
     P['outil']=tool(t) if t<H1 else tool(t)@Tr((.0+.5*(t-H1),-.95*(t-H1),.35*(t-H1)))@Rot(2.6*(t-H1),4,'Z')@Rot(1.7*(t-H1),4,'X')
-    P['crochet']=Tr(ANCH)
+    P['crochet']=Tr(ANCH);P['corps']=Tr(e)@B.to_4x4();Bn=np.array(B)          # soft parts live in the frame of the body : same motion blur as the camera
+    for n in D:
+        if n!='eclats': D[n]=(np.asarray(D[n])-e)@Bn
     return P,mesh,D
 # ------------------------------------------------------------------ debris : one mesh of flat plates
 _r=np.random.default_rng(21);WU=np.array([0,.62,.785])       # width direction of the solar wings
@@ -189,13 +191,13 @@ def m_suit(red):
     return f
 def m_eva(t,b):
     tip=t.attr('a0');st=t.attr('a1');n=t.noise(60,5,.6);col=t.mix(n,C(.55,.55,.53),C(.76,.76,.74));col=t.mix(t.m('MULTIPLY',tip,.95),col,t.mix(n,C(.10,.13,.17),C(.20,.24,.29)));col=t.mix(t.m('MULTIPLY',st,.85),col,C(.10,.10,.11));t.l.new(col,b.inputs['Base Color']);b.inputs['Roughness'].default_value=.7
-    v=t.new('ShaderNodeTexVoronoi');v.inputs['Scale'].default_value=260;t.l.new(t.new('ShaderNodeTexCoord').outputs['Object'],v.inputs['Vector']);t.l.new(t.bump(t.m('ADD',t.m('MULTIPLY',t.noise(45,4,.55),.9),t.m('MULTIPLY',t.m('MULTIPLY',v.outputs[0],tip),.8)),.5,.0030),b.inputs['Normal'])
+    v=t.new('ShaderNodeTexVoronoi');v.inputs['Scale'].default_value=260;t.l.new(t.new('ShaderNodeTexCoord').outputs['Object'],v.inputs['Vector']);t.l.new(t.bump(t.m('ADD',t.m('MULTIPLY',t.noise(45,4,.55),.9),t.m('MULTIPLY',t.m('MULTIPLY',v.outputs[0],tip),.8)),.28,.0026),b.inputs['Normal'])
 VAL={}
 def m_earth(ic,im):
     """everything is computed here (no lamp) : clean, and the night side can keep its towns"""
     def f(t,b):
         uv=t.new('ShaderNodeUVMap').outputs[0];a=t.new('ShaderNodeTexImage',image=ic,interpolation='Cubic');m=t.new('ShaderNodeTexImage',image=im,interpolation='Cubic');t.l.new(uv,a.inputs[0]);t.l.new(uv,m.inputs[0]);s=t.new('ShaderNodeSeparateColor');t.l.new(m.outputs[0],s.inputs[0]);wat,hi,cit=s.outputs
-        ge=t.new('ShaderNodeNewGeometry');sun=t.new('ShaderNodeCombineXYZ');VAL['sun']=sun;bp=t.new('ShaderNodeBump');bp.inputs['Strength'].default_value=1.;bp.inputs['Distance'].default_value=7.;t.l.new(hi,bp.inputs['Height'])
+        ge=t.new('ShaderNodeNewGeometry');sun=t.new('ShaderNodeCombineXYZ');VAL['sun']=sun;bp=t.new('ShaderNodeBump');bp.inputs['Strength'].default_value=1.;bp.inputs['Distance'].default_value=3.2;t.l.new(hi,bp.inputs['Height'])
         def dot(x,y): d=t.new('ShaderNodeVectorMath',operation='DOT_PRODUCT');t.l.new(x,d.inputs[0]);t.l.new(y,d.inputs[1]);return d.outputs['Value']
         nl=dot(bp.outputs[0],sun.outputs[0]);n0=dot(ge.outputs['Normal'],sun.outputs[0]);nv=dot(ge.outputs['Normal'],ge.outputs['Incoming']);hv=t.new('ShaderNodeVectorMath',operation='ADD');t.l.new(sun.outputs[0],hv.inputs[0]);t.l.new(ge.outputs['Incoming'],hv.inputs[1]);hn=t.new('ShaderNodeVectorMath',operation='NORMALIZE');t.l.new(hv.outputs[0],hn.inputs[0]);nh=t.m('MAXIMUM',dot(ge.outputs['Normal'],hn.outputs[0]),0.)
         day=t.step(n0,-.06,.16);li=t.m('MULTIPLY',t.m('ADD',t.m('MULTIPLY',t.m('MAXIMUM',nl,0.),1.25),.05),day);lc=t.mix(t.step(n0,-.02,.34),C(1.,.36,.12),C(1.,.97,.92))
@@ -269,7 +271,7 @@ def build(tex):
             for p in('location','rotation_quaternion','scale'): o.keyframe_insert(p,frame=fr)
     def goto(f):
         fs=(f-1,f,f+1);t=wrap(f/FPS);tt=[t+(x-f)/FPS for x in fs]
-        global wrap_;P=[pose(x if -1<x<WRAP else x) for x in tt];[setkeys(O[n],[(x,p[0][n]) for x,p in zip(fs,P)]) for n in O]
+        global wrap_;P=[pose(x if -1<x<WRAP else x) for x in tt];[setkeys(O[n],[(x,p[0][n]) for x,p in zip(fs,P)]) for n in O];[setkeys(DF[n][0],[(x,p[0]['corps']) for x,p in zip(fs,P)]) for n in DF if n!='eclats']
         for n,(o,me,ka,kb) in DF.items():
             a_,b_,c_=(np.asarray(p[2][n],np.float32).ravel() for p in P);k0=me.shape_keys.key_blocks[0];me.vertices.foreach_set('co',b_);k0.data.foreach_set('co',b_);ka.data.foreach_set('co',a_);kb.data.foreach_set('co',c_);me.shape_keys.animation_data_clear()
             for K,vals in((ka,(1,0,0)),(kb,(0,0,1))):
@@ -282,7 +284,7 @@ def build(tex):
         setkeys(TE,[(x,Tr((0,0,-(RE+ALT)))@Rot(math.radians(.069*q*1.6),4,'X')) for x,q in zip(fs,tt)])
         sd=sundir(t);el=S1(t,SUNEL);nt=night(t);SU.location=sd*9000;ko.matrix_world=Vector(sd).to_track_quat('Z','Y').to_matrix().to_4x4();low=S(el,-HZ-.2,-8);vis=S(el,-HZ-.6,-HZ+2.5);KEY.energy=4.6*vis;KEY.color=(1.,.45+.52*low,.16+.76*low)
         for i in range(3): VAL['sun'].inputs[i].default_value=sd[i]
-        k=max(((math.exp(-(t-h)*11),q,w) for h,q,w in zip((*HITS,H1,H2),[*SP[:4],np.array([-1.5,2.4,.8])],(1.,1.1,1.3,1.5,.7)) if t>=h),default=(0,SP[0],1),key=lambda z:z[0]);EC.hide_render=k[0]<.06 or k[2]<1;EC.matrix_world=Tr(k[1])@Matrix.Scale(k[2]*.55*(.2+.8*k[0]),4);EL.energy=5200*k[0]*k[2];ELo.location=k[1]+np.array([0,-.9,.3]);dy=S(el,-24,20);ES.energy=.85*S(el,-16,24)+.012;W_[0].default_value=.10+.9*nt;W_[1].default_value=.62*dy;W_[2].default_value=.95*win(el,-33,-22,-6,10);hl.energy=.15+3.2*nt;VAL['shard'].default_value=.10+.65*win(t,14.5,15,19.2,20.6)*1. ;bal.hide_render=(t%1.5)>.35;sc.view_settings.exposure=.35+.75*nt;sc.frame_set(f)
+        k=max(((math.exp(-(t-h)*11),q,w) for h,q,w in zip((*HITS,H1,H2),[*SP[:4],np.array([-1.5,2.4,.8])],(1.,1.1,1.3,1.5,.7)) if t>=h),default=(0,SP[0],1),key=lambda z:z[0]);EC.hide_render=k[0]<.06 or k[2]<1;EC.matrix_world=Tr(k[1])@Matrix.Scale(k[2]*.55*(.2+.8*k[0]),4);EL.energy=5200*k[0]*k[2];ELo.location=k[1]+np.array([0,-.9,.3]);dy=S(el,-24,20);ES.energy=.85*S(el,-16,24)+.012;W_[0].default_value=.10+.9*nt;W_[1].default_value=.62*dy;W_[2].default_value=.95*win(el,-33,-22,-6,10);hl.energy=(.15+3.2*nt)*(1-.72*S(-float(track(t,LOOK)[1]),25,55));VAL['shard'].default_value=.10+.65*win(t,14.5,15,19.2,20.6)*1. ;bal.hide_render=(t%1.5)>.35;sc.view_settings.exposure=.35+.75*nt;sc.frame_set(f)
     return sc,goto
 if __name__=='__main__':
     import argparse,time,subprocess

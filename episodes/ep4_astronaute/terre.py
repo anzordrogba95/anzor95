@@ -45,7 +45,7 @@ def make(n):
     for p in big:
         for q in big[np.argsort(np.hypot(*(big-p).T))[1:4]]:
             m=int(np.hypot(*(q-p))*.55);u=np.linspace(0,1,m+2)[:,None];e=14*sc*np.sin(u[:,0]*math.pi);dots(p+(q-p)*u+np.stack([np.sin(u[:,0]*9+p[0])*e,np.cos(u[:,0]*7+p[1])*e],1)+r.normal(0,.6,(m+2,2)),.22)
-    B*=land;B=GF(B,.55)+.35*GF(B,2.6*sc+.3);B=(1-np.exp(-B*.9))*(1-.80*cov)
+    B*=land;B=GF(B,.45+.75*sc)*(1+1.1*sc)+.35*GF(B,2.6*sc+.3);B=(1-np.exp(-B*.9))*(1-.80*cov)
     Image.fromarray((np.clip(col[::-1],0,1)**(1/2.2)*255+.5).astype(np.uint8)).save(os.path.join(_H,'terre_%d_c.png'%n),compress_level=1)
     Image.fromarray((np.clip(np.stack([(1-land)*(1-cov),h,B],-1),0,1)*255+.5).astype(np.uint8)[::-1]).save(os.path.join(_H,'terre_%d_m.png'%n),compress_level=1)
 if __name__=='__main__': make(int(sys.argv[1]))
