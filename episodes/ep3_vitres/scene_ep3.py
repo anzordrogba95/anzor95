@@ -8,27 +8,28 @@ from mathutils import Matrix,Vector,Quaternion
 import geo
 from scene_ep1 import mk,ob,NT,C,S,track,ik,gust,tau,noise,buzz
 from scene_ep2 import Bag,mat,wet,ball,emis,m_steel,m_cloth,m_glove,FOG,Tr,Rot,win,W2
-FPS=24;T=40.;GY=.66;GZ=290.;FLH=3.6
-SNAP=19.6;CATCH=20.75
+FPS=24;T=48.;WRAP=47.2;GY=.66;GZ=290.;FLH=3.6
+SNAP=18.25;CATCH=20.4;BRK=(14.3,16.3,17.6)        # the cut of the loop is hidden in the black-out at WRAP
+wrap=lambda t:(lambda u:u-T if u>WRAP else u)(t%T)
 PIV=np.array([-2.1,0,1.25])
 # ------------------------------------------------------------------ choreography
 ZH=-2.05                     # eye height once hanging : one floor lower, level with the empty office
-EYE=[(0,(0,-.06,1.62)),(4.0,(0,-.06,1.62)),(5.2,(-.15,-.20,1.60)),(7.4,(-.15,-.20,1.60)),(9.4,(1.52,-.13,1.66)),(18.0,(1.52,-.13,1.66)),(19.3,(.70,-.10,1.60)),(20.05,(.70,-.14,1.52)),(20.75,(.20,-.42,ZH-.38)),(21.2,(.05,-.50,ZH+.20)),(21.7,(.05,-.48,ZH-.12)),(22.4,(.0,-.46,ZH)),(33,(.0,-.46,ZH)),(35,(.0,-.20,ZH)),(40,(0,-.20,ZH))]
-LOOK=[(0,(3,-3,0)),(3.8,(-3,-2,0)),(5.2,(152,-52,3)),(7.2,(146,-58,-2)),(9.4,(78,14,2)),(12.5,(80,18,0)),(15,(78,15,3)),(18.0,(79,16,-2)),(19.3,(84,-8,-2)),(19.65,(86,-14,-6)),(20.15,(84,-52,-10)),(20.85,(20,-56,16)),(21.4,(-12,-58,-12)),(23,(-14,-62,5)),(27,(-8,-58,0)),(28.5,(-16,60,6)),(31,(-10,62,3)),(32.5,(6,-64,0)),(34.2,(4,-60,0)),(35.5,(6,-3,-3)),(40,(2,-6,4))]
-BODY=[(0,(0,)),(4.0,(0,)),(5.2,(125,)),(7.4,(125,)),(9.0,(25,)),(18.0,(40,)),(19.2,(82,)),(20.2,(82,)),(21.5,(0,)),(40,(0,))]
+EYE=[(0,(0,-.06,1.62)),(4.0,(0,-.06,1.62)),(5.2,(-.15,-.20,1.60)),(8.4,(-.15,-.20,1.60)),(10.0,(1.52,-.13,1.66)),(17.0,(1.52,-.13,1.66)),(18.15,(.70,-.10,1.60)),(19.45,(.70,-.14,1.52)),(20.4,(.20,-.44,ZH-.38)),(20.85,(.05,-.52,ZH+.20)),(21.35,(.05,-.50,ZH-.12)),(22.0,(.0,-.50,ZH)),(38.6,(.0,-.50,ZH)),(40.4,(.0,-.20,ZH)),(48,(0,-.20,ZH))]
+LOOK=[(0,(3,-3,0)),(3.9,(-3,-2,0)),(5.2,(152,-52,3)),(8.3,(146,-58,-2)),(10.0,(78,14,2)),(12.5,(80,18,0)),(15,(78,15,3)),(17.0,(79,17,-2)),(18.1,(84,-4,-2)),(18.5,(87,-10,-6)),(18.8,(88,-30,-9)),(19.1,(86,-58,-8)),(19.5,(84,-70,-4)),(20.35,(62,-58,16)),(20.95,(85,-62,-12)),(22.4,(138,-58,5)),(25.6,(150,-55,0)),(26.8,(-62,2,-5)),(28.2,(-58,8,2)),(29.3,(-14,64,6)),(31.0,(-8,66,-3)),(33.2,(60,-20,2)),(34.6,(135,-60,-3)),(38.4,(148,-63,3)),(40.3,(6,-3,-3)),(44,(2,-5,3)),(48,(0,-16,12))]
+BODY=[(0,(0,)),(4.1,(0,)),(5.2,(125,)),(8.4,(125,)),(10.0,(25,)),(17.0,(40,)),(18.1,(82,)),(19.5,(82,)),(21,(90,)),(22.4,(140,)),(25.6,(150,)),(27.0,(-40,)),(29.5,(0,)),(31.0,(0,)),(34.6,(140,)),(38.4,(148,)),(40.3,(0,)),(48,(0,))]
 def shake(t):
-    a=sum(k*math.exp(-(t-t0)*d) for t0,k,d in((13.2,1.2,6),(15.1,1.8,6),(17.0,2.3,5),(18.3,2.8,5),(SNAP,5.,3),(CATCH,6.5,2.2)) if t>=t0);return a
+    a=sum(k*math.exp(-(t-t0)*d) for t0,k,d in((BRK[0],1.4,6),(BRK[1],2.0,6),(BRK[2],2.8,5),(SNAP,5.,2.6),(CATCH,6.5,2.2)) if t>=t0);return a
 jolt=lambda t,s:sum(math.sin((t-SNAP)*W2*f+s*2.3+f)*a for f,a in((4.3,.5),(6.7,.4),(9.1,.25)))
-hang=lambda t:S(t,20.1,20.8)
+hang=lambda t:S(t,19.5,20.3)*(t>0)
 def tilt(t):
-    if t<SNAP: return .012*noise(t,30)+.004*shake(t)*jolt(t,12)+.035*S(t,17,18.4)
-    x=t-SNAP;return math.radians(80)*(1-math.exp(-x*1.9)*math.cos(x*3.4))*S(t,SNAP-.1,SNAP+.95)+.035
+    if t<SNAP: return .012*noise(t,30)+.004*shake(t)*jolt(t,12)+.035*S(t,16.3,17.9)
+    x=t-SNAP;return math.radians(80)*(1-math.exp(-x*1.5)*math.cos(x*2.6))*S(t,SNAP-.1,SNAP+1.35)+.035
 def plat(t): a=tilt(t);return Tr((0,-.03*(gust(t)-1),0))@Tr(PIV)@Rot(a,4,'Y')@Tr(-PIV)
 def eye(t):
     G=gust(t);q=shake(t);h=hang(t)
     b=track(t,EYE)
-    if SNAP<t<21:                                   # first carried down by the platform, then thrown off it
-        u=1-S(t,20.05,20.75);b=b+(np.array(plat(t)@Vector((.70,-.14,1.50)))-b)*u
+    if SNAP<t<20.3:                                   # first carried down by the platform, then thrown off it
+        u=1-S(t,19.45,20.1);b=b+(np.array(plat(t)@Vector((.70,-.14,1.50)))-b)*u
     return b+np.array([.012*noise(t,1)+.004*q*jolt(t,1)+.07*h*math.sin(t*1.3)+.002*G*buzz(t,1),.010*noise(t,2)+.03*h*math.sin(t*1.7+1)-.03*(G-1)*(1-h),.008*noise(t,3)+.004*q*jolt(t,3)+.002*G*buzz(t,3)])
 def cam(t):
     y,p,r=track(t,LOOK);G=gust(t);b=.36*G**1.4;q=shake(t);h=hang(t)
@@ -38,15 +39,15 @@ def basis(x,yh):
     x=np.array(x,float);x/=np.linalg.norm(x);y=np.array(yh,float);y-=x*(x@y);y/=np.linalg.norm(y);z=np.cross(x,y);return Matrix([[x[i],y[i],z[i]] for i in range(3)]).to_quaternion()
 SQ=np.array([0,.20,.16]);SQ=SQ/np.linalg.norm(SQ)
 QS=basis(-SQ,(0,.16,-.20)) if 0 else basis(-SQ,(0,1,-1));QX=Quaternion();QZ=basis((0,0,-1),(0,1,0));QG=Rot(-.10,3,'X').to_quaternion();QB=basis((-1,0,0),(0,-1,0))
-sw=lambda t:np.array([.24+.17*math.sin(W2*t/2.),GY-.265,1.70+.04*math.sin(W2*t)])
+sw=lambda t:np.array([.20+.17*math.sin(W2*t/2.),GY-.265,1.70+.04*math.sin(W2*t)])
 # (time, frame, position, orientation, curl)   frames : p platform, w world, e eye
-HK={'R':[(0,'p',sw,QS,1),(4.2,'p',sw,QS,1),(5.0,'p',(-.42,-.37,1.05),QB,1),(7.4,'p',(-.42,-.37,1.05),QB,1),(8.8,'p',(1.38,.36,.78),QX,1),(18.4,'p',(1.38,.36,.78),QX,1),(19.1,'p',(1.16,-.37,1.05),QB,1),(20.15,'p',(1.16,-.37,1.05),QB,1),(20.35,'e',(.34,.46,.0),QG,.1),(20.7,'e',(.28,.42,.28),QG,0),(21.6,'e',(.34,.34,-.10),QG,.3),(27,'e',(.30,.36,-.28),QG,.5),(34,'e',(.30,.36,-.28),QG,.5),(35.4,'w',(.19,GY-.012,ZH+.02),QG,0),(40,'w',(.19,GY-.012,ZH-.04),QG,.0)],
-    'L':[(0,'p',(-.30,.36,.78),QX,1),(4.2,'p',(-.30,.36,.78),QX,1),(5.2,'p',(.12,-.37,1.05),QB,1),(7.4,'p',(.12,-.37,1.05),QB,1),(8.8,'p',(.62,.36,.78),QX,1),(18.4,'p',(.62,.36,.78),QX,1),(19.1,'p',(1.10,.36,.78),QX,1),(20.25,'p',(1.10,.36,.78),QX,1),(20.45,'e',(-.30,.44,.0),QG,.15),(20.7,'e',(-.22,.38,.34),QG,0),(21.6,'e',(-.26,.40,-.06),QG,.2),(27,'e',(-.24,.36,-.26),QG,.5),(34,'e',(-.24,.36,-.26),QG,.5),(40,'e',(-.25,.30,-.40),QG,.6)]}
+HK={'R':[(0,'p',sw,QS,1),(4.1,'p',sw,QS,1),(5.0,'p',(-.42,-.37,1.05),QB,1),(8.3,'p',(-.42,-.37,1.05),QB,1),(9.6,'p',(1.38,.36,.78),QX,1),(17.1,'p',(1.38,.36,.78),QX,1),(17.9,'p',(1.16,-.37,1.05),QB,1),(19.5,'p',(1.16,-.37,1.05),QB,1),(19.72,'e',(.42,.46,-.10),QG,.1),(20.5,'e',(.40,.44,.02),QG,0),(21.6,'e',(.34,.38,-.20),QG,.3),(27,'e',(.30,.36,-.34),QG,.5),(38.6,'e',(.30,.36,-.34),QG,.5),(40.3,'w',(.19,GY-.012,ZH+.02),QG,0),(44,'w',(.19,GY-.012,ZH-.03),QG,0),(46.6,'w',(.20,GY-.03,ZH-.42),QG,.15),(48,'w',(.20,GY-.05,ZH-.5),QG,.2)],
+    'L':[(0,'p',(-.30,.36,.78),QX,1),(4.1,'p',(-.30,.36,.78),QX,1),(5.2,'p',(.12,-.37,1.05),QB,1),(8.3,'p',(.12,-.37,1.05),QB,1),(9.6,'p',(.62,.36,.78),QX,1),(17.1,'p',(.62,.36,.78),QX,1),(17.9,'p',(1.10,.36,.78),QX,1),(19.6,'p',(1.10,.36,.78),QX,1),(19.82,'e',(-.40,.46,-.12),QG,.15),(20.5,'e',(-.38,.44,.0),QG,0),(21.6,'e',(-.32,.40,-.20),QG,.2),(27,'e',(-.28,.36,-.34),QG,.5),(38.6,'e',(-.28,.36,-.34),QG,.5),(48,'e',(-.27,.30,-.44),QG,.6)]}
 def handpose(t,s):
     def ev(k):
         a,fr,p,q,c=k;p=np.array(p(t) if callable(p) else p,float)
         if fr=='p': M=plat(t);return np.array(M@Vector(p)),M.to_quaternion()@q,c
-        if fr=='e': e=eye(t);fl=math.exp(-max(0,t-21)*.9)*hang(t);p=p+fl*np.array([.05*math.sin(t*8+len(s)),.05*math.cos(t*7),.07*math.sin(t*9+(s=='R'))]);return e+p,q,c
+        if fr=='e': e=eye(t);fl=math.exp(-max(0,t-20.6)*.8)*hang(t);p=p+fl*np.array([.05*math.sin(t*8+len(s)),.05*math.cos(t*7),.07*math.sin(t*9+(s=='R'))]);Bq=Rot(-math.radians(float(track(t,BODY)[0])),3,'Z');return e+np.array(Bq@Vector(p)),Bq.to_quaternion()@q,c
         return p,q,c
     K=HK[s]
     for a,b in zip(K,K[1:]):
@@ -55,22 +56,22 @@ def handpose(t,s):
     return ev(K[-1])
 NC=9;HINFO={};LB={};WD=np.array([-.93,-.22,.10]);WD=WD/np.linalg.norm(WD);WV=np.array([-3.4,-.8,-9.2]);WV2=np.array([-2.4,-.4,-8.])
 def pose(t):
-    t=t%T;P={};D={};e=eye(t);P['cam']=cam(t);mesh={};G=gust(t);h=hang(t);by=math.radians(float(track(t,BODY)[0]));Bm=Rot(-by,3,'Z');rb=lambda v:np.array(Bm@Vector(v));dn=S(-float(track(t,LOOK)[1]),25,58)
+    t=wrap(t);P={};D={};e=eye(t);P['cam']=cam(t);mesh={};G=gust(t);h=hang(t);by=math.radians(float(track(t,BODY)[0]));Bm=Rot(-by,3,'Z');rb=lambda v:np.array(Bm@Vector(v));dn=S(-float(track(t,LOOK)[1]),25,58)
     for s,sg in(('R',1),('L',-1)):
         p,q,c=handpose(t,s);ci=int(round(c*(NC-1)));mesh[s]=ci;W,B=HINFO[s][ci];sh=e+rb([sg*.215,-.10-.04*dn,-.33+.06*h]);pl=rb([sg*.9,-.45,-.6])
         R0=q.to_matrix().to_4x4();iv=R0.inverted();el=ik(sh,p+rb([0,-.07,-.03]),.33,.33,pl);v=np.array(iv@Vector(el-p))
         ang=math.atan2(v[2],v[1]);b0=math.atan2(B[2],B[1]);ro=(ang-b0+math.pi)%(2*math.pi)-math.pi;lim=(-.35,.25) if c<.3 else (-1.5,1.5);ro=max(lim[0],min(lim[1],ro));yw=max(-.7,min(.7,math.atan2(v[0],max(.05,math.hypot(v[1],v[2])))))*.8
         M=Tr(p)@R0@Rot(ro,4,'X')@Rot(yw,4,Vector((0,math.sin(1.15),-math.cos(1.15))));P['hand'+s]=M
         w=np.array(M@Vector(np.array(W)*.25+np.array(B)*.75));el=ik(sh,w,.33,.31,pl);D['arm'+s]=LB['arm'+s].at(w,el,sh,t,G,WD,(sg*.3,.9,.1));d=(el-w)/np.linalg.norm(el-w);D['tail'+s]=LB['tail'+s].at(w+d*.055+WD*.045,t,G,WD)
-    hip=e+rb([0,-.08,-.84+.03*h]);M=plat(t)
+    hip=e+rb([0,-.08-.06*h,-.84+.03*h]);M=plat(t)
     for s,sg in(('R',1),('L',-1)):
-        x=float(track(t,[(a,b[:1]) for a,b in EYE])[0]) if t<SNAP else .70;ft=np.array(M@Vector(np.array([x,-.05,.017])+rb([sg*.115,0,0])));k=math.exp(-max(0,t-20.5)*.35)
-        dg=hip+np.array([sg*(.13+.04*k)-.05*math.sin(t*2.1),.10+.32*k*math.sin(t*5.2+sg*1.57),-.95+.22*k*abs(math.sin((t*5.2+sg*1.57)/2+.8))]);u=S(t,20.1,20.6);ft=ft*(1-u)+dg*u
+        x=float(track(t,[(a,b[:1]) for a,b in EYE])[0]) if t<SNAP else .70;ft=np.array(M@Vector(np.array([x,-.05,.017])+rb([sg*.115,0,0])));k=math.exp(-max(0,t-20.4)*.35)
+        dg=hip+rb([sg*(.14+.04*k)-.05*math.sin(t*2.1),.34+.05*math.sin(t*1.7+sg)+.30*k*math.sin(t*5.2+sg*1.57),-.95+.22*k*abs(math.sin((t*5.2+sg*1.57)/2+.8))]);u=S(t,19.5,20.0);ft=ft*(1-u)+dg*u
         P['boot'+s]=Tr(ft)@Rot(-by,4,'Z')@Rot(-.5*u,4,'X')@Rot(-sg*.12,4,'Z');an=np.array(P['boot'+s]@Vector((0,-.077,.19)));hp=hip+rb([sg*.09,0,0]);D['leg'+s]=LB['leg'+s].at(an,ik(hp,an,.45,.42,rb([sg*.25,1,.1])),hp,t,G,WD,rb([sg,.2,.1]),amp=.0075)
     D['torso']=LB['torso'].at(hip+np.array([0,0,-.07]),e+rb([0,-.13,-.52]),e+rb([0,-.17,-.20]),t,G,WD,rb([1,0,0]),amp=.010)
     P['tete']=P['cam'];P['head']=P['cam']@Tr((0,.19,-.06))@Rot(-.10,4,'X');P['corde']=Tr(e+rb([0,-.30,-.30]))
     return P,mesh,D
-FL=[(5.9,.9,.10),(6.2,.5,.2),(12.6,.6,.12),(16.4,1.,.1),(19.9,1.4,.12),(20.2,.8,.2),(24.4,.9,.12),(29.6,1.1,.12),(36.5,.7,.15)]
+FL=[(6.1,.9,.10),(6.4,.5,.2),(12.9,.6,.12),(16.5,1.,.1),(18.9,1.3,.12),(19.2,.7,.2),(24.1,.9,.12),(30.1,1.1,.12),(37.2,.7,.15),(42.9,.9,.12)]
 flash=lambda t:sum(g*math.exp(-((t-c)/w)**2) for c,g,w in FL)
 # ------------------------------------------------------------------ geometry
 def platform():
@@ -138,8 +139,8 @@ def office():
         for x in np.arange(-14,15,2.4):
             for y in(1.9,4.4,7.2):
                 xx=x+r.uniform(-.1,.1);b.box((xx,y+GY,z+.70),(1.6,.75,.04),6);[b.box((xx+q,y+GY,z+.32),(.04,.7,.72),1) for q in(-.75,.75)]
-                b.box((xx,y+GY+.2,z+1.02),(.60,.03,.36),5);b.box((xx,y+GY+.2,z+.78),(.05,.05,.16),5)
-                cx=xx+r.uniform(-.3,.3);cy=y+GY-.62;b.box((cx,cy,z+.46),(.48,.46,.07),5);b.box((cx,cy-.24,z+.80),(.46,.06,.56),5);b.tube((cx,cy,z),(cx,cy,z+.44),.03,2)
+                b.box((xx,y+GY+.2,z+1.02),(.50,.025,.28),1);b.box((xx,y+GY+.2,z+.78),(.05,.05,.16),5)
+                cx=xx+r.uniform(-.3,.3);cy=y+GY-.62;b.box((cx,cy,z+.46),(.44,.44,.06),1);b.box((cx,cy-.24,z+.72),(.42,.05,.42),1);b.tube((cx,cy,z),(cx,cy,z+.44),.03,2)
                 if r.random()<.10 : scr.append((xx,y+GY+.182,z+1.02))
     return b.get(),lamps,scr
 def city():
@@ -173,12 +174,12 @@ def m_glass(t,b):
         v=t.new('ShaderNodeTexVoronoi');v.inputs['Scale'].default_value=sc;m=t.new('ShaderNodeMapping');m.inputs[3].default_value=(1,1,sq);t.l.new(ge.outputs['Position'],m.inputs[0]);t.l.new(m.outputs[0],v.inputs['Vector']);return v
     v1=vor(42,.8);v2=vor(16,.55);sp=t.new('ShaderNodeSeparateColor');t.l.new(v2.outputs['Color'],sp.inputs[0]);dr=t.m('ADD',t.m('MULTIPLY',t.step(v1.outputs[0],.34,.10),.35),t.m('MULTIPLY',t.step(v2.outputs[0],.30,.12),t.step(sp.outputs[0],.55,.6)))
     # soap : a patch in front of the worker, with the clean lane left by the squeegee
-    n=t.noise(9,6,.65);n2=t.noise(38,5,.7);box=lambda v,a,b_,s:t.m('MULTIPLY',t.step(v,a-s,a+s),t.m('SUBTRACT',1.,t.step(v,b_-s,b_+s)))
+    n=t.noise(9,6,.65);n2=t.noise(38,5,.7);swl=t.noise(3.2,6,.55,scale=(1.,1.,2.6));bub=vor(150,1.);box=lambda v,a,b_,s:t.m('MULTIPLY',t.step(v,a-s,a+s),t.m('SUBTRACT',1.,t.step(v,b_-s,b_+s)))
     nx=t.m('ADD',X,t.m('MULTIPLY',t.m('SUBTRACT',n,.5),.22));nz=t.m('ADD',Z,t.m('MULTIPLY',t.m('SUBTRACT',n,.5),.30));soap=t.m('MULTIPLY',box(nx,-.62,.66,.03),box(nz,.85,2.45,.06));lane=t.m('MULTIPLY',box(X,-.36,.44,.004),box(Z,.98,1.93,.012));soap=t.m('MULTIPLY',soap,t.m('SUBTRACT',1.,lane))
-    runs=t.m('MULTIPLY',box(nx,-.60,.64,.03),t.m('MULTIPLY',box(Z,.2,1.1,.12),t.step(t.noise(20,4,.6,scale=(1,1,.06)),.56,.62)));foam=t.m('MULTIPLY',t.m('MAXIMUM',soap,t.m('MULTIPLY',runs,.6)),t.m('ADD',.30,t.m('MULTIPLY',t.step(n2,.40,.62),.62)))
+    runs=t.m('MULTIPLY',box(nx,-.60,.64,.03),t.m('MULTIPLY',box(Z,.2,1.1,.12),t.step(t.noise(20,4,.6,scale=(1,1,.06)),.56,.62)));foam=t.m('MULTIPLY',t.m('MAXIMUM',soap,t.m('MULTIPLY',runs,.6)),t.m('ADD',.50,t.m('MULTIPLY',t.step(t.m('ADD',t.m('MULTIPLY',swl,.75),t.m('MULTIPLY',n2,.35)),.40,.66),.48)))
     gs=t.new('ShaderNodeBsdfGlossy');gs.inputs['Roughness'].default_value=.012;gs.inputs[0].default_value=C(.74,.86,.95);t.l.new(t.bump(dr,.55,.0022),gs.inputs['Normal'])
     tr=t.new('ShaderNodeBsdfTransparent');tr.inputs[0].default_value=C(.80,.88,.88);fr=t.new('ShaderNodeFresnel');fr.inputs[0].default_value=1.75;x=t.new('ShaderNodeMixShader');t.l.new(t.m('MINIMUM',t.m('ADD',t.m('MULTIPLY',fr.outputs[0],1.3),.14),1.),x.inputs[0]);t.l.new(tr.outputs[0],x.inputs[1]);t.l.new(gs.outputs[0],x.inputs[2])
-    df=t.new('ShaderNodeBsdfDiffuse');df.inputs[0].default_value=C(.80,.85,.88);t.l.new(t.bump(n2,.8,.006),df.inputs['Normal']);y=t.new('ShaderNodeMixShader');t.l.new(t.m('MINIMUM',foam,1.),y.inputs[0]);t.l.new(x.outputs[0],y.inputs[1]);t.l.new(df.outputs[0],y.inputs[2]);return y.outputs[0]
+    df=t.new('ShaderNodeBsdfDiffuse');df.inputs[0].default_value=C(.74,.86,.95);t.l.new(t.bump(t.m('ADD',t.m('MULTIPLY',t.step(bub.outputs[0],.55,.05),.8),t.m('MULTIPLY',swl,1.4)),.9,.006),df.inputs['Normal']);y=t.new('ShaderNodeMixShader');t.l.new(t.m('MINIMUM',foam,1.),y.inputs[0]);t.l.new(x.outputs[0],y.inputs[1]);t.l.new(df.outputs[0],y.inputs[2]);return y.outputs[0]
 def m_city(t,b):
     ge=t.new('ShaderNodeNewGeometry');xyz=t.new('ShaderNodeSeparateXYZ');t.l.new(ge.outputs['Position'],xyz.inputs[0]);nn=t.new('ShaderNodeSeparateXYZ');t.l.new(ge.outputs['Normal'],nn.inputs[0]);p=t.attr('a0')
     u=t.m('ADD',xyz.outputs[0],xyz.outputs[1]);cu=t.m('DIVIDE',u,3.1);cz=t.m('DIVIDE',xyz.outputs[2],3.7);wn=t.new('ShaderNodeTexWhiteNoise',noise_dimensions='3D');cb=t.new('ShaderNodeCombineXYZ');t.l.new(t.m('FLOOR',cu),cb.inputs[0]);t.l.new(t.m('FLOOR',cz),cb.inputs[1]);t.l.new(t.m('MULTIPLY',p,77.),cb.inputs[2]);t.l.new(cb.outputs[0],wn.inputs['Vector'])
@@ -193,13 +194,13 @@ def build(sky):
     try: PLT[0].data.set_sharp_from_angle(angle=math.radians(40))
     except Exception: pass
     BK=ob('seau',mk('seau',*outils(),ms));rb=raclette();q=Bag();RAC=ob('raclette',mk('raclette',*rb.get(),ms))
-    b=Bag();b.box((-.240,0,0),(.020,.022,.36),2);b.box((-.256,0,0),(.016,.004,.37),5);O_l=ob('lame',mk('lame',*b.get(),ms,False))
+    b=Bag();b.box((-.236,0,0),(.030,.026,.40),0);b.box((-.256,0,0),(.020,.006,.41),5);O_l=ob('lame',mk('lame',*b.get(),ms,False))
     CB=[ob('cableL',mk('cableL',*cable(-.35,45),ms)),]+[ob('cab%d'%n,mk('cab%d'%n,*cable(-.42,3.,n,4+n),ms)) for n in(0,2,5,7)];CU=ob('cableR',mk('cableR',*cable(2.95,45),ms))
     (fr,gl)=facade();ob('cadres',mk('cadres',*fr,ms,False));GL=ob('vitres',mk('vitres',*gl,None,mat('vitre',m_glass),False));GL.visible_shadow=False
     of,la,scr=office();ob('bureau',mk('bureau',*of,ms,False))
     def quads(n,L,d,m,ax=(0,1)):
         b=Bag();[b.box(p,d,0) for p in L];o=ob(n,mk(n,*b.get(),m,False));return o
-    quads('plafonniers',la,(1.2,.6,.02),mat('plaf',emis((.80,.92,1.),7.)));quads('ecrans',scr,(.56,.01,.32),mat('ecran',emis((.25,.55,1.),3.)));quads('sortie',[(3.,12.1+GY,2.4),(-9,12.1+GY,2.4)],(.5,.04,.2),mat('sortie',emis((.05,1.,.25),4.)))
+    quads('plafonniers',la,(1.2,.6,.02),mat('plaf',emis((.80,.92,1.),7.)));quads('ecrans',scr,(.46,.01,.25),mat('ecran',emis((.25,.55,1.),3.)));quads('sortie',[(3.,12.1+GY,2.4),(-9,12.1+GY,2.4)],(.5,.04,.2),mat('sortie',emis((.05,1.,.25),4.)))
     b=Bag()
     for za,zb in((-GZ,-4*FLH-.6),(5*FLH,60)): b.box((0,GY+.9,(za+zb)/2),(33,.05,zb-za),.5)
     b.box((0,GY+30,-GZ/2+25),(36,34,GZ+50),.9);cm=mat('ville',m_city);ob('fond',mk('fond',*b.get(),cm,False))
@@ -224,7 +225,7 @@ def build(sky):
     for n,l in LB.items():
         me=mk(n,l.rest,l.f,l.a,next(v for k,v in MM.items() if n.startswith(k)));me.attributes.new('rest','FLOAT_VECTOR','POINT').data.foreach_set('vector',l.rest.astype(np.float32).ravel());o=ob(n,me);o.shape_key_add(name='B');DF[n]=(o,me,o.shape_key_add(name='P'),o.shape_key_add(name='N'))
     def m_rope(t,b): t.l.new(t.mix(t.step(t.m('FRACT',t.m('MULTIPLY',t.attr('a0'),6.)),.45,.55),C(.75,.10,.02),C(.75,.72,.62)),b.inputs['Base Color']);b.inputs['Roughness'].default_value=.6;wet(b,.3)
-    z=np.arange(0,45,.012);z=z[(z<5)|(np.arange(len(z))%20==0)];p=np.stack([0*z,0*z,z],1);V,_=geo.sweep(p,np.full((len(z),10),.0075)*(1+.10*np.sin(np.arange(len(z))[:,None]*2.4+np.arange(10)/10*6.283*2)),(1,0,0));O['corde']=ob('corde',mk('corde',V.reshape(-1,3),geo.grid_faces(len(z),10),np.stack([np.repeat(z,10)]*2,1),mat('corde',m_rope)))
+    z=np.arange(0,45,.012);z=z[(z<5)|(np.arange(len(z))%20==0)];p=np.stack([0*z,0*z,z],1);V,_=geo.sweep(p,np.full((len(z),10),.0125)*(1+.10*np.sin(np.arange(len(z))[:,None]*2.4+np.arange(10)/10*6.283*2)),(1,0,0));O['corde']=ob('corde',mk('corde',V.reshape(-1,3),geo.grid_faces(len(z),10),np.stack([np.repeat(z,10)]*2,1),mat('corde',m_rope)))
     def sm(t,b): b.inputs['Base Color'].default_value=C(.8,.88,1.);b.inputs['Emission Color'].default_value=C(.45,.55,.75);b.inputs['Emission Strength'].default_value=.30;b.inputs['Roughness'].default_value=.2
     mr=mat('pluie',sm,False);rm=[];RN=[]
     for q,(dn,k_) in enumerate(((110,1.0),(60,1.5))): v_,f_,_=geo.flakes(3.2,dn);cn=v_.reshape(-1,6,3).mean(1,keepdims=True);rm.append(mk('pluie%d'%q,((v_.reshape(-1,6,3)-cn)*k_+cn).reshape(-1,3),f_,None,mr))
@@ -265,7 +266,7 @@ def build(sky):
         if t<SNAP+.12: return plat(t)@Tr((1.72,.14,.0))@Rot(.05*noise(t,33),4,'X')
         x=t-SNAP-.12;return Tr((1.72-.9*x,.14-1.0*x,-.1+.8*x-4.9*x*x))@Rot(3.2*x,4,'Y')@Rot(2.1*x,4,'X')
     def goto(f):
-        fs=(f-1,f,f+1);P=[pose(x/FPS) for x in fs];t=(f/FPS)%T;e=eye(t)
+        fs=(f-1,f,f+1);P=[pose(x/FPS) for x in fs];t=wrap(f/FPS);e=eye(t)
         for n in O: setkeys(O[n],[(x,p[0][n]) for x,p in zip(fs,P)])
         for n,(o,me,ka,kb) in DF.items():
             a_,b_,c_=(np.asarray(p[2][n],np.float32).ravel() for p in P);k0=me.shape_keys.key_blocks[0];me.vertices.foreach_set('co',b_);k0.data.foreach_set('co',b_);ka.data.foreach_set('co',a_);kb.data.foreach_set('co',c_);me.shape_keys.animation_data_clear()
@@ -273,9 +274,9 @@ def build(sky):
                 for x,v in zip(fs,vals): K.value=v;K.keyframe_insert('value',frame=x)
             me.update()
         for s in'RL': O['hand'+s].data=HM[s][P[1][1][s]]
-        tt=[x/FPS for x in fs];setkeys(PLT[0],[(x,plat(q)) for x,q in zip(fs,tt)]);setkeys(BK,[(x,seau(q)) for x,q in zip(fs,tt)])
+        tt=[wrap(x/FPS) for x in fs];setkeys(PLT[0],[(x,plat(q)) for x,q in zip(fs,tt)]);setkeys(BK,[(x,seau(q)) for x,q in zip(fs,tt)])
         for o in(RAC,O_l): setkeys(o,[(x,sq(q,P)) for x,q in zip(fs,tt)])
-        CB[0].matrix_world=Tr((-2.1,0,1.74));n=sum(t>=x for x in(13.2,15.1,17.0))
+        CB[0].matrix_world=Tr((-2.1,0,1.74));n=sum(t>=x for x in BRK)
         for i,o in enumerate(CB[1:]): o.hide_render=i!=n or t>=SNAP
         z=1.95
         for o in CB[1:]: o.matrix_world=Tr((2.1,0,z+.0))@Rot(.6,4,'Z')
@@ -292,7 +293,7 @@ def build(sky):
     return sc,goto
 if __name__=='__main__':
     import argparse,time
-    A=argparse.ArgumentParser();A.add_argument('--range',default='1:960');A.add_argument('--out',required=True);A.add_argument('--w',type=int,default=int(os.environ.get('LARGEUR',720)))
+    A=argparse.ArgumentParser();A.add_argument('--range',default='1:1152');A.add_argument('--out',required=True);A.add_argument('--w',type=int,default=int(os.environ.get('LARGEUR',720)))
     A.add_argument('--sky');A.add_argument('--list');a=A.parse_args();sp=int(os.environ.get('ECHANTILLONS',32));N=os.environ.get('CIEL','2048');H1=os.path.join(_H,'..','ep1_pylone');sk=a.sky or os.path.join(H1,'sky_%s.npy'%N)
     if not os.path.exists(sk):
         import subprocess;subprocess.check_call([sys.executable,os.path.join(H1,'sky.py'),N],cwd=H1)
