@@ -53,6 +53,21 @@ def handpose(t,s):
         if t<=b[0]:
             u=S(t,a[0],b[0]);p,q,c=ev(a);p2,q2,c2=ev(b);return p+(p2-p)*u,q.slerp(q2,u),c+(c2-c)*u
     return ev(K[-1])
+def puff(v,f,h,n=7):
+    """thicken a glove in small smoothed steps : no triangle is turned over (those gave black dots)"""
+    f=np.asarray(f);e=np.concatenate([f[:,[0,1]],f[:,[1,2]],f[:,[2,0]]]);e=np.concatenate([e,e[:,::-1]]);c=np.maximum(np.bincount(e[:,0],minlength=len(v)),1)[:,None]
+    def sm(x,w): return x+w*(np.stack([np.bincount(e[:,0],x[e[:,1],i],len(v)) for i in range(3)],1)/c-x)
+    for _ in range(3): v=sm(sm(v,.5),-.53)
+    for _ in range(n):
+        m=geo.vnorm(v,f)
+        for _ in range(4): m=sm(m,.6)
+        v=v+m/(np.linalg.norm(m,axis=1,keepdims=True)+1e-9)*h/n;v=sm(sm(v,.5),-.53)
+    return v
+def GRIP(t,s):
+    K=HK[s];f=lambda k:1. if k[1]=='w' else 0.
+    for a,b in zip(K,K[1:]):
+        if t<=b[0]: return f(a)+(f(b)-f(a))*S(t,a[0],b[0])
+    return f(K[-1])
 NC=9;HINFO={};LB={};NT_=110
 ANCH=np.array([-1.02,.66,-.30])
 def tether(t):
@@ -67,9 +82,15 @@ def tether(t):
 def pose(t):
     t=wrap(t);P={};D={};e=eye(t);B=QB(t);P['cam']=cam(t);mesh={};f=free(t);rb=lambda v:np.array(B@Vector(v));dn=S(-float(track(t,LOOK)[1]),25,58);Wd=rb([0,-.6,.8]);G=.20+.10*math.sin(t*2.6)+.55*math.exp(-abs(t-20.6)*1.4)
     for s,sg in(('R',1),('L',-1)):
-        p,q,c=handpose(t,s);ci=int(round(c*(NC-1)));mesh[s]=ci;W,Bk=HINFO[s][ci];sh=e+rb([sg*.235,-.12-.03*dn,-.33]);pl=rb([sg*.9,-.35,-.55])
-        R0=q.to_matrix().to_4x4();iv=R0.inverted();el=ik(sh,p+rb([0,-.07,-.03]),.34,.34,pl);v=np.array(iv@Vector(el-p));ang=math.atan2(v[2],v[1]);b0=math.atan2(Bk[2],Bk[1]);ro=(ang-b0+math.pi)%(2*math.pi)-math.pi;lim=(-.4,.35) if c<.3 else (-1.5,1.5);ro=max(lim[0],min(lim[1],ro));yw=max(-.7,min(.7,math.atan2(v[0],max(.05,math.hypot(v[1],v[2])))))*.8
-        M=Tr(p)@R0@Rot(ro,4,'X')@Rot(yw,4,Vector((0,math.sin(1.15),-math.cos(1.15))));P['hand'+s]=M;w=np.array(M@Vector(np.array(W)*.45+np.array(Bk)*.55));el=ik(sh,w,.34,.33,pl);D['arm'+s]=LB['arm'+s].at(w,el,sh,t,G,Wd,rb([sg*.3,.9,.1]),amp=.004);d=Vector(el-w).normalized();P['ring'+s]=Tr(w)@d.to_track_quat('Z','Y').to_matrix().to_4x4()
+        p,q,c=handpose(t,s);ci=int(round(c*(NC-1)));mesh[s]=ci;W,Bk=(np.array(k) for k in HINFO[s][ci]);sh=e+rb([sg*.235,-.12-.03*dn,-.33]);pl=rb([sg*.9,-.35,-.55]);al=(Bk-W)/np.linalg.norm(Bk-W);w0=W*.45+Bk*.55
+        # the hand always continues the forearm : turn around the bar first, then sideways (limited while it grips)
+        R0=q.to_matrix().to_4x4();g=GRIP(t,s);w=p;M=Tr(p)@R0
+        for _ in range(4):
+            el=ik(sh,w,.34,.34,pl);d=np.array(R0.inverted().to_3x3()@Vector(el-w));ro=(math.atan2(d[2],d[1])-math.atan2(al[2],al[1])+math.pi)%(2*math.pi)-math.pi;R1=R0@Rot(ro,4,'X');a1=(R1.to_3x3()@Vector(al)).normalized();dq=a1.rotation_difference(Vector(el-w).normalized());an=dq.angle;mx=.5*g+math.pi*(1-g)
+            if an>1e-5: dq=Quaternion(dq.axis,min(an,mx))
+            M=Tr(p)@dq.to_matrix().to_4x4()@R1;w=np.array(M@Vector(w0))
+        P['hand'+s]=M;ax=(M.to_3x3()@Vector(al)).normalized();el=w+np.array(ax)*.34
+        D['arm'+s]=LB['arm'+s].at(w,el,sh,t,G,Wd,rb([sg*.3,.9,.1]),amp=.004);P['ring'+s]=Tr(w)@ax.to_track_quat('Z','Y').to_matrix().to_4x4()
     hip=e+rb([0,-.05,-.84]);k=math.exp(-max(0,t-21)*.16)
     for s,sg in(('R',1),('L',-1)):
         a=t*3.6+sg*1.57;ft=np.array([.02+sg*.125,.0,-1.60]);dg=hip+rb([sg*(.16+.06*k)+.03*math.sin(t*1.1+sg),.22+.34*k*math.sin(a)+.05*math.sin(t*.9+sg),-.92+.20*k*abs(math.sin(a/2+.8))]);ft=ft*(1-f)+dg*f
@@ -227,9 +248,11 @@ def build(tex):
     lamp('projo',[(1.2,7,.5),(-1.2,16,.5),(1.2,25,.5),(-2.3,9,-4.),(2.3,20,-4.),(-9.4,17.5,-5.2),(9.4,17.5,-5.2)],(.26,.26,.14),(1.,.93,.80),42.);bal=lamp('balise',[(0,14,3.0),(27.3,14,2.2),(-27.3,14,2.2),(0,32,3.)],(.42,.42,.42),(1.,.03,.015),60.)
     v,f=ball(1.,(0,0,0),10);EC=ob('eclair',mk('eclair',v,f,None,mat('eclair',emis((1.,.80,.55),40.),False)));EL=bpy.data.lights.new('el','POINT');EL.color=(1,.8,.55);ELo=ob('el',EL)
     mg=mat('gant',m_eva,False);HM={}
+    for nd in mg.node_tree.nodes:                             # thick woven fabric on gloves and boots
+        if nd.type=='BUMP': nd.inputs['Strength'].default_value=.75;nd.inputs['Distance'].default_value=.0065
     for s,sg in(('R',1),('L',-1)):
         HINFO[s]=[];HM[s]=[]
-        for i in range(NC): v,f,a,wb=geo.hand(i/(NC-1),sg);v=v+geo.vnorm(v,f)*.0042;HM[s].append(mk('h%s%d'%(s,i),v,f,a,mg));HINFO[s].append(wb)
+        for i in range(NC): v,f,a,wb=geo.hand(i/(NC-1),sg);v=puff(v,f,.0042);HM[s].append(mk('h%s%d'%(s,i),v,f,a,mg));HINFO[s].append(wb)
         O['hand'+s]=ob('hand'+s,HM[s][0]);v,f,a=geo.boot2();v=v+geo.vnorm(v,f)*.012;O['boot'+s]=ob('boot'+s,mk('boot'+s,v,f,a*np.array([0,1.]),mg));b=Bag();b.tube((0,0,-.016),(0,0,.016),.064,1,36,.01);b.tube((0,0,.012),(0,0,.030),.069,6 if s=='R' else 2,36,.01);O['ring'+s]=ob('ring'+s,mk('ring'+s,*b.get(),ms));sharp(O['ring'+s])
     m1=mat('manche',m_suit([(.36,.40)]),False,1);m3=mat('pant',m_suit([(.44,.49)]),False,1);m2=mat('torse',m_suit([]),False,1);ar=[(0,.058),(.12,.070),(.45,.083),(.55,.088),(1,.108)];lg=[(0,.082),(.12,.096),(.5,.106),(1,.132)]
     LB.update(armR=geo.Limb(.67,ar,1.3),armL=geo.Limb(.67,ar,5.1),legR=geo.Limb(.90,lg,21.3),legL=geo.Limb(.90,lg,25.1),torso=geo.Limb(.78,[(0,.165),(.2,.165),(.6,.170),(.9,.15),(1,.11)],3.3,120,.008,1.1))
